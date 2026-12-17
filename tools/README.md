@@ -38,3 +38,17 @@ but missed the hand holding an inhaler in the local NIAID deck photo at both
 3264×2448 and 440×330. These are smoke tests. No grip or technique accuracy
 can be inferred. Next test on labeled trainer recordings from both hands with
 stationary, hand-only and camera-motion controls.
+
+## CDC video checks, 17 Dec 2026
+
+Sampled decoded frame indices round(second × fps) from zero using landmarks()
+in image mode. Counts show model outputs, without ground-truth labels.
+
+| CDC clip on Wikimedia Commons (US public domain) | Samples | Exactly one face | Hand present | Both |
+|---|---:|---:|---:|---:|
+| [One to two inches from mouth](https://commons.wikimedia.org/wiki/File:Using_a_metered_dose_inhaler_one_to_two_inches_from_mouth.webm) | 71 | 34 | 17 | 6 |
+| [Correct way to use inhaler](https://commons.wikimedia.org/wiki/File:Correct_way_to_use_inhaler.ogv) | 53 | 36 | 46 | 34 |
+
+OpenCV decoded 2,122 WebM frames and 1,538 frames from the second clip
+after FFmpeg MJPEG conversion (-q:v 2). Counts cover decoded frames only.
+No footage was committed. No training, grip, actuation or shake scoring was performed.

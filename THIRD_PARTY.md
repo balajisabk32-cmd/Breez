@@ -5,10 +5,12 @@ Breez is Apache-2.0 (see `LICENSE`). It uses these third-party parts, unmodified
 | Part | Used for | Licence | Source |
 |---|---|---|---|
 | MediaPipe Tasks Vision (`com.google.mediapipe:tasks-vision`) | Face Landmarker runtime | Apache-2.0 | https://github.com/google-ai-edge/mediapipe |
-| `face_landmarker.task` model (float16, in `app/src/main/assets/`) | 478 face landmarks + transformation matrix for head pitch | Apache-2.0 (MediaPipe model card) | https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task |
+| `face_landmarker.task` (bundled) | Face landmarks and head pitch | Apache-2.0 per [FaceMesh V2](https://storage.googleapis.com/mediapipe-assets/Model%20Card%20MediaPipe%20Face%20Mesh%20V2.pdf) | [Google float16 v1](https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task) |
+| `hand_landmarker.task` (desktop only, downloaded separately) | Hand landmarks | Apache-2.0 per [Hand Tracking](https://storage.googleapis.com/mediapipe-assets/Model%20Card%20Hand%20Tracking%20%28Lite_Full%29%20with%20Fairness%20Oct%202021.pdf) | [Google float16 v1](https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task) |
 | AndroidX: Jetpack Compose, Activity, Lifecycle, CameraX | UI, permissions, camera | Apache-2.0 | https://developer.android.com/jetpack/androidx |
 | kotlinx.serialization | JSON for check records | Apache-2.0 | https://github.com/Kotlin/kotlinx.serialization |
 | JUnit 4 (tests only, not in the APK) | Unit tests | EPL-1.0 | https://junit.org/junit4/ |
 
-Nothing else is copied into this repository. If a model or code from another project is added
-(for example Breathing Classification V2), list it here with its licence before merging.
+Both local files matched the Google downloads by SHA-256 on 17 Dec 2026.
+Face SHA-256 is `64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff`.
+See tools/README.md for the hand digest and desktop dependencies.

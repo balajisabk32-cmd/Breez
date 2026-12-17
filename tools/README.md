@@ -52,3 +52,42 @@ in image mode. Counts show model outputs, without ground-truth labels.
 OpenCV decoded 2,122 WebM frames and 1,538 frames from the second clip
 after FFmpeg MJPEG conversion (-q:v 2). Counts cover decoded frames only.
 No footage was committed. No training, grip, actuation or shake scoring was performed.
+
+## Presence accuracy, 17 Dec 2026
+
+I visually reviewed one sample per second from the two clips above and a third
+[CDC spacer demonstration](https://commons.wikimedia.org/wiki/File:Using_a_metered_dose_inhaler_with_a_spacer.webm).
+The first two clips had prior prediction results. I labelled the spacer clip before
+running inference. These are single-reviewer AI labels with no independent human
+verification. Repeated scenes and presenters limit generalization.
+
+| Samples | Target | Correct | Accuracy | Precision | Recall | F1 |
+|---|---|---:|---:|---:|---:|---:|
+| Original | Face | 94/124 | 75.81% | 100% | 70.00% | 82.35% |
+| Original | Hand | 105/124 | 84.68% | 100% | 76.83% | 86.90% |
+| Spacer | Face | 20/70 | 28.57% | 100% | 15.25% | 26.47% |
+| Spacer | Hand | 66/70 | 94.29% | 100% | 92.86% | 96.30% |
+| All | Face | 114/194 | 58.76% | 100% | 49.69% | 66.39% |
+| All | Hand | 171/194 | 88.14% | 100% | 83.33% | 90.91% |
+
+Labels count a recognizable face (including profile) or at least one visible
+hand, including blurred or partially covered hands and title photos.
+Predictions use exactly one detected face or any detected hand. No localization
+check was made. There were only 35 face-negative and 56 hand-negative samples.
+Excluding title and closing sequences (keeping seconds 11–55, 6–52 and 13–63
+respectively), accuracy was 79/143 for faces and 121/143 for hands.
+On the spacer clip 50 of 59 visible faces were missed. Keep missing pitch
+unknown and test frontal phone recordings separately. This measures desktop
+presence only, without testing angle, grip or technique correctness.
+
+Inspect [labels and predictions](presence.csv). To reproduce, download the three
+originals in order as cdc.webm, cdc.ogv and spacer.webm outside the repo.
+Run from the repo root with the environment above, adjusting paths as needed.
+
+```powershell
+ffmpeg -i ../cdc.ogv -an -c:v mjpeg -q:v 2 ../second.avi
+python tools/evaluate.py hand_landmarker.task ../cdc.webm ../second.avi ../spacer.webm | Set-Content -Encoding ascii ../results.csv
+```
+
+The script writes metrics to stderr. Decoder versions can shift sample alignment.
+Verify the decoded frame indices against the CSV before comparing runs.

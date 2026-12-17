@@ -1,0 +1,25 @@
+.gradle/
+.kotlin/
+build/
+/local.properties
+.idea/
+*.iml
+captures/
+.DS_Store
+__pycache__/
+.venv/
+*.mp4
+*.avi
+*.mov
+*.jsonl
+hand_landmarker.task
+
+# Release signing: never commit
+keystore.properties
+*.jks
+*.keystore
+
+# Raw audio never goes into the public repo (docs/team/02-balaji-android.md section 2),
+# except the team-only parity test files.
+*.wav
+!app/src/test/resources/*.wav

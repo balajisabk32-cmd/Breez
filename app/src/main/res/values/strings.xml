@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Breez</string>
+
+    <!-- Fix sentences (docs/team/03-santhosh-data-pitch.md section 6). Santhosh owns the wording
+         and adds res/values-hi/strings.xml with the checked Hindi versions. -->
+    <string name="fix_early">You pressed before breathing in. Start breathing in slowly first, then press.</string>
+    <string name="fix_late">You pressed late. Press as soon as you start breathing in.</string>
+    <string name="fix_short">Your breath in was short. Breathe in slowly for 3 to 5 seconds.</string>
+    <string name="fix_nohold">Hold your breath for about 10 seconds after the puff.</string>
+    <string name="fix_headdown">Lift your chin a little while you take the puff.</string>
+    <string name="fix_all_ok">Well done. All steps looked right.</string>
+    <string name="fix_no_breath">I could not hear your breath. Move the phone closer and breathe in through your mouth.</string>
+    <string name="fix_no_press">I didn\'t hear the inhaler press. Try again with the phone 15 cm away.</string>
+</resources>

@@ -1,5 +1,62 @@
 # Offline vision experiment
 
+## Experimental inhaler candidates
+
+After the setup below, run the lightweight detector with
+
+```powershell
+python tools/vision.py practice.mp4 hand_landmarker.task --pmdi
+python tools/train_pmdi.py ../second.avi ../spacer.webm ../cdc.webm
+```
+
+The first command adds an optional pmdi_candidate_xyxy pixel rectangle
+(left, top, right, bottom) or null. It never initializes the manual tracker
+or changes scores. The second command retrains and overwrites tools/pmdi.npy
+using the CDC sources below. Both paths run on desktop only.
+
+The linear SVM uses OpenCV HOG features. Training used 44 marked mouth frames
+and 42 spacer frames plus jitter, reflection and background crops from the
+same frames. The detector favours a white trainer with warm colours nearby.
+Lighting, skin tone, clothing, captions and different devices can affect it.
+
+The distance clip used another presenter and was excluded from fitting.
+Thresholds were tuned during development, including on the control videos.
+These numbers are development checks, with approximate AI-reviewed labels.
+
+| One sample per second | Result |
+|---|---|
+| CDC distance, seconds 11–55 | 27 TP, 17 TN, 0 FP, 1 FN for presence |
+| Same clip, candidate contains marked centre | 24/28 positives, 85.7% |
+| CDC ASL, no inhalers, 640×360 | 34/169 false positives |
+| Local dry-powder demonstration | Fired on all 69 samples, including all 15 negatives |
+
+For the distance clip, second 20 is cropped and ambiguous. It was counted
+as positive and missed. Centre coverage is a coarse location check. It does
+not measure box overlap. Two CPU runs produced identical weights with median
+detector times of 14.8 and 21.4 ms, excluding video decoding and other models.
+Keep this disabled for scoring until tested on new devices and backgrounds.
+
+### Slower comparison
+
+To run the optional [Grounding DINO Tiny ONNX](https://huggingface.co/onnx-community/grounding-dino-tiny-ONNX)
+experiment on a local clip, use the following commands after the base setup.
+
+```powershell
+python -m pip install onnxruntime==1.32.0
+curl.exe -fL https://huggingface.co/onnx-community/grounding-dino-tiny-ONNX/resolve/main/onnx/model_quantized.onnx -o dino.onnx
+Get-FileHash dino.onnx
+python tools/inhaler.py dino.onnx practice.mp4
+```
+
+SHA-256 70bf2d3310d1ae73769c96a71e00cbf2861eb33a1f4d97d84a108a7bf02c03c9.
+This uses the fixed prompt “asthma inhaler.” and one highest-scoring box
+per sampled second with a 0.25 cutoff. In 12 selected local video samples,
+8/9 positive boxes reached 0.50 intersection over union against approximate
+manual rectangles. All 3 negative samples triggered. Median CPU time was
+24 seconds per sample. No local video or user annotations are included.
+
+## Setup
+
 Python 3.12 on Windows. From the repository root in an activated virtual environment, run
 
 ```powershell

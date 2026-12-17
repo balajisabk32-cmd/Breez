@@ -114,6 +114,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video")
     parser.add_argument("hand_model")
+    parser.add_argument("--pmdi", action="store_true", help="Experimental white trainer region")
     parser.add_argument("--axis", nargs=4, type=int, metavar=("X1", "Y1", "X2", "Y2"))
     args = parser.parse_args()
     cap = cv2.VideoCapture(args.video)
@@ -123,6 +124,9 @@ def main():
         parser.error("Expected a readable constant-frame-rate video")
     tracker = Trainer(frame, args.axis) if args.axis else None
     fallback = face_fallback()
+    if args.pmdi:
+        from pmdi import candidate, load_detector
+        detector = load_detector()
     opts = vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=str(FACE)),
                                         num_faces=2, output_facial_transformation_matrixes=True)
     with vision.FaceLandmarker.create_from_options(opts) as face, \
@@ -130,6 +134,8 @@ def main():
         i = 0
         while ok:
             row = landmarks(frame, face, hand, fallback)
+            if args.pmdi:
+                row["pmdi_candidate_xyxy"] = candidate(detector, frame)
             if tracker:
                 row["tilt_deg"] = tracker.update(frame, i / fps)
             print(json.dumps(dict(t_ms=round(i * 1000 / fps), **row)))

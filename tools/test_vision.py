@@ -2,6 +2,30 @@ import unittest
 from unittest.mock import Mock
 
 from vision import Trainer, cv2, face_fallback, landmarks, np
+from pmdi import candidate, load_detector
+
+
+class InhalerTest(unittest.TestCase):
+    def test_blank_and_narrow_frames(self):
+        hog = load_detector()
+        for shape in [(240, 320, 3), (600, 20, 3)]:
+            self.assertIsNone(candidate(hog, np.zeros(shape, np.uint8)))
+
+    def test_candidate_rescaled_to_input_pixels(self):
+        hog = Mock()
+        hog.detectMultiScale.return_value = np.array([[40, 20, 32, 32]]), np.array([.7])
+        frame = np.full((480, 640, 3), [80, 110, 180], np.uint8)
+        frame[64:80, 104:120] = 255
+        self.assertEqual(candidate(hog, frame), [80, 40, 144, 104])
+
+    def test_prompt_box(self):
+        from inhaler import best_box
+        logits = np.full((2, 7), -10.)
+        logits[0, 0] = 10  # Ignore the special token.
+        boxes = np.array([[.5, .5, 1., 1.], [.25, .5, .6, .5]])
+        self.assertIsNone(best_box(logits, boxes, (100, 200))["box"])
+        logits[1, 2] = 3
+        self.assertEqual(best_box(logits, boxes, (100, 200))["box"], [0, 25, 110, 75])
 
 
 class FaceTest(unittest.TestCase):

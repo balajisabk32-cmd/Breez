@@ -19,3 +19,8 @@ Desktop face fallback uses [YuNet 2023mar](https://github.com/opencv/opencv_zoo/
 from OpenCV Zoo, distributed unmodified as tools/yunet.onnx under the
 [MIT licence](tools/YUNET-LICENSE). SHA-256
 `8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4`.
+
+The optional [Grounding DINO Tiny ONNX model](https://huggingface.co/onnx-community/grounding-dino-tiny-ONNX)
+is listed as Apache-2.0 and downloaded separately. The bundled pmdi.npy
+contains Breez linear SVM coefficients trained on two CDC demonstrations
+listed in tools/README.md. Neither detector is bundled in Android.

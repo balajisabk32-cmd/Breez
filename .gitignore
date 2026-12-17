@@ -13,6 +13,7 @@ __pycache__/
 *.mov
 *.jsonl
 hand_landmarker.task
+dino.onnx
 
 # Release signing: never commit
 keystore.properties

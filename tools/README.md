@@ -76,6 +76,24 @@ a crossfade produced multiple boxes. The evaluator requires exactly one.
 The CSV records the detector even for multiple boxes. The fallback does
 not improve landmark or pitch coverage. Hand predictions were unchanged.
 
+## Unseen video checks, 17 Dec 2026
+
+Used desktop commit cc488e7 unchanged. One AI reviewer labelled one frame
+per second before inference. Face present means one recognizable face,
+including partially covered faces. A cropped chin or back of a head alone
+counts as absent. Repeated frames from a clip are correlated.
+
+| Video | MediaPipe correct | With fallback | TP | TN | FP | FN |
+|---|---:|---:|---:|---:|---:|---:|
+| Local inhaler demonstration, 360×640 | 54/69 | 69/69 | 41 | 28 | 0 | 0 |
+| [CDC ASL demonstration](https://commons.wikimedia.org/wiki/File:ASL_Video_Series-_Use_of_Cloth_Face_Coverings_to_Help_Slow_the_Spread_of_COVID-19.webm), resized to 640×360 with INTER_AREA | 27/169 | 164/169 | 143 | 21 | 2 | 3 |
+
+All 15 additional local detections were visually checked. Only aggregate
+results are included for that video. The [ASL results](asl_holdout.csv)
+include false positives during hands-only shots at 128 and 132 seconds
+and misses during mask placement at 139–141 seconds. These checks measure
+single-face presence only. YuNet cannot supply missing pitch.
+
 ## Original MediaPipe presence baseline, 17 Dec 2026
 
 I visually reviewed one sample per second from the two clips above and a third

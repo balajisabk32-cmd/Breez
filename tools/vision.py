@@ -114,7 +114,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video")
     parser.add_argument("hand_model")
-    parser.add_argument("--pmdi", action="store_true", help="Experimental white trainer region")
+    device = parser.add_mutually_exclusive_group()
+    device.add_argument("--pmdi", action="store_true", help="Experimental white trainer region")
+    device.add_argument("--blue-pmdi", action="store_true", help="Experimental blue inhaler region")
     parser.add_argument("--axis", nargs=4, type=int, metavar=("X1", "Y1", "X2", "Y2"))
     args = parser.parse_args()
     cap = cv2.VideoCapture(args.video)
@@ -127,6 +129,9 @@ def main():
     if args.pmdi:
         from pmdi import candidate, load_detector
         detector = load_detector()
+    elif args.blue_pmdi:
+        from blue_inhaler import WEIGHTS, detect as candidate
+        detector = np.load(WEIGHTS, allow_pickle=False)
     opts = vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=str(FACE)),
                                         num_faces=2, output_facial_transformation_matrixes=True)
     with vision.FaceLandmarker.create_from_options(opts) as face, \
@@ -134,7 +139,7 @@ def main():
         i = 0
         while ok:
             row = landmarks(frame, face, hand, fallback)
-            if args.pmdi:
+            if args.pmdi or args.blue_pmdi:
                 row["pmdi_candidate_xyxy"] = candidate(detector, frame)
             if tracker:
                 row["tilt_deg"] = tracker.update(frame, i / fps)

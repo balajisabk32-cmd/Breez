@@ -1,5 +1,41 @@
 # Offline vision experiment
 
+## Blue inhaler experiment, 17 Dec 2026
+
+After setup below, choose the blue model for a blue device. The training
+command is optional and replaces tools/blue_inhaler.npy.
+
+```powershell
+python tools/vision.py practice.mp4 hand_landmarker.task --blue-pmdi
+python tools/train_blue.py "$HOME/Downloads/Inhaler Project.v2i.coco.zip"
+```
+
+The desktop detector returns one pmdi_candidate_xyxy rectangle or null.
+It proposes blue regions and uses a linear SVM on colour and shape to reject
+other objects, including spacers. Use --pmdi separately for white trainers.
+Neither option validates technique or affects Android scoring.
+
+RoboCanes v2 contains 140 train and 36 test images. No exact pixel duplicates
+were found. Nine training images within five bits of a test image on a
+64-bit difference hash were excluded. The remaining 131 training images
+include 68 positives. Four folds on these images were used for parameter
+selection. Similar settings and objects still recur across the split.
+
+| Model on 36 test images | TP | TN | FP | FN | Presence accuracy | IoU ≥ 0.50 on 24 inhalers |
+|---|---:|---:|---:|---:|---:|---:|
+| Previous white trainer | 24 | 0 | 12 | 0 | 66.67% | 2/24 |
+| Blue inhaler | 23 | 12 | 0 | 1 | 97.22% | 21/24 |
+
+Presence counts any candidate. Localization requires the intersection of
+predicted and labelled boxes to cover at least half their union. Blue model
+median CPU time was 3.3–3.8 ms per image across two runs, detector only.
+
+On prior footage the blue model found just 1/28 white CDC positives and
+1/54 local dry-powder positives. It triggered on 2/15 local negatives and
+10/169 ASL samples. These tabletop results cannot establish handheld accuracy.
+Next evaluate independent handheld blue pMDI clips with real grip occlusion,
+different lighting and blue lookalikes.
+
 ## Experimental inhaler candidates
 
 After the setup below, run the lightweight detector with

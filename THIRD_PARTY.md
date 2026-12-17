@@ -24,3 +24,11 @@ The optional [Grounding DINO Tiny ONNX model](https://huggingface.co/onnx-commun
 is listed as Apache-2.0 and downloaded separately. The bundled pmdi.npy
 contains Breez linear SVM coefficients trained on two CDC demonstrations
 listed in tools/README.md. Neither detector is bundled in Android.
+
+The desktop blue inhaler SVM was trained on RoboCanes,
+[Inhaler Project Dataset](https://universe.roboflow.com/robocanes/inhaler-project),
+Roboflow Universe, March 2025, COCO v2 export accessed 17 Dec 2026,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Training filtered near duplicates, sampled regions, resized and reflected
+features and fitted new coefficients. Only coefficients are included.
+Export SHA-256 `b0791f53b7f86a1659444ad8eab4b1b492a3b947ad6d68331caea9ed8fb63b2e`.

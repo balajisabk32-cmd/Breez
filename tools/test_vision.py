@@ -3,9 +3,27 @@ from unittest.mock import Mock
 
 from vision import Trainer, cv2, face_fallback, landmarks, np
 from pmdi import candidate, load_detector
+import blue_inhaler as blue
+from train_blue import iou
 
 
 class InhalerTest(unittest.TestCase):
+    def test_blue_model_and_bounds(self):
+        weights = np.load(blue.WEIGHTS, allow_pickle=False)
+        frame = np.zeros((320, 240, 3), np.uint8)
+        self.assertIsNone(blue.detect(weights, frame))
+        frame[0:30, 180:240] = [180, 90, 50]
+        (box, vector), = blue.regions(frame)
+        self.assertEqual(len(vector)+1, len(weights))
+        self.assertEqual((box[1], box[2]), (0, 240))
+        self.assertIsNone(blue.detect(np.zeros_like(weights), frame))
+
+    def test_inhaler_overlap(self):
+        box = [10, 10, 50, 50]
+        self.assertEqual(iou(box, None), 0)
+        self.assertEqual(iou(box, [50, 50, 60, 60]), 0)
+        self.assertEqual(iou(box, [10, 10, 30, 50]), .5)
+
     def test_blank_and_narrow_frames(self):
         hog = load_detector()
         for shape in [(240, 320, 3), (600, 20, 3)]:

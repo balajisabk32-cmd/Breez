@@ -16,7 +16,10 @@ and a practice trainer. Replace the example axis with top x/y then base x/y pixe
 in the first decoded frame. Omit the axis for face and hand inference alone.
 Any selected textured object can be tracked. This does not identify an inhaler.
 
-Output is local JSON Lines. Keep clips and landmark data private. Pitch is raw and
+Output is local JSON Lines. When MediaPipe returns no face, the desktop tool
+runs the bundled YuNet detector at 0.80 confidence. The face_source field
+identifies the detector, or is null if neither returned a face. A YuNet box
+provides no pitch. Keep clips and landmark data private. Pitch is raw and
 uncalibrated. Tilt is signed relative to image vertical. Null means unknown.
 Tracking loss invalidates the motion summary. Restart with a new selection.
 Two alternating vertical movements of at least 15% of initial axis length,
@@ -53,7 +56,27 @@ OpenCV decoded 2,122 WebM frames and 1,538 frames from the second clip
 after FFmpeg MJPEG conversion (-q:v 2). Counts cover decoded frames only.
 No footage was committed. No training, grip, actuation or shake scoring was performed.
 
-## Presence accuracy, 17 Dec 2026
+## Face detection update, 17 Dec 2026
+
+Desktop replay now uses MediaPipe with a YuNet fallback. Both algorithms
+and thresholds were compared on these same samples. These results describe
+development data only. Android still uses MediaPipe alone.
+
+| Clip | MediaPipe correct | With fallback | Accuracy with fallback |
+|---|---:|---:|---:|
+| Distance | 54/71 | 71/71 | 100% |
+| Mouth | 40/53 | 53/53 | 100% |
+| Spacer | 20/70 | 69/70 | 98.57% |
+| Total | 114/194 | 193/194 | 99.48% |
+
+158 true positives, 35 true negatives, zero false positives and one missed
+single-face decision. Precision 100%, recall 99.37%, F1 99.68%.
+All 79 recovered crops visually contained a face. At spacer second 37,
+a crossfade produced multiple boxes. The evaluator requires exactly one.
+The CSV records the detector even for multiple boxes. The fallback does
+not improve landmark or pitch coverage. Hand predictions were unchanged.
+
+## Original MediaPipe presence baseline, 17 Dec 2026
 
 I visually reviewed one sample per second from the two clips above and a third
 [CDC spacer demonstration](https://commons.wikimedia.org/wiki/File:Using_a_metered_dose_inhaler_with_a_spacer.webm).
@@ -80,7 +103,7 @@ On the spacer clip 50 of 59 visible faces were missed. Keep missing pitch
 unknown and test frontal phone recordings separately. This measures desktop
 presence only, without testing angle, grip or technique correctness.
 
-Inspect [labels and predictions](presence.csv). To reproduce, download the three
+Inspect [labels and current predictions](presence.csv). To reproduce the updated evaluation, download the three
 originals in order as cdc.webm, cdc.ogv and spacer.webm outside the repo.
 Run from the repo root with the environment above, adjusting paths as needed.
 

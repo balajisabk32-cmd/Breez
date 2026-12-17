@@ -14,3 +14,8 @@ Breez is Apache-2.0 (see `LICENSE`). It uses these third-party parts, unmodified
 Both local files matched the Google downloads by SHA-256 on 17 Dec 2026.
 Face SHA-256 is `64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff`.
 See tools/README.md for the hand digest and desktop dependencies.
+
+Desktop face fallback uses [YuNet 2023mar](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet)
+from OpenCV Zoo, distributed unmodified as tools/yunet.onnx under the
+[MIT licence](tools/YUNET-LICENSE). SHA-256
+`8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4`.

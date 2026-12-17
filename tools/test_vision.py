@@ -1,6 +1,30 @@
 import unittest
+from unittest.mock import Mock
 
-from vision import Trainer, cv2, np
+from vision import Trainer, cv2, face_fallback, landmarks, np
+
+
+class FaceTest(unittest.TestCase):
+    def test_visibility_without_pose(self):
+        frame = np.zeros((240, 320, 3), np.uint8)
+        face, hand = Mock(), Mock()
+        face.detect.return_value.face_landmarks = []
+        face.detect.return_value.facial_transformation_matrixes = []
+        hand.detect.return_value.hand_landmarks = []
+        blank = landmarks(frame, face, hand, face_fallback())
+        self.assertEqual(blank["faces"], 0)
+        self.assertIsNone(blank["face_source"])
+        detector = Mock()
+        detector.detect.return_value = None, np.ones((1, 15))
+        row = landmarks(frame, face, hand, detector)
+        detector.setInputSize.assert_called_once_with((320, 240))
+        self.assertEqual((row["faces"], row["face_source"]), (1, "yunet"))
+        self.assertIsNone(row["pitch_deg"])
+
+        face.detect.return_value.face_landmarks = [[], []]
+        row = landmarks(frame, face, hand, detector)
+        self.assertEqual(row["faces"], 2)
+        detector.detect.assert_called_once()
 
 
 class TrackingTest(unittest.TestCase):

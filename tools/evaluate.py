@@ -3,7 +3,7 @@ import argparse
 import csv
 import sys
 
-from vision import FACE, cv2, landmarks, mp, vision
+from vision import FACE, cv2, face_fallback, landmarks, mp, vision
 
 # Inclusive sample seconds, labelled from the decoded images.
 # name, sample count, face interval, hand intervals
@@ -50,18 +50,20 @@ def main():
     opts = vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=str(FACE)),
                                         num_faces=2, output_facial_transformation_matrixes=True)
     rows = []
+    fallback = face_fallback()
     with vision.FaceLandmarker.create_from_options(opts) as face, \
             vision.HandLandmarker.create_from_model_path(args.hand_model) as hand:
         for name, count, (start, end), hands in LABELS:
             before = len(rows)
             for s, i, frame in samples(getattr(args, name)):
-                result = landmarks(frame, face, hand)
+                result = landmarks(frame, face, hand, fallback)
                 rows.append((name, s, i, int(start <= s <= end), int(result["faces"] == 1),
-                             int(any(a <= s <= b for a, b in hands)), int(result["hands"] > 0)))
+                             int(any(a <= s <= b for a, b in hands)), int(result["hands"] > 0),
+                             result["face_source"]))
             if len(rows) - before != count:
                 raise ValueError(f"{name}: expected {count} samples, check input and decoder")
     writer = csv.writer(sys.stdout, lineterminator="\n")
-    writer.writerow("clip second frame face_label face_pred hand_label hand_pred".split())
+    writer.writerow("clip second frame face_label face_pred hand_label hand_pred face_source".split())
     writer.writerows(rows)
     print("clip model TP TN FP FN accuracy precision recall F1", file=sys.stderr)
     for group in ["distance", "mouth", "original", "spacer", "all"]:

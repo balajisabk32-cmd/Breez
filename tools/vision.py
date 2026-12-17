@@ -11,7 +11,12 @@ FACE = Path(__file__).resolve().parents[1] / "app/src/main/assets/face_landmarke
 vision = mp.tasks.vision
 
 
-def landmarks(frame, face, hand):
+def face_fallback():
+    path = Path(__file__).with_name("yunet.onnx")
+    return cv2.FaceDetectorYN.create(str(path), "", (640, 480), score_threshold=.8)
+
+
+def landmarks(frame, face, hand, fallback):
     image = mp.Image(image_format=mp.ImageFormat.SRGB,
                      data=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
     faces = face.detect(image)
@@ -20,7 +25,15 @@ def landmarks(frame, face, hand):
     if len(faces.facial_transformation_matrixes) == 1:
         m = faces.facial_transformation_matrixes[0]
         pitch = round(float(np.degrees(np.arctan2(m[2, 1], m[2, 2]))), 2)
-    return dict(faces=len(faces.face_landmarks), pitch_deg=pitch,
+    count = len(faces.face_landmarks)
+    source = "mediapipe" if count else None
+    if not count:
+        # YuNet boxes establish visibility only. Never infer pitch from a box.
+        fallback.setInputSize(frame.shape[1::-1])
+        _, boxes = fallback.detect(frame)
+        if boxes is not None and len(boxes):
+            count, source = len(boxes), "yunet"
+    return dict(faces=count, face_source=source, pitch_deg=pitch,
                 hands=len(hands), index_tips=[[p[8].x, p[8].y] for p in hands])
 
 
@@ -109,13 +122,14 @@ def main():
     if not ok or not np.isfinite(fps) or fps <= 0:
         parser.error("Expected a readable constant-frame-rate video")
     tracker = Trainer(frame, args.axis) if args.axis else None
+    fallback = face_fallback()
     opts = vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=str(FACE)),
                                         num_faces=2, output_facial_transformation_matrixes=True)
     with vision.FaceLandmarker.create_from_options(opts) as face, \
             vision.HandLandmarker.create_from_model_path(args.hand_model) as hand:
         i = 0
         while ok:
-            row = landmarks(frame, face, hand)
+            row = landmarks(frame, face, hand, fallback)
             if tracker:
                 row["tilt_deg"] = tracker.update(frame, i / fps)
             print(json.dumps(dict(t_ms=round(i * 1000 / fps), **row)))

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Breez · Camera breathing test</title>
+<style>
+  body { font: 16px/1.45 system-ui; color: #153c42; background: #eff6f4; max-width: 860px; margin: 20px auto; padding: 0 16px; }
+  h1 { margin: 0 0 6px; font-size: 1.6rem; }
+  .hint { margin: 0 0 12px; color: #2b5a61; }
+  nav { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  button, .file { font: inherit; padding: 9px 14px; border: 1px solid #91aaa9; border-radius: 7px; background: white; color: inherit; cursor: pointer; }
+  #start { background: #135b55; color: white; border-color: #135b55; }
+  button:disabled { opacity: .48; cursor: default; }
+  canvas#view { width: 100%; background: #163239; border-radius: 10px; max-height: 54vh; object-fit: contain; display: block; }
+  canvas#wave { width: 100%; height: 110px; background: #f1f4f4; border: 1px solid #c9dbda; border-radius: 8px; display: block; margin: 8px 0; }
+  .phase { font-size: 1.45rem; font-weight: 700; margin: 10px 0 2px; }
+  output { display: block; font-weight: 650; margin: 6px 0; font-size: 1.1rem; }
+  video { display: none; }
+  pre, textarea { white-space: pre-wrap; font: 13px/1.45 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+  pre { background: #e1eeec; padding: 9px 12px; border-radius: 7px; }
+  textarea { box-sizing: border-box; width: 100%; height: 150px; padding: 8px; border: 1px solid #b5cccc; border-radius: 7px; }
+  .note { font-size: 13px; color: #365c62; margin: 4px 0 10px; }
+</style>
+<h1>Camera breathing test (browser)</h1>
+<p class="hint">Stand <strong>50–80 cm</strong> from the webcam in good lighting wearing a patterned/textured shirt, with <strong>both shoulders and your upper chest</strong> visible.</p>
+<nav>
+  <button id="start">Start camera</button>
+  <button id="stop" disabled>Stop</button>
+  <button id="reset" disabled>Reset</button>
+  <label class="file">Replay video<input id="file" type="file" accept="video/*" hidden></label>
+  <button id="again" disabled>Replay again</button>
+</nav>
+<p id="message" role="status">Camera off</p>
+<canvas id="view" width="640" height="480"></canvas>
+<video muted playsinline preload="auto"></video>
+<div id="phase" class="phase">Acquiring</div>
+<div id="reason" class="note">Click Start camera and show both shoulders</div>
+<output id="result">0 breaths · — /min (0 cycles in window) · signal quality 0%</output>
+<canvas id="wave" width="640" height="110"></canvas>
+<div class="note">Chest waveform, last 30 s (up = chest rising). Shaded = unreliable. Green dots = tracked chest · Red = rejected · Cyan = background.</div>
+<pre id="stats">Waiting for frames…</pre>
+<h3>Event log</h3>
+<textarea readonly id="log" aria-label="Breathing event log"></textarea>
+<script src="config.js"></script>
+<script src="../shake/vendor/vision.js"></script>
+<script src="../shake/vendor/hand-assets.js"></script>
+<script src="vision_flow.js"></script>
+<script src="breathing.js"></script>
+<script src="worker.js"></script>
+<script src="app.js"></script>
+</html>

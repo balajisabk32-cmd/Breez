@@ -29,6 +29,8 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import local.shakelab.breathing.BreathPhase
+import local.shakelab.breathing.BreathingObservation
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -49,6 +51,7 @@ private fun Lab() {
     val logs=remember { mutableStateListOf<String>() }
     val clock=remember { SimpleDateFormat("HH:mm:ss.SSS",Locale.US) }
     var logged by remember { mutableLongStateOf(0L) }
+    var breathingOn by remember { mutableStateOf(false) }
     fun stop(message:String) {
         camera?.close()
         camera=null
@@ -78,6 +81,7 @@ private fun Lab() {
             }
             reading=next
         },{ stop(it) })
+        session.breathingEnabled=breathingOn
         camera=session
         session.start(owner)
     }
@@ -97,7 +101,13 @@ private fun Lab() {
             OutlinedButton(onClick={stop("Camera stopped")},enabled=camera!=null,contentPadding=PaddingValues(10.dp)) { Text("Stop Camera") }
             TextButton(onClick={reset()}) { Text("Reset") }
         }
+        Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically) {
+            Switch(checked=breathingOn,onCheckedChange={ breathingOn=it; camera?.breathingEnabled=it })
+            Spacer(Modifier.width(8.dp))
+            Text("Breathing (camera, experimental)")
+        }
         Preview(image,r) { camera?.select(it) }
+        if(breathingOn) Breathing(r.breathing,camera?.breathingStatus,camera?.poseInferenceMs ?: 0f)
         if(camera!=null) Text("If tracking misses your fist, tap it once and shake comfortably.",
             style=MaterialTheme.typography.bodySmall)
         Text("${r.count} shakes · ${r.state}",style=MaterialTheme.typography.titleLarge)
@@ -158,5 +168,58 @@ private fun Preview(bitmap:Bitmap?, r:Reading, select:(Point)->Unit) {
             hand.points.forEach { drawCircle(color,2.dp.toPx(),at(it.x,it.y)) }
         }
         r.regionBox?.let { outline(it,Color.Yellow,"Motion") }
+        r.breathing?.let { b ->
+            val roi=b.roi ?: return@let
+            val k=bitmap.width.toFloat()/b.frameWidth
+            outline(Box(roi.left*k,roi.top*k,roi.right*k,roi.bottom*k),Color.Magenta,"Chest · ${b.phase.label}")
+        }
     }
+}
+
+private fun BreathPhase.color() = when(this) {
+    BreathPhase.INHALATION -> Color(0xff0b7a3e)
+    BreathPhase.EXHALATION -> Color(0xff1f5fbf)
+    BreathPhase.PAUSE, BreathPhase.NO_MOVEMENT -> Color(0xff6b6b6b)
+    BreathPhase.UNCERTAIN, BreathPhase.ACQUIRING -> Color(0xffac3900)
+}
+
+@Composable
+private fun Breathing(b:BreathingObservation?,error:String?,poseMs:Float) {
+    if(error!=null) { Text("Breathing unavailable: $error",color=Color(0xffac3900)); return }
+    if(b==null) { Text("Breathing: waiting for frames…"); return }
+    Text(b.phase.label,style=MaterialTheme.typography.titleLarge,color=b.phase.color())
+    if(b.reason.isNotEmpty()) Text(b.reason,style=MaterialTheme.typography.bodySmall)
+    Text("${b.breathCount} breaths · ${b.breathsPerMinute?.let { "%.1f".format(Locale.US,it) } ?: "—"} /min "+
+        "(${b.cyclesInWindow} cycles in window) · signal quality ${(b.confidence*100).toInt()}%")
+    Waveform(b)
+    Text("Chest points ${b.trackedPoints} · background ${b.backgroundPoints} · ${b.processingMs.f()} ms · pose ${poseMs.f()} ms · "+
+        "threshold ${b.amplitudeThreshold.f()} / noise ${b.noiseAmplitude.f()} mSW",style=MaterialTheme.typography.bodySmall)
+    Text("Quality is a tracking heuristic, not a probability. No detectable movement is not a confirmed breath-hold.",
+        style=MaterialTheme.typography.bodySmall)
+}
+
+@Composable
+private fun Waveform(b:BreathingObservation) {
+    val color=b.phase.color()
+    Canvas(Modifier.fillMaxWidth().height(110.dp).background(Color(0xfff1f4f4))) {
+        val values=b.waveform
+        val finite=values.filter { it.isFinite() }
+        val scale=maxOf(finite.maxOfOrNull { kotlin.math.abs(it) } ?: 0f,2*b.amplitudeThreshold,1f)
+        val mid=size.height/2
+        drawLine(Color.LightGray,Offset(0f,mid),Offset(size.width,mid))
+        val step=size.width/(values.size-1).coerceAtLeast(1)
+        var previous:Offset?=null
+        values.forEachIndexed { i,v ->
+            if(!v.isFinite()) {
+                drawRect(Color(0x22ac3900),Offset(i*step,0f),Size(step+1,size.height))
+                previous=null
+                return@forEachIndexed
+            }
+            val p=Offset(i*step,mid-v/scale*(size.height*.45f))
+            previous?.let { drawLine(color,it,p,strokeWidth=2.dp.toPx()) }
+            previous=p
+        }
+    }
+    Text("Chest waveform, last ${b.waveform.size/b.sampleRateHz.toInt()} s (up = chest rising). Shaded: unreliable.",
+        style=MaterialTheme.typography.bodySmall)
 }

@@ -12,6 +12,15 @@ Added standalone `ShakeLab/` (CameraX + MediaPipe `HandLandmarker` dual-hand emp
 - Run `.\gradlew.bat testDebugUnitTest --no-daemon` inside `ShakeLab/`: `TrackingTest` passed 9/9; `RegionMotionTest` passed 3/4 (`pixelReplay` skipped without `SHAKE_REPLAY` file).
 - Physical device tests on `realme RMX5070` (Android 16) verified empty-hand shake counting at 1.7–4.0 Hz (~15–20 FPS) before `PalmFlow` / `RegionMotion` blur recovery; full Phase 4/5 re-test on phone with `PalmFlow`/`RegionMotion` remains pending.
 
+## Camera breathing module (ShakeLab, 18 Dec)
+
+- Code: `ShakeLab/src/main/java/local/shakelab/breathing/` (pure Kotlin + OpenCV; only `PoseSource` uses Android). It is hooked into `Camera.kt` on the same analyzer frames and switched on with "Breathing (camera, experimental)" in the UI (default off). Shake/hand code paths are unchanged apart from an optional `Reading.breathing` field.
+- Pipeline: MediaPipe pose lite (bundled `pose_landmarker_lite.task`, ~5 Hz, person mask) → chest ROI → OpenCV LK with forward-backward check and background RANSAC camera compensation → hand/inhaler/face exclusion → 10 Hz band-pass (0.05–1 Hz) → velocity phase machine and drift-corrected cycle validation → median-period rate over 30 s. Missing motion is reported as "No detectable movement", never as a breath-hold.
+- Deps: `org.opencv:opencv:4.9.0` (app), `org.openpnp:opencv:4.9.0-0` (tests only). APK ABIs limited to arm64-v8a + x86_64.
+- Run `.\gradlew.bat testDebugUnitTest --no-daemon` inside `ShakeLab/`. Results: BreathAnalyzerTest 4/4 and BreathingScenarioTest 16/16 (synthetic rendered frames, report in `build/reports/breathing/scenarios.md`); existing TrackingTest 9/9 and RegionMotionTest 3/4 with 1 skipped are unchanged.
+- Synthetic results only (not people): normal, tremor, hand waving, deep breaths, 0.5 px shallow → counts match GT and 15.0 bpm; 15 s hold → 9/9 cycles, no cycle inside the hold, 100% "no movement"; plain shirt / dark / noisy → Uncertain, 0 false breaths; pans, sway and pose loss lose 2–4 cycles while Uncertain. Phase label lag ~0.6–0.9 s.
+- Not verified: any real person or phone. Device test procedure is in `ShakeLab/README.md`. The camera must see both shoulders (~50–80 cm); at the 15 cm inhaler distance the chest is not visible.
+
 ## Android WebView and earlier work
 
 - Development branch `santhosh`, formerly `santhosh/dual-hand-shake`.

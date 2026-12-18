@@ -38,3 +38,48 @@ After warmup, sample the displayed FPS and milliseconds per frame once per secon
 ## Sources
 
 The hand model is the MediaPipe hand_landmarker float16 v1 task (SHA-256 FBC2A30080C3C557093B5DDFC334698132EB341044CCEE322CCF8BCF3607CDE1). The blue_inhaler.npy weights and cycle logic originate in Breez. Its blue SVM was trained on RoboCanes [Inhaler Project Dataset](https://universe.roboflow.com/robocanes/inhaler-project), COCO v2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Only the trained coefficients are packaged. The app measures visible motion and has no clinical technique scoring.
+
+## Camera breathing (experimental)
+
+Turn on **Breathing (camera, experimental)** before or during a session. The module uses the same CameraX frames as the shake tracker; it does not open a second camera. Hand tracking and shake counting keep working with the switch on or off.
+
+What it does, per frame (code in `src/main/java/local/shakelab/breathing/`):
+
+1. **Chest ROI** — MediaPipe Pose Landmarker lite (bundled, CPU, about 5 Hz) gives the shoulders (11, 12), hips (23, 24) when visible, the face points, and a person mask. The ROI runs from just above the shoulder line to about half the torso length (1.1 shoulder widths when hips are out of frame).
+2. **Optical flow** — OpenCV pyramidal Lucas-Kanade with a forward-backward check tracks up to 80 corners inside the ROI. Corners are seeded only on the person (the mask is eroded by half an LK window), never inside hand, fist-region, inhaler or face boxes.
+3. **Compensation** — a RANSAC similarity transform fitted to background corners removes camera motion. Landmark jitter is handled by smoothing the pose ROI and re-anchoring only beyond a deadband; the waveform comes from flow, not landmarks. MAD outlier rejection drops corners that move unlike the chest, such as an undetected hand. Fast body or camera motion makes the output Uncertain and restarts the filters afterwards.
+4. **Signal** — the mean vertical motion is integrated in thousandths of shoulder width (mSW), resampled to 10 Hz, smoothed, and band-passed (0.05–1.0 Hz by default, `BreathingConfig`).
+5. **Phases** — a velocity state machine with adaptive thresholds (noise-based, absolute and relative to recent breaths) and a 200 ms debounce reports Inhalation, Exhalation, Pause, No detectable movement (after 5 s still), Uncertain or Acquiring.
+6. **Cycles and rate** — a hysteresis extremum detector finds trough → peak → trough. A cycle counts only if its durations are plausible, its drift-corrected amplitude exceeds the adaptive threshold, and at most 20% of its samples are unreliable. The rate is the median period of validated cycles in a 30 s window and stays blank until there are two.
+7. **Reacquisition** — without a pose, the ROI follows the flow for 2 s and is then dropped until the shoulders are found again.
+
+The screen shows the magenta chest ROI, the waveform (shaded where unreliable), phase, breath count, rate, signal quality (a heuristic product of tracking, lighting, occlusion, motion, pose and signal-to-noise terms; not a probability), point counts and timings.
+
+**"No detectable movement" is not a confirmed breath-hold.** It is shown only when tracking is good enough that a small breath would have been visible; otherwise the module answers Uncertain.
+
+For fusion with the microphone detector later, `BreathingDetector.update()` returns `BreathingObservation.events` (inhale/exhale onsets, cycles, no-movement, uncertain, reacquired) stamped with the camera capture time. Onset times are moved back by the estimated filter delay (`BreathAnalyzer.filterDelayMs`, about 0.4 s). The live label itself lags the real motion by about 0.6–0.9 s.
+
+### Test it
+
+Unit and scenario tests (desktop JVM, real OpenCV via OpenPnP, no phone needed):
+
+```powershell
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+.\gradlew.bat testDebugUnitTest --no-daemon
+type build\reports\breathing\scenarios.md
+```
+
+`BreathingScenarioTest` renders textured-torso frames whose texture is warped by a scripted breathing waveform. It adds sensor noise, frame jitter and drops, 2 px pose-landmark jitter, and the scripted hands, inhaler, camera motion, sway, pose loss and lighting. The detector sees only pixels and noisy landmarks; ground truth comes from the script. These scenes are not people. The results do not establish accuracy on real users.
+
+On a phone, with the stand about 50–80 cm away so that both shoulders and the upper chest are in frame (the usual 15 cm inhaler distance shows only the face), record for each trial: true breaths counted by an observer, displayed count, rate, phases, Uncertain periods and FPS.
+
+- Normal breathing for 60 s, then 60 s while counting breaths aloud in your head.
+- Three deep inhalations and slow exhalations.
+- Breath-hold for 10–15 s. Expect Pause, then No detectable movement, never "breath-hold".
+- Wave a hand in front of the lower chest while breathing normally.
+- Inhaler practice with a trainer: shake, bring it to the mouth, inhale, hold, exhale.
+- Move or tap the phone and lean or shift in the chair. Expect Uncertain, then recovery.
+- Leave the frame for 5 s and come back. Expect Reacquiring, then a new waveform.
+- Dim the room. Expect Uncertain ("Too dark" or "Low signal quality").
+
+Note the device, distance, lighting and clothing. Plain, untextured clothing gives few trackable corners and usually yields Uncertain.

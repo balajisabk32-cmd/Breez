@@ -16,6 +16,15 @@ import com.google.mediapipe.tasks.core.BaseOptions
 import com.google.mediapipe.tasks.core.Delegate
 import com.google.mediapipe.tasks.vision.core.RunningMode
 import com.google.mediapipe.tasks.vision.handlandmarker.HandLandmarker
+import local.shakelab.breathing.BreathingConfig
+import local.shakelab.breathing.BreathingDetector
+import local.shakelab.breathing.BreathingObservation
+import local.shakelab.breathing.PoseSource
+import local.shakelab.breathing.Roi
+import org.opencv.android.OpenCVLoader
+import org.opencv.android.Utils
+import org.opencv.core.Mat
+import org.opencv.imgproc.Imgproc
 import java.util.Locale
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicInteger
@@ -54,6 +63,19 @@ class Camera(private val context: Context, private val onFrame: (Bitmap,Reading)
     private var lastLoggedMs = 0L
     private var lastLoggedCount = -1
     private var lastLoggedState = ""
+
+    // Breathing module. It reuses this analyzer's frames; no second camera is opened.
+    /** Switched from the UI thread; read on the analyzer thread. */
+    @Volatile var breathingEnabled = false
+    private val breathingConfig = BreathingConfig()
+    private var breathing: BreathingDetector? = null
+    private var pose: PoseSource? = null
+    private var breathingOn = false
+    private var breathingEpoch = -1
+    private var breathingError: String? = null
+    // Created after OpenCV's native library is loaded.
+    private var rgba: Mat? = null
+    private var gray: Mat? = null
 
     fun start(owner: LifecycleOwner) {
         val future = ProcessCameraProvider.getInstance(context)
@@ -141,6 +163,15 @@ class Camera(private val context: Context, private val onFrame: (Bitmap,Reading)
                     postScale(-scale,scale)
                 }
                 val bitmap = Bitmap.createBitmap(raw,0,0,raw.width,raw.height,matrix,true)
+                // Breathing needs finer detail than hand tracking, so it gets its own scaled copy
+                // of the same frame (same rotation and mirroring, so normalised coordinates match).
+                val breathingFrame = if (breathingEnabled) {
+                    val s = breathingConfig.analysisMaxSide.toFloat()/max(raw.width,raw.height)
+                    Bitmap.createBitmap(raw,0,0,raw.width,raw.height,Matrix().apply {
+                        postRotate(frame.imageInfo.rotationDegrees.toFloat())
+                        postScale(-s,s)
+                    },true)
+                } else null
                 raw.recycle()
                 val result=latest.getAndSet(null)?.takeIf { it.epoch==ticket && t-it.time in 0..300 }
                 submit(bitmap,t,ticket)
@@ -153,7 +184,8 @@ class Camera(private val context: Context, private val onFrame: (Bitmap,Reading)
                     lastResult=t
                 } else if (t-lastResult>300) lastReading=Reading(count=lastReading.count,reason="Finding hand")
                 selection.getAndSet(null)?.let { sampler.select(it,t) }
-                val reading=sampler.update(pixels,t,lastReading,result!=null)
+                val motionReading=sampler.update(pixels,t,lastReading,result!=null)
+                val reading=motionReading.copy(breathing=breathe(breathingFrame,bitmap,t,ticket,motionReading))
                 val end = SystemClock.elapsedRealtimeNanos()
                 if (last>0) {
                     val instant = 1e9f/(end-last)
@@ -177,6 +209,50 @@ class Camera(private val context: Context, private val onFrame: (Bitmap,Reading)
             }
         }
     }
+    /** Runs on the analyzer thread. Returns null while the module is off. */
+    private fun breathe(frame:Bitmap?,display:Bitmap,t:Long,ticket:Int,motion:Reading):BreathingObservation? {
+        if (frame==null) {
+            if (breathingOn) { breathingOn=false; pose?.clear() }
+            return null
+        }
+        try {
+            if (breathing==null) {
+                if (!OpenCVLoader.initLocal()) { breathingError="OpenCV failed to load"; return null }
+                breathing=BreathingDetector(breathingConfig)
+                pose=PoseSource(context,breathingConfig.poseIntervalMs)
+                rgba=Mat()
+                gray=Mat()
+            }
+            val detector=breathing ?: return null
+            if (!breathingOn || breathingEpoch!=ticket) {
+                detector.reset()
+                pose?.clear()
+                breathingOn=true
+                breathingEpoch=ticket
+            }
+            pose?.submit(display,t)
+            val color=rgba ?: return null
+            val grey=gray ?: return null
+            Utils.bitmapToMat(frame,color)
+            Imgproc.cvtColor(color,grey,Imgproc.COLOR_RGBA2GRAY)
+            // Hands, the fist motion region and any inhaler box are excluded from chest motion.
+            val sx=frame.width.toFloat()/display.width
+            val sy=frame.height.toFloat()/display.height
+            fun Box.scaled()=Roi(left*sx,top*sy,right*sx,bottom*sy)
+            val exclusions=motion.hands.map { it.bounds.scaled() } +
+                listOfNotNull(motion.regionBox?.scaled(),motion.device?.box?.scaled())
+            return detector.update(grey,t,pose?.latest(frame.width,frame.height),exclusions)
+        } catch (error: Exception) {
+            // A breathing failure must never stop the camera or the shake tracker.
+            Log.w("ShakeLab","Breathing analysis failed",error)
+            breathingError=error.message ?: "Breathing analysis failed"
+            return null
+        } finally { frame.recycle() }
+    }
+
+    val breathingStatus get() = breathingError
+    val poseInferenceMs get() = pose?.inferenceMs ?: 0f
+
     fun select(point:Point) { selection.set(point) }
     fun reset() {
         selection.set(null)
@@ -190,6 +266,10 @@ class Camera(private val context: Context, private val onFrame: (Bitmap,Reading)
         executor.execute {
             inference.execute { model?.close() }
             inference.shutdown()
+            pose?.close()
+            breathing?.close()
+            rgba?.release()
+            gray?.release()
         }
         executor.shutdown()
     }

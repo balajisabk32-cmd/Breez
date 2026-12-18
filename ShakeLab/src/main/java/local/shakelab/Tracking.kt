@@ -28,7 +28,9 @@ data class Reading(
     val state: String = "Searching", val reason: String = "Camera stopped",
     val count: Int = 0, val speed: Float = 0f, val hz: Float = 0f,
     val fps: Float = 0f, val ms: Float = 0f, val timestamp: Long = 0,
-    val inferenceMs: Float = 0f, val regionBox: Box? = null
+    val inferenceMs: Float = 0f, val regionBox: Box? = null,
+    /** Camera breathing module output; null while the module is switched off. */
+    val breathing: local.shakelab.breathing.BreathingObservation? = null,
 )
 
 // Breez palm-scaled hysteresis, tracking independent per-hand motion without requiring a blue inhaler.

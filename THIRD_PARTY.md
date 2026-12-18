@@ -10,8 +10,13 @@ Breez is Apache-2.0 (see `LICENSE`). It uses these third-party parts, unmodified
 | AndroidX: Jetpack Compose, Activity, Lifecycle, CameraX | UI, permissions, camera | Apache-2.0 | https://developer.android.com/jetpack/androidx |
 | kotlinx.serialization | JSON for check records | Apache-2.0 | https://github.com/Kotlin/kotlinx.serialization |
 | JUnit 4 (tests only, not in the APK) | Unit tests | EPL-1.0 | https://junit.org/junit4/ |
+| OpenCV for Android 4.9.0 (`org.opencv:opencv`, ShakeLab only) | Lucas-Kanade optical flow for camera breathing | Apache-2.0 | https://opencv.org |
+| OpenPnP OpenCV 4.9.0-0 (ShakeLab tests only, not in the APK) | Same OpenCV Java API on the desktop JVM | Apache-2.0 / BSD-3-Clause | https://github.com/openpnp/opencv |
+| `pose_landmarker_lite.task` (bundled in ShakeLab) | Shoulder/hip landmarks and person mask for the chest ROI | Apache-2.0 per [BlazePose GHUM 3D](https://storage.googleapis.com/mediapipe-assets/Model%20Card%20BlazePose%20GHUM%203D.pdf) | [Google float16 v1](https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task) |
 
 Both local files matched the Google downloads by SHA-256 on 17 Dec 2026.
+The pose model matched on 18 Dec 2026, SHA-256
+`59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a`.
 Face SHA-256 is `64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff`.
 See tools/README.md for the hand digest and desktop dependencies.
 

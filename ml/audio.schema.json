@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Breez offline audio timeline v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "const": "audio"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "analysis_rate_hz": {
+      "const": 8000
+    },
+    "time_origin": {
+      "const": "wav_start"
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "quality_flags": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "clipping",
+          "weak_signal",
+          "low_contrast"
+        ]
+      }
+    },
+    "noise_floor_db": {
+      "type": "number"
+    },
+    "adaptive_floor_db_per_second": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "confidence_kind": {
+      "enum": ["event_timing_150ms", "frame_score"]
+    },
+    "breath_heard": {
+      "type": "boolean"
+    },
+    "unscored": {
+      "type": "boolean"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "enum": [
+                  "actuation",
+                  "inhale_start",
+                  "inhale_end",
+                  "exhale_start",
+                  "exhale_end"
+                ]
+              },
+              "t_ms": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "conf": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "frame_score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "type",
+              "t_ms",
+              "conf",
+              "frame_score"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "hiss_candidate"
+              },
+              "t_ms": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end_ms": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "type",
+              "t_ms",
+              "end_ms"
+            ]
+          }
+        ]
+      }
+    },
+    "inhales": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "start_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "duration_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "quiet_start_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "post_quiet_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "quiet_truncated": {
+            "type": "boolean"
+          },
+          "press_delta_ms": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "overlap_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "next_breath_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "coordination": {
+            "enum": [
+              "truncated",
+              "no_match",
+              "ambiguous",
+              "press_first",
+              "breath_first",
+              "order_uncertain"
+            ]
+          }
+        },
+        "required": [
+          "start_ms",
+          "end_ms",
+          "duration_ms",
+          "quiet_start_ms",
+          "post_quiet_ms",
+          "quiet_truncated",
+          "press_delta_ms",
+          "overlap_ms",
+          "next_breath_ms",
+          "coordination"
+        ]
+      }
+    },
+    "press_intervals_ms": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    }
+  },
+  "required": [
+    "source",
+    "schema_version",
+    "analysis_rate_hz",
+    "time_origin",
+    "duration_ms",
+    "quality_flags",
+    "noise_floor_db",
+    "adaptive_floor_db_per_second",
+    "confidence_kind",
+    "breath_heard",
+    "unscored",
+    "events",
+    "inhales",
+    "press_intervals_ms"
+  ]
+}

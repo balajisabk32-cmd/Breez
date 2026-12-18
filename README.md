@@ -96,3 +96,7 @@ Without that file, release builds are signed with the debug key.
 ## Licence
 
 Apache-2.0. Third-party parts are listed in `THIRD_PARTY.md`.
+
+## NITHIN branch audio work
+
+The [Python audio detector](ml/AUDIO_ONLY.md) runs offline on WAV files. See the [evaluation](ml/reports/audio-only.json), [example output](ml/reports/example.json) and [vision handoff](plan.md). The standalone Android lab is archived in commit a6044bc. The team app in app/ remains unchanged. The detector is experimental and performance at 15 cm remains unverified.

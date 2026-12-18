@@ -1,0 +1,41 @@
+{
+  "held_out_date": "2018-02-05",
+  "recordings": 33,
+  "parity_windows": 150,
+  "max_score_error": 2.3918544922452156e-09,
+  "actuation": {
+    "hits": 9,
+    "reference": 15,
+    "predicted": 44,
+    "recall": 0.6,
+    "precision": 0.20454545454545456
+  },
+  "inhale_start": {
+    "hits": 6,
+    "reference": 27,
+    "predicted": 32,
+    "recall": 0.2222222222222222,
+    "precision": 0.1875
+  },
+  "inhale_end": {
+    "hits": 21,
+    "reference": 27,
+    "predicted": 32,
+    "recall": 0.7777777777777778,
+    "precision": 0.65625
+  },
+  "exhale_start": {
+    "hits": 46,
+    "reference": 59,
+    "predicted": 63,
+    "recall": 0.7796610169491526,
+    "precision": 0.7301587301587301
+  },
+  "exhale_end": {
+    "hits": 42,
+    "reference": 59,
+    "predicted": 63,
+    "recall": 0.711864406779661,
+    "precision": 0.6666666666666666
+  }
+}

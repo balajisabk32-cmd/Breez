@@ -1,0 +1,303 @@
+{
+  "clean": {
+    "events": {
+      "actuation": {
+        "matches": 27,
+        "references": 27,
+        "predicted": 29,
+        "recall": 1.0,
+        "precision": 0.931
+      },
+      "inhale_start": {
+        "matches": 45,
+        "references": 48,
+        "predicted": 55,
+        "recall": 0.9375,
+        "precision": 0.8182
+      },
+      "inhale_end": {
+        "matches": 43,
+        "references": 48,
+        "predicted": 55,
+        "recall": 0.8958,
+        "precision": 0.7818
+      },
+      "exhale_start": {
+        "matches": 70,
+        "references": 88,
+        "predicted": 93,
+        "recall": 0.7955,
+        "precision": 0.7527
+      },
+      "exhale_end": {
+        "matches": 53,
+        "references": 88,
+        "predicted": 93,
+        "recall": 0.6023,
+        "precision": 0.5699
+      }
+    },
+    "event_brier": {
+      "exhale_start": {
+        "n": 93,
+        "frame": 0.18638783150537636,
+        "event": 0.17234851086021502
+      },
+      "exhale_end": {
+        "n": 93,
+        "frame": 0.34149320784946235,
+        "event": 0.25376518225806455
+      },
+      "inhale_start": {
+        "n": 55,
+        "frame": 0.11488231363636363,
+        "event": 0.11247497545454543
+      },
+      "actuation": {
+        "n": 29,
+        "frame": 0.06016388758620689,
+        "event": 0.06016388758620689
+      },
+      "inhale_end": {
+        "n": 55,
+        "frame": 0.1481077681818182,
+        "event": 0.1357519709090909
+      }
+    },
+    "duration": {
+      "eligible": 48,
+      "matched": 47,
+      "within_150": 39,
+      "median_absolute_ms": 80.0,
+      "p90_absolute_ms": 191.67499999999998
+    },
+    "coordination": {
+      "eligible": 23,
+      "matched": 21,
+      "within_150": 18,
+      "median_absolute_ms": 68.875,
+      "p90_absolute_ms": 153.875
+    },
+    "brier": {
+      "raw": {
+        "Drug": 0.013057642549171043,
+        "Inhale": 0.01990438500207761,
+        "Exhale": 0.04722826308892772
+      },
+      "calibrated": {
+        "Drug": 0.012044207788922689,
+        "Inhale": 0.021088722278580788,
+        "Exhale": 0.04883008905944323
+      }
+    }
+  },
+  "kitchen": {
+    "actuation": {
+      "matches": 12,
+      "references": 12,
+      "predicted": 15,
+      "recall": 1.0,
+      "precision": 0.8
+    },
+    "inhale_start": {
+      "matches": 17,
+      "references": 21,
+      "predicted": 20,
+      "recall": 0.8095,
+      "precision": 0.85
+    },
+    "inhale_end": {
+      "matches": 17,
+      "references": 21,
+      "predicted": 20,
+      "recall": 0.8095,
+      "precision": 0.85
+    },
+    "exhale_start": {
+      "matches": 7,
+      "references": 29,
+      "predicted": 13,
+      "recall": 0.2414,
+      "precision": 0.5385
+    },
+    "exhale_end": {
+      "matches": 6,
+      "references": 29,
+      "predicted": 13,
+      "recall": 0.2069,
+      "precision": 0.4615
+    }
+  },
+  "original": {
+    "trials": 21,
+    "paired": 15,
+    "hiss_candidates": 19
+  },
+  "mic": {
+    "actuation": {
+      "matches": 10,
+      "references": 12,
+      "predicted": 11,
+      "recall": 0.8333,
+      "precision": 0.9091
+    },
+    "inhale_start": {
+      "matches": 20,
+      "references": 21,
+      "predicted": 21,
+      "recall": 0.9524,
+      "precision": 0.9524
+    },
+    "inhale_end": {
+      "matches": 19,
+      "references": 21,
+      "predicted": 21,
+      "recall": 0.9048,
+      "precision": 0.9048
+    },
+    "exhale_start": {
+      "matches": 25,
+      "references": 29,
+      "predicted": 39,
+      "recall": 0.8621,
+      "precision": 0.641
+    },
+    "exhale_end": {
+      "matches": 22,
+      "references": 29,
+      "predicted": 39,
+      "recall": 0.7586,
+      "precision": 0.5641
+    }
+  },
+  "controls": {
+    "original": {
+      "clock_tick": {
+        "clips": 5,
+        "clips_triggering": 0
+      },
+      "coughing": {
+        "clips": 5,
+        "clips_triggering": 0
+      },
+      "door_wood_knock": {
+        "clips": 5,
+        "clips_triggering": 0
+      },
+      "keyboard_typing": {
+        "clips": 5,
+        "clips_triggering": 0
+      },
+      "sneezing": {
+        "clips": 5,
+        "clips_triggering": 1,
+        "exhale_start": 1
+      },
+      "speech": {
+        "clips": 10,
+        "clips_triggering": 0
+      },
+      "synthetic_tap": {
+        "clips": 10,
+        "clips_triggering": 0
+      }
+    },
+    "external_triggered": 0,
+    "kitchen_markers": 0
+  },
+  "expanded": {
+    "trials": 126,
+    "paired": 70,
+    "hiss_candidates": 105
+  },
+  "watch_all": {
+    "inhale_start": {
+      "matches": 0,
+      "references": 71,
+      "predicted": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "inhale_end": {
+      "matches": 0,
+      "references": 71,
+      "predicted": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "exhale_start": {
+      "matches": 0,
+      "references": 123,
+      "predicted": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "exhale_end": {
+      "matches": 0,
+      "references": 123,
+      "predicted": 0,
+      "recall": 0.0,
+      "precision": null
+    }
+  },
+  "watch_holdout": {
+    "inhale_start": {
+      "matches": 0,
+      "references": 21,
+      "predicted": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "inhale_end": {
+      "matches": 0,
+      "references": 21,
+      "predicted": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "exhale_start": {
+      "matches": 0,
+      "references": 42,
+      "predicted": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "exhale_end": {
+      "matches": 0,
+      "references": 42,
+      "predicted": 0,
+      "recall": 0.0,
+      "precision": null
+    }
+  },
+  "watch_adapted": {
+    "inhale_start": {
+      "matches": 19,
+      "references": 21,
+      "predicted": 23,
+      "recall": 0.9048,
+      "precision": 0.8261
+    },
+    "inhale_end": {
+      "matches": 17,
+      "references": 21,
+      "predicted": 23,
+      "recall": 0.8095,
+      "precision": 0.7391
+    },
+    "exhale_start": {
+      "matches": 21,
+      "references": 42,
+      "predicted": 41,
+      "recall": 0.5,
+      "precision": 0.5122
+    },
+    "exhale_end": {
+      "matches": 8,
+      "references": 42,
+      "predicted": 41,
+      "recall": 0.1905,
+      "precision": 0.1951
+    }
+  }
+}

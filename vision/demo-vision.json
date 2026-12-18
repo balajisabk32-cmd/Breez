@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "source": "vision",
+  "session_id": "synthetic-test",
+  "status": "ok",
+  "sync_valid": true,
+  "sync_error_ms": 0,
+  "events": [
+    {
+      "type": "press_candidate",
+      "start_ms": 480,
+      "end_ms": 520,
+      "t_ms": 500,
+      "quality": "good"
+    },
+    {
+      "type": "press_candidate",
+      "start_ms": 1280,
+      "end_ms": 1320,
+      "t_ms": 1300,
+      "quality": "good"
+    }
+  ],
+  "metrics": {
+    "frames_submitted": 48,
+    "hand_results": 0,
+    "tracking_unknown": 0
+  },
+  "unavailable": []
+}

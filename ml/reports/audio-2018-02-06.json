@@ -1,0 +1,1645 @@
+{
+  "_f1/rec2018-02-06_10h28m57.917s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
+    "noise_floor_db": -76.99,
+    "quality_flags": [],
+    "confidence_kind": "event_timing_150ms",
+    "adaptive_floor_db_per_second": [
+      -72.77,
+      -69.36,
+      -69.36,
+      -73.79,
+      -76.34,
+      -76.79,
+      -77.19,
+      -77.67,
+      -77.97,
+      -78.08,
+      -78.27,
+      -78.33,
+      -78.35
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 0,
+        "conf": 0.4844,
+        "frame_score": 0.6709
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 730,
+        "conf": 0.4009,
+        "frame_score": 0.6709
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 1660,
+        "conf": 0.856,
+        "frame_score": 0.9685
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 2780,
+        "conf": 0.9101,
+        "frame_score": 0.9685
+      },
+      {
+        "type": "actuation",
+        "t_ms": 3300,
+        "conf": 0.8449,
+        "frame_score": 0.9484
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 3590,
+        "end_ms": 4170
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 7350,
+        "conf": 0.3956,
+        "frame_score": 0.522
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 8390,
+        "conf": 0.2978,
+        "frame_score": 0.522
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 1660,
+        "end_ms": 2780,
+        "duration_ms": 1120,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": 1640,
+        "overlap_ms": 0,
+        "coordination": "breath_first",
+        "next_breath_ms": 7350
+      }
+    ],
+    "press_intervals_ms": [
+      [
+        3300,
+        4170
+      ]
+    ],
+    "unscored": false
+  },
+  "_f1/rec2018-02-06_10h30m00.277s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
+    "noise_floor_db": -77.87,
+    "quality_flags": [],
+    "confidence_kind": "event_timing_150ms",
+    "adaptive_floor_db_per_second": [
+      -78.5,
+      -78.37,
+      -78.16,
+      -77.83,
+      -76.7,
+      -69.94,
+      -76.19,
+      -77.38,
+      -77.68,
+      -77.77,
+      -78.36,
+      -78.39,
+      -78.3
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 2910,
+        "conf": 0.5755,
+        "frame_score": 0.7935
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 4350,
+        "conf": 0.5154,
+        "frame_score": 0.7935
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 5380,
+        "conf": 0.879,
+        "frame_score": 0.9775
+      },
+      {
+        "type": "actuation",
+        "t_ms": 6800,
+        "conf": 0.7585,
+        "frame_score": 0.8868
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 6800,
+        "conf": 0.9285,
+        "frame_score": 0.9775
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 7100,
+        "end_ms": 7420
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 10670,
+        "conf": 0.6296,
+        "frame_score": 0.8502
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 11380,
+        "conf": 0.5859,
+        "frame_score": 0.8502
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 5380,
+        "end_ms": 6800,
+        "duration_ms": 1420,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": 1420,
+        "overlap_ms": 0,
+        "coordination": "breath_first",
+        "next_breath_ms": 10670
+      }
+    ],
+    "press_intervals_ms": [
+      [
+        6800,
+        7420
+      ]
+    ],
+    "unscored": false
+  },
+  "_f1/rec2018-02-06_10h32m03.907s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
+    "noise_floor_db": -76.1,
+    "quality_flags": [],
+    "confidence_kind": "event_timing_150ms",
+    "adaptive_floor_db_per_second": [
+      -64.97,
+      -64.97,
+      -68.99,
+      -70.92,
+      -70.92,
+      -72.35,
+      -76.11,
+      -76.67,
+      -76.93,
+      -77.54,
+      -77.54,
+      -77.87,
+      -78.0
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "actuation",
+        "t_ms": 3040,
+        "conf": 0.8504,
+        "frame_score": 0.9515
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 3370,
+        "end_ms": 3630
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 5560,
+        "conf": 0.8426,
+        "frame_score": 0.9626
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 6580,
+        "conf": 0.8989,
+        "frame_score": 0.9626
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 9750,
+        "conf": 0.5126,
+        "frame_score": 0.7124
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 10330,
+        "conf": 0.4355,
+        "frame_score": 0.7124
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 12070,
+        "conf": 0.4456,
+        "frame_score": 0.6089
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 12512,
+        "conf": 0.3547,
+        "frame_score": 0.6089
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 5560,
+        "end_ms": 6580,
+        "duration_ms": 1020,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": 9750
+      }
+    ],
+    "press_intervals_ms": [
+      [
+        3040,
+        3630
+      ]
+    ],
+    "unscored": true
+  },
+  "_f1/rec2018-02-06_10h32m43.911s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
+    "noise_floor_db": -75.57,
+    "quality_flags": [],
+    "confidence_kind": "event_timing_150ms",
+    "adaptive_floor_db_per_second": [
+      -74.59,
+      -74.56,
+      -66.0,
+      -66.0,
+      -66.0,
+      -71.08,
+      -77.36,
+      -77.74,
+      -77.66,
+      -77.66,
+      -77.74,
+      -75.81,
+      -75.57
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "actuation",
+        "t_ms": 1340,
+        "conf": 0.7603,
+        "frame_score": 0.8883
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 1350,
+        "end_ms": 1580
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 5960,
+        "conf": 0.8503,
+        "frame_score": 0.9661
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 6910,
+        "conf": 0.9055,
+        "frame_score": 0.9661
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 9520,
+        "conf": 0.4562,
+        "frame_score": 0.6263
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 10020,
+        "conf": 0.3671,
+        "frame_score": 0.6263
+      },
+      {
+        "type": "actuation",
+        "t_ms": 10230,
+        "conf": 0.8002,
+        "frame_score": 0.9194
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 10230,
+        "end_ms": 10560
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 5960,
+        "end_ms": 6910,
+        "duration_ms": 950,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": 9520
+      }
+    ],
+    "press_intervals_ms": [
+      [
+        1340,
+        2020
+      ],
+      [
+        10230,
+        10720
+      ]
+    ],
+    "unscored": true
+  },
+  "_f1/rec2018-02-06_11h39m13.131s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
+    "noise_floor_db": -79.72,
+    "quality_flags": [],
+    "confidence_kind": "event_timing_150ms",
+    "adaptive_floor_db_per_second": [
+      -79.61,
+      -79.61,
+      -79.63,
+      -80.12,
+      -80.12,
+      -72.05,
+      -72.05,
+      -78.68,
+      -79.59,
+      -80.87,
+      -81.45,
+      -81.85,
+      -81.89
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 3000,
+        "conf": 0.4166,
+        "frame_score": 0.5594
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 3720,
+        "conf": 0.3213,
+        "frame_score": 0.5594
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 4080,
+        "conf": 0.4376,
+        "frame_score": 0.5955
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 4690,
+        "conf": 0.3453,
+        "frame_score": 0.5955
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 6930,
+        "conf": 0.8204,
+        "frame_score": 0.9515
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 8240,
+        "conf": 0.8797,
+        "frame_score": 0.9515
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 6930,
+        "end_ms": 8240,
+        "duration_ms": 1310,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": null
+      }
+    ],
+    "press_intervals_ms": [],
+    "unscored": true
+  },
+  "_f1/rec2018-02-06_12h10m09.167s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
+    "noise_floor_db": -64.85,
+    "quality_flags": [],
+    "confidence_kind": "event_timing_150ms",
+    "adaptive_floor_db_per_second": [
+      -60.49,
+      -63.69,
+      -58.72,
+      -68.17,
+      -77.12,
+      -77.12,
+      -77.61,
+      -77.93,
+      -73.46,
+      -59.56,
+      -59.56,
+      -63.12,
+      -60.99
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 0,
+        "conf": 0.6097,
+        "frame_score": 0.8307
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 460,
+        "conf": 0.5598,
+        "frame_score": 0.8307
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 1260,
+        "conf": 0.6935,
+        "frame_score": 0.8547
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 2000,
+        "conf": 0.7536,
+        "frame_score": 0.8547
+      },
+      {
+        "type": "actuation",
+        "t_ms": 2660,
+        "conf": 0.7815,
+        "frame_score": 0.9055
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 2770,
+        "end_ms": 3160
+      },
+      {
+        "type": "actuation",
+        "t_ms": 9710,
+        "conf": 0.6539,
+        "frame_score": 0.7809
+      },
+      {
+        "type": "actuation",
+        "t_ms": 10320,
+        "conf": 0.8995,
+        "frame_score": 0.9754
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 10700,
+        "end_ms": 10900
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 1260,
+        "end_ms": 2000,
+        "duration_ms": 740,
+        "quiet_start_ms": 2170,
+        "post_quiet_ms": 40,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": null
+      }
+    ],
+    "press_intervals_ms": [
+      [
+        2660,
+        3160
+      ],
+      [
+        9710,
+        10060
+      ],
+      [
+        10320,
+        10900
+      ]
+    ],
+    "unscored": true
+  },
+  "_f1/rec2018-02-06_12h11m01.614s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
+    "noise_floor_db": -78.2,
+    "quality_flags": [],
+    "confidence_kind": "event_timing_150ms",
+    "adaptive_floor_db_per_second": [
+      -69.91,
+      -71.42,
+      -73.73,
+      -79.12,
+      -79.8,
+      -80.06,
+      -80.39,
+      -80.37,
+      -79.7,
+      -78.18,
+      -77.21,
+      -77.09,
+      -77.09
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 0,
+        "conf": 0.4543,
+        "frame_score": 0.6233
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 370,
+        "conf": 0.3649,
+        "frame_score": 0.6233
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 1220,
+        "conf": 0.5008,
+        "frame_score": 0.5934
+      },
+      {
+        "type": "actuation",
+        "t_ms": 1290,
+        "conf": 0.6094,
+        "frame_score": 0.7261
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 1550,
+        "end_ms": 1700
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 1580,
+        "conf": 0.5274,
+        "frame_score": 0.5934
+      },
+      {
+        "type": "actuation",
+        "t_ms": 2210,
+        "conf": 0.866,
+        "frame_score": 0.9599
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 2240,
+        "end_ms": 2470
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 3630,
+        "conf": 0.4743,
+        "frame_score": 0.6554
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 4240,
+        "conf": 0.3888,
+        "frame_score": 0.6554
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 8950,
+        "conf": 0.7141,
+        "frame_score": 0.8746
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 9710,
+        "conf": 0.7757,
+        "frame_score": 0.8746
+      },
+      {
+        "type": "actuation",
+        "t_ms": 10050,
+        "conf": 0.883,
+        "frame_score": 0.9682
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 10350,
+        "end_ms": 10690
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 1220,
+        "end_ms": 1580,
+        "duration_ms": 360,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": 70,
+        "overlap_ms": 290,
+        "coordination": "order_uncertain",
+        "next_breath_ms": 3630
+      },
+      {
+        "start_ms": 8950,
+        "end_ms": 9710,
+        "duration_ms": 760,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": 1100,
+        "overlap_ms": 0,
+        "coordination": "breath_first",
+        "next_breath_ms": null
+      }
+    ],
+    "press_intervals_ms": [
+      [
+        1290,
+        1700
+      ],
+      [
+        2210,
+        2680
+      ],
+      [
+        10050,
+        10710
+      ]
+    ],
+    "unscored": false
+  },
+  "_f1/rec2018-02-06_12h12m08.951s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
+    "noise_floor_db": -77.09,
+    "quality_flags": [],
+    "confidence_kind": "event_timing_150ms",
+    "adaptive_floor_db_per_second": [
+      -68.02,
+      -67.86,
+      -67.86,
+      -78.15,
+      -78.45,
+      -80.84,
+      -80.84,
+      -80.84,
+      -79.5,
+      -79.07,
+      -69.6,
+      -68.78,
+      -68.28
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "inhale_start",
+        "t_ms": 1580,
+        "conf": 0.6296,
+        "frame_score": 0.7827
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 2200,
+        "conf": 0.6821,
+        "frame_score": 0.7827
+      },
+      {
+        "type": "actuation",
+        "t_ms": 2570,
+        "conf": 0.8552,
+        "frame_score": 0.9542
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 2610,
+        "end_ms": 2800
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 4180,
+        "conf": 0.6705,
+        "frame_score": 0.8857
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 4780,
+        "conf": 0.6398,
+        "frame_score": 0.8857
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 7960,
+        "conf": 0.5337,
+        "frame_score": 0.7413
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 8430,
+        "conf": 0.4619,
+        "frame_score": 0.7413
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 9560,
+        "conf": 0.5884,
+        "frame_score": 0.7281
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 10080,
+        "conf": 0.6338,
+        "frame_score": 0.7281
+      },
+      {
+        "type": "actuation",
+        "t_ms": 10680,
+        "conf": 0.9307,
+        "frame_score": 0.9867
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 10750,
+        "end_ms": 10890
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 11970,
+        "conf": 0.8216,
+        "frame_score": 0.9695
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 12512,
+        "conf": 0.8328,
+        "frame_score": 0.9695
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 1580,
+        "end_ms": 2200,
+        "duration_ms": 620,
+        "quiet_start_ms": 2350,
+        "post_quiet_ms": 220,
+        "quiet_truncated": false,
+        "press_delta_ms": 990,
+        "overlap_ms": 0,
+        "coordination": "breath_first",
+        "next_breath_ms": 4180
+      },
+      {
+        "start_ms": 9560,
+        "end_ms": 10080,
+        "duration_ms": 520,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": 1120,
+        "overlap_ms": 0,
+        "coordination": "breath_first",
+        "next_breath_ms": 11970
+      }
+    ],
+    "press_intervals_ms": [
+      [
+        2570,
+        3140
+      ],
+      [
+        10680,
+        11210
+      ]
+    ],
+    "unscored": false
+  },
+  "_f1/rec2018-02-06_12h13m05.267s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
+    "noise_floor_db": -78.08,
+    "quality_flags": [],
+    "confidence_kind": "event_timing_150ms",
+    "adaptive_floor_db_per_second": [
+      -70.55,
+      -70.55,
+      -75.74,
+      -77.73,
+      -78.08,
+      -75.11,
+      -76.41,
+      -78.82,
+      -78.7,
+      -81.3,
+      -81.59,
+      -82.21,
+      -82.02
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 0,
+        "conf": 0.5083,
+        "frame_score": 0.7063
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 470,
+        "conf": 0.4302,
+        "frame_score": 0.7063
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 940,
+        "conf": 0.7684,
+        "frame_score": 0.919
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 1930,
+        "conf": 0.831,
+        "frame_score": 0.919
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 2990,
+        "conf": 0.5485,
+        "frame_score": 0.7606
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 3670,
+        "conf": 0.4807,
+        "frame_score": 0.7606
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 7870,
+        "conf": 0.7451,
+        "frame_score": 0.9013
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 8630,
+        "conf": 0.8078,
+        "frame_score": 0.9013
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 9690,
+        "conf": 0.8103,
+        "frame_score": 0.9654
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 10590,
+        "conf": 0.8191,
+        "frame_score": 0.9654
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 940,
+        "end_ms": 1930,
+        "duration_ms": 990,
+        "quiet_start_ms": 2010,
+        "post_quiet_ms": 60,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": 2990
+      },
+      {
+        "start_ms": 7870,
+        "end_ms": 8630,
+        "duration_ms": 760,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": 9690
+      }
+    ],
+    "press_intervals_ms": [],
+    "unscored": true
+  },
+  "_f1/rec2018-02-06_12h13m52.029s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
+    "noise_floor_db": -80.55,
+    "quality_flags": [],
+    "confidence_kind": "event_timing_150ms",
+    "adaptive_floor_db_per_second": [
+      -72.09,
+      -76.4,
+      -76.4,
+      -79.93,
+      -81.52,
+      -81.72,
+      -81.71,
+      -81.71,
+      -81.41,
+      -80.26,
+      -80.22,
+      -80.22,
+      -80.74
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 70,
+        "conf": 0.706,
+        "frame_score": 0.9116
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 950,
+        "conf": 0.6863,
+        "frame_score": 0.9116
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 1710,
+        "conf": 0.7545,
+        "frame_score": 0.9086
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 2500,
+        "conf": 0.8172,
+        "frame_score": 0.9086
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 9090,
+        "conf": 0.8,
+        "frame_score": 0.9398
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 9950,
+        "conf": 0.8611,
+        "frame_score": 0.9398
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 11080,
+        "conf": 0.6651,
+        "frame_score": 0.8813
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 11770,
+        "conf": 0.6326,
+        "frame_score": 0.8813
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 1710,
+        "end_ms": 2500,
+        "duration_ms": 790,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": 9090
+      },
+      {
+        "start_ms": 9090,
+        "end_ms": 9950,
+        "duration_ms": 860,
+        "quiet_start_ms": 10130,
+        "post_quiet_ms": 430,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": 11080
+      }
+    ],
+    "press_intervals_ms": [],
+    "unscored": true
+  },
+  "_f1/rec2018-02-06_12h15m08.616s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
+    "noise_floor_db": -80.74,
+    "quality_flags": [],
+    "confidence_kind": "event_timing_150ms",
+    "adaptive_floor_db_per_second": [
+      -71.94,
+      -72.55,
+      -74.86,
+      -72.54,
+      -80.09,
+      -80.76,
+      -80.85,
+      -80.84,
+      -80.84,
+      -80.66,
+      -81.16,
+      -81.28,
+      -81.28
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 1600,
+        "conf": 0.4673,
+        "frame_score": 0.6442
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 2140,
+        "conf": 0.3803,
+        "frame_score": 0.6442
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 2860,
+        "conf": 0.6508,
+        "frame_score": 0.8084
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 3610,
+        "conf": 0.7063,
+        "frame_score": 0.8084
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 4740,
+        "conf": 0.7884,
+        "frame_score": 0.9566
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 5670,
+        "conf": 0.7921,
+        "frame_score": 0.9566
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 8900,
+        "conf": 0.697,
+        "frame_score": 0.9054
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 9700,
+        "conf": 0.6745,
+        "frame_score": 0.9054
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 10250,
+        "conf": 0.6126,
+        "frame_score": 0.7609
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 10980,
+        "conf": 0.6623,
+        "frame_score": 0.7609
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 2860,
+        "end_ms": 3610,
+        "duration_ms": 750,
+        "quiet_start_ms": 3780,
+        "post_quiet_ms": 370,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": 4740
+      },
+      {
+        "start_ms": 10250,
+        "end_ms": 10980,
+        "duration_ms": 730,
+        "quiet_start_ms": 11160,
+        "post_quiet_ms": 600,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": null
+      }
+    ],
+    "press_intervals_ms": [],
+    "unscored": true
+  },
+  "_f1/rec2018-02-06_12h16m57.870s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
+    "noise_floor_db": -42.19,
+    "quality_flags": [],
+    "confidence_kind": "event_timing_150ms",
+    "adaptive_floor_db_per_second": [
+      -79.21,
+      -74.47,
+      -72.87,
+      -70.79,
+      -46.31,
+      -41.55,
+      -41.88,
+      -41.88,
+      -42.17,
+      -42.17,
+      -42.19,
+      -41.55,
+      -41.55
+    ],
+    "breath_heard": false,
+    "events": [],
+    "inhales": [],
+    "press_intervals_ms": [],
+    "unscored": true
+  },
+  "_f1/rec2018-02-06_12h17m38.883s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
+    "noise_floor_db": -76.32,
+    "quality_flags": [],
+    "confidence_kind": "event_timing_150ms",
+    "adaptive_floor_db_per_second": [
+      -64.97,
+      -65.82,
+      -67.66,
+      -64.4,
+      -74.72,
+      -78.61,
+      -78.61,
+      -78.61,
+      -78.72,
+      -75.95,
+      -76.32,
+      -76.32,
+      -77.32
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "inhale_start",
+        "t_ms": 940,
+        "conf": 0.8174,
+        "frame_score": 0.9499
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 1710,
+        "conf": 0.877,
+        "frame_score": 0.9499
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 3150,
+        "conf": 0.6411,
+        "frame_score": 0.8608
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 3710,
+        "conf": 0.601,
+        "frame_score": 0.8608
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 940,
+        "end_ms": 1710,
+        "duration_ms": 770,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": 3150
+      }
+    ],
+    "press_intervals_ms": [],
+    "unscored": true
+  },
+  "_f1/rec2018-02-06_12h18m33.477s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
+    "noise_floor_db": -81.73,
+    "quality_flags": [],
+    "confidence_kind": "event_timing_150ms",
+    "adaptive_floor_db_per_second": [
+      -73.77,
+      -73.77,
+      -73.77,
+      -73.77,
+      -76.33,
+      -80.31,
+      -81.95,
+      -82.46,
+      -82.67,
+      -83.44,
+      -83.59,
+      -83.63,
+      -83.62
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 540,
+        "conf": 0.7443,
+        "frame_score": 0.9349
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 1420,
+        "conf": 0.7361,
+        "frame_score": 0.9349
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 2060,
+        "conf": 0.8439,
+        "frame_score": 0.9632
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 2930,
+        "conf": 0.9001,
+        "frame_score": 0.9632
+      },
+      {
+        "type": "actuation",
+        "t_ms": 3100,
+        "conf": 0.6797,
+        "frame_score": 0.8102
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 3530,
+        "end_ms": 3790
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 4330,
+        "conf": 0.7576,
+        "frame_score": 0.942
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 5460,
+        "conf": 0.7532,
+        "frame_score": 0.942
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 2060,
+        "end_ms": 2930,
+        "duration_ms": 870,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": 1040,
+        "overlap_ms": 0,
+        "coordination": "breath_first",
+        "next_breath_ms": 4330
+      }
+    ],
+    "press_intervals_ms": [
+      [
+        3100,
+        3880
+      ]
+    ],
+    "unscored": false
+  },
+  "_f1/rec2018-02-06_12h19m34.374s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
+    "noise_floor_db": -81.97,
+    "quality_flags": [],
+    "confidence_kind": "event_timing_150ms",
+    "adaptive_floor_db_per_second": [
+      -81.43,
+      -81.23,
+      -80.64,
+      -80.59,
+      -79.92,
+      -81.22,
+      -82.2,
+      -82.86,
+      -83.08,
+      -83.3,
+      -83.57,
+      -83.76,
+      -83.67
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 1230,
+        "conf": 0.7249,
+        "frame_score": 0.9237
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 2160,
+        "conf": 0.7111,
+        "frame_score": 0.9237
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 2910,
+        "conf": 0.8281,
+        "frame_score": 0.9555
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 3900,
+        "conf": 0.8865,
+        "frame_score": 0.9555
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 5580,
+        "conf": 0.726,
+        "frame_score": 0.9244
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 6750,
+        "conf": 0.7125,
+        "frame_score": 0.9244
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 2910,
+        "end_ms": 3900,
+        "duration_ms": 990,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": 5580
+      }
+    ],
+    "press_intervals_ms": [],
+    "unscored": true
+  },
+  "_f1/rec2018-02-06_12h20m19.800s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
+    "noise_floor_db": -83.16,
+    "quality_flags": [],
+    "confidence_kind": "event_timing_150ms",
+    "adaptive_floor_db_per_second": [
+      -81.25,
+      -81.32,
+      -80.95,
+      -78.52,
+      -81.3,
+      -82.54,
+      -83.21,
+      -83.81,
+      -84.31,
+      -84.39,
+      -84.39,
+      -84.44,
+      -84.44
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 660,
+        "conf": 0.7734,
+        "frame_score": 0.9498
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 1670,
+        "conf": 0.7733,
+        "frame_score": 0.9498
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 2460,
+        "conf": 0.8583,
+        "frame_score": 0.9695
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 3500,
+        "conf": 0.912,
+        "frame_score": 0.9695
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 5090,
+        "conf": 0.83,
+        "frame_score": 0.9723
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 6120,
+        "conf": 0.8428,
+        "frame_score": 0.9723
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 2460,
+        "end_ms": 3500,
+        "duration_ms": 1040,
+        "quiet_start_ms": 3700,
+        "post_quiet_ms": 360,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": 5090
+      }
+    ],
+    "press_intervals_ms": [],
+    "unscored": true
+  },
+  "_f1/rec2018-02-06_12h21m35.410s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
+    "noise_floor_db": -82.87,
+    "quality_flags": [],
+    "confidence_kind": "event_timing_150ms",
+    "adaptive_floor_db_per_second": [
+      -78.8,
+      -78.69,
+      -78.46,
+      -80.75,
+      -81.14,
+      -81.98,
+      -82.98,
+      -83.54,
+      -83.99,
+      -84.27,
+      -84.27,
+      -84.21,
+      -84.16
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 1090,
+        "conf": 0.7429,
+        "frame_score": 0.9342
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 2130,
+        "conf": 0.7344,
+        "frame_score": 0.9342
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 2820,
+        "conf": 0.8733,
+        "frame_score": 0.9755
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 3910,
+        "conf": 0.9241,
+        "frame_score": 0.9755
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 6100,
+        "conf": 0.6936,
+        "frame_score": 0.903
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 7220,
+        "conf": 0.6701,
+        "frame_score": 0.903
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 2820,
+        "end_ms": 3910,
+        "duration_ms": 1090,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": 6100
+      }
+    ],
+    "press_intervals_ms": [],
+    "unscored": true
+  }
+}

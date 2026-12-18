@@ -1,11 +1,30 @@
 import unittest
 import numpy as np
-import joblib
-from acoustics import MODEL
+import json
+from jsonschema import Draft202012Validator
+from acoustics import ROOT,DEV,TEST
 from audio_only import measure,spans,analyze,load_models,hiss_segments
 from refine import microphone
 
 class Tests(unittest.TestCase):
+    def test_contract(self):
+        schema=json.loads((ROOT/'audio.schema.json').read_text())
+        Draft202012Validator.check_schema(schema)
+        validator=Draft202012Validator(schema)
+        validator.validate(analyze(np.zeros(4001),load_models()))
+        for day in (DEV,TEST):
+            for r in json.loads((ROOT/'reports'/('audio-'+day+'.json')).read_text()).values():
+                validator.validate(r)
+                times=[e['t_ms'] for e in r['events']]
+                self.assertEqual(times,sorted(times))
+                self.assertTrue(all(t<=r['duration_ms'] for t in times))
+                self.assertTrue(all(a<b<=r['duration_ms'] for a,b in r['press_intervals_ms']))
+                for row in r['inhales']:
+                    if row['duration_ms'] is not None:
+                        self.assertEqual(row['end_ms']-row['start_ms'],row['duration_ms'])
+    def test_short(self):
+        with self.assertRaises(ValueError):
+            analyze(np.ones(3999),{})
     def test_frication(self):
         high=np.ones(20)
         self.assertEqual(hiss_segments(high,high,high>0),[(0,20)])

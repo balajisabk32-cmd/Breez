@@ -1,0 +1,56 @@
+{
+  "watch_files": 71,
+  "watch_breathing": {
+    "inhale_start": {
+      "matches": 0,
+      "references": 71,
+      "predicted": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "inhale_end": {
+      "matches": 0,
+      "references": 71,
+      "predicted": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "exhale_start": {
+      "matches": 1,
+      "references": 123,
+      "predicted": 21,
+      "recall": 0.0081,
+      "precision": 0.0476
+    },
+    "exhale_end": {
+      "matches": 0,
+      "references": 123,
+      "predicted": 21,
+      "recall": 0.0,
+      "precision": 0.0
+    }
+  },
+  "external": {
+    "coughing": {
+      "clips": 8,
+      "triggered": 0
+    },
+    "door_wood_knock": {
+      "clips": 8,
+      "triggered": 0
+    },
+    "sneezing": {
+      "clips": 8,
+      "triggered": 0
+    },
+    "speech": {
+      "clips": 10,
+      "triggered": 0
+    }
+  },
+  "hiss_controls_per_30": {
+    "noise": 30,
+    "tone": 0,
+    "click": 0
+  }
+}

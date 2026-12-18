@@ -1,8 +1,13 @@
 {
   "_f1/rec2018-02-05_10h37m14.374s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -78.43,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -68.1,
       -68.1,
@@ -23,55 +28,66 @@
       {
         "type": "exhale_start",
         "t_ms": 0,
-        "conf": 0.9667
+        "conf": 0.814,
+        "frame_score": 0.9667
       },
       {
         "type": "exhale_end",
         "t_ms": 700,
-        "conf": 0.9667
+        "conf": 0.8236,
+        "frame_score": 0.9667
       },
       {
         "type": "inhale_start",
         "t_ms": 1250,
-        "conf": 0.8291
+        "conf": 0.6691,
+        "frame_score": 0.8291
       },
       {
         "type": "inhale_end",
-        "t_ms": 2480,
-        "conf": 0.8291
+        "t_ms": 2450,
+        "conf": 0.7268,
+        "frame_score": 0.8291
       },
       {
         "type": "exhale_start",
-        "t_ms": 5430,
-        "conf": 0.9899
+        "t_ms": 5450,
+        "conf": 0.8983,
+        "frame_score": 0.9899
       },
       {
         "type": "exhale_end",
         "t_ms": 7150,
-        "conf": 0.9899
+        "conf": 0.9189,
+        "frame_score": 0.9899
       }
     ],
     "inhales": [
       {
         "start_ms": 1250,
-        "end_ms": 2480,
-        "duration_ms": 1230,
+        "end_ms": 2450,
+        "duration_ms": 1200,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
         "press_delta_ms": null,
         "overlap_ms": null,
         "coordination": "no_match",
-        "next_breath_ms": 5430
+        "next_breath_ms": 5450
       }
     ],
     "press_intervals_ms": [],
     "unscored": true
   },
   "_f1/rec2018-02-05_10h38m19.385s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -80.47,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -74.34,
       -74.34,
@@ -92,22 +108,32 @@
       {
         "type": "exhale_start",
         "t_ms": 0,
-        "conf": 0.9406
+        "conf": 0.7548,
+        "frame_score": 0.9406
       },
       {
         "type": "exhale_end",
         "t_ms": 590,
-        "conf": 0.9406
+        "conf": 0.7497,
+        "frame_score": 0.9406
       },
       {
         "type": "inhale_start",
         "t_ms": 1310,
-        "conf": 0.8367
+        "conf": 0.6761,
+        "frame_score": 0.8367
       },
       {
         "type": "actuation",
         "t_ms": 2240,
-        "conf": 0.9266
+        "conf": 0.8103,
+        "frame_score": 0.9266
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 2480,
+        "conf": 0.7346,
+        "frame_score": 0.8367
       },
       {
         "type": "hiss_candidate",
@@ -115,33 +141,30 @@
         "end_ms": 2880
       },
       {
-        "type": "inhale_end",
-        "t_ms": 2510,
-        "conf": 0.8367
-      },
-      {
         "type": "exhale_start",
-        "t_ms": 5260,
-        "conf": 0.9737
+        "t_ms": 5280,
+        "conf": 0.8342,
+        "frame_score": 0.9737
       },
       {
         "type": "exhale_end",
         "t_ms": 7220,
-        "conf": 0.9737
+        "conf": 0.8477,
+        "frame_score": 0.9737
       }
     ],
     "inhales": [
       {
         "start_ms": 1310,
-        "end_ms": 2510,
-        "duration_ms": 1200,
+        "end_ms": 2480,
+        "duration_ms": 1170,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
         "press_delta_ms": 930,
-        "overlap_ms": 270,
+        "overlap_ms": 240,
         "coordination": "breath_first",
-        "next_breath_ms": 5260
+        "next_breath_ms": 5280
       }
     ],
     "press_intervals_ms": [
@@ -153,9 +176,14 @@
     "unscored": false
   },
   "_f1/rec2018-02-05_10h39m00.035s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -78.91,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -72.13,
       -72.13,
@@ -176,27 +204,32 @@
       {
         "type": "exhale_start",
         "t_ms": 0,
-        "conf": 0.9711
+        "conf": 0.8263,
+        "frame_score": 0.9711
       },
       {
         "type": "exhale_end",
         "t_ms": 1170,
-        "conf": 0.9711
+        "conf": 0.8383,
+        "frame_score": 0.9711
       },
       {
         "type": "inhale_start",
         "t_ms": 1680,
-        "conf": 0.7201
+        "conf": 0.5827,
+        "frame_score": 0.7201
       },
       {
         "type": "inhale_end",
-        "t_ms": 2560,
-        "conf": 0.7201
+        "t_ms": 2530,
+        "conf": 0.6271,
+        "frame_score": 0.7201
       },
       {
         "type": "actuation",
-        "t_ms": 2610,
-        "conf": 0.7496
+        "t_ms": 2620,
+        "conf": 0.6279,
+        "frame_score": 0.7496
       },
       {
         "type": "hiss_candidate",
@@ -205,41 +238,48 @@
       },
       {
         "type": "exhale_start",
-        "t_ms": 6250,
-        "conf": 0.9751
+        "t_ms": 6270,
+        "conf": 0.8387,
+        "frame_score": 0.9751
       },
       {
         "type": "exhale_end",
         "t_ms": 8390,
-        "conf": 0.9751
+        "conf": 0.853,
+        "frame_score": 0.9751
       }
     ],
     "inhales": [
       {
         "start_ms": 1680,
-        "end_ms": 2560,
-        "duration_ms": 880,
+        "end_ms": 2530,
+        "duration_ms": 850,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
-        "press_delta_ms": 930,
+        "press_delta_ms": 940,
         "overlap_ms": 0,
         "coordination": "breath_first",
-        "next_breath_ms": 6250
+        "next_breath_ms": 6270
       }
     ],
     "press_intervals_ms": [
       [
-        2610,
+        2620,
         3440
       ]
     ],
     "unscored": false
   },
   "_f1/rec2018-02-05_10h40m24.203s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -81.79,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -78.05,
       -80.77,
@@ -259,23 +299,27 @@
     "events": [
       {
         "type": "exhale_start",
-        "t_ms": 370,
-        "conf": 0.9415
+        "t_ms": 390,
+        "conf": 0.7565,
+        "frame_score": 0.9415
       },
       {
         "type": "exhale_end",
         "t_ms": 2340,
-        "conf": 0.9415
+        "conf": 0.7518,
+        "frame_score": 0.9415
       },
       {
         "type": "exhale_start",
-        "t_ms": 4820,
-        "conf": 0.8737
+        "t_ms": 4840,
+        "conf": 0.6559,
+        "frame_score": 0.8737
       },
       {
         "type": "exhale_end",
         "t_ms": 6740,
-        "conf": 0.8737
+        "conf": 0.6205,
+        "frame_score": 0.8737
       }
     ],
     "inhales": [],
@@ -283,9 +327,14 @@
     "unscored": true
   },
   "_f1/rec2018-02-05_10h41m21.507s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -81.77,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -73.57,
       -78.13,
@@ -306,55 +355,66 @@
       {
         "type": "exhale_start",
         "t_ms": 0,
-        "conf": 0.6883
+        "conf": 0.496,
+        "frame_score": 0.6883
       },
       {
         "type": "exhale_end",
         "t_ms": 670,
-        "conf": 0.6883
+        "conf": 0.415,
+        "frame_score": 0.6883
       },
       {
         "type": "inhale_start",
         "t_ms": 1500,
-        "conf": 0.7844
+        "conf": 0.6309,
+        "frame_score": 0.7844
       },
       {
         "type": "inhale_end",
-        "t_ms": 2680,
-        "conf": 0.7844
+        "t_ms": 2650,
+        "conf": 0.6836,
+        "frame_score": 0.7844
       },
       {
         "type": "exhale_start",
-        "t_ms": 5720,
-        "conf": 0.9798
+        "t_ms": 5740,
+        "conf": 0.8549,
+        "frame_score": 0.9798
       },
       {
         "type": "exhale_end",
         "t_ms": 8000,
-        "conf": 0.9798
+        "conf": 0.8717,
+        "frame_score": 0.9798
       }
     ],
     "inhales": [
       {
         "start_ms": 1500,
-        "end_ms": 2680,
-        "duration_ms": 1180,
+        "end_ms": 2650,
+        "duration_ms": 1150,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
         "press_delta_ms": null,
         "overlap_ms": null,
         "coordination": "no_match",
-        "next_breath_ms": 5720
+        "next_breath_ms": 5740
       }
     ],
     "press_intervals_ms": [],
     "unscored": true
   },
   "_f1/rec2018-02-05_10h42m50.893s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -81.44,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -73.13,
       -73.13,
@@ -375,55 +435,66 @@
       {
         "type": "exhale_start",
         "t_ms": 0,
-        "conf": 0.9679
+        "conf": 0.8171,
+        "frame_score": 0.9679
       },
       {
         "type": "exhale_end",
         "t_ms": 1490,
-        "conf": 0.9679
+        "conf": 0.8273,
+        "frame_score": 0.9679
       },
       {
         "type": "inhale_start",
         "t_ms": 2190,
-        "conf": 0.9294
+        "conf": 0.7836,
+        "frame_score": 0.9294
       },
       {
         "type": "inhale_end",
-        "t_ms": 3530,
-        "conf": 0.9294
+        "t_ms": 3500,
+        "conf": 0.8457,
+        "frame_score": 0.9294
       },
       {
         "type": "exhale_start",
-        "t_ms": 6650,
-        "conf": 0.9808
+        "t_ms": 6670,
+        "conf": 0.8583,
+        "frame_score": 0.9808
       },
       {
         "type": "exhale_end",
         "t_ms": 8730,
-        "conf": 0.9808
+        "conf": 0.8756,
+        "frame_score": 0.9808
       }
     ],
     "inhales": [
       {
         "start_ms": 2190,
-        "end_ms": 3530,
-        "duration_ms": 1340,
+        "end_ms": 3500,
+        "duration_ms": 1310,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
         "press_delta_ms": null,
         "overlap_ms": null,
         "coordination": "no_match",
-        "next_breath_ms": 6650
+        "next_breath_ms": 6670
       }
     ],
     "press_intervals_ms": [],
     "unscored": true
   },
   "_f1/rec2018-02-05_10h43m40.571s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -83.47,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -74.48,
       -74.48,
@@ -443,56 +514,67 @@
     "events": [
       {
         "type": "exhale_start",
-        "t_ms": 880,
-        "conf": 0.9705
+        "t_ms": 900,
+        "conf": 0.8246,
+        "frame_score": 0.9705
       },
       {
         "type": "exhale_end",
         "t_ms": 2470,
-        "conf": 0.9705
+        "conf": 0.8364,
+        "frame_score": 0.9705
       },
       {
         "type": "inhale_start",
         "t_ms": 3010,
-        "conf": 0.6463
+        "conf": 0.5335,
+        "frame_score": 0.6463
       },
       {
         "type": "inhale_end",
-        "t_ms": 3970,
-        "conf": 0.6463
+        "t_ms": 3940,
+        "conf": 0.5676,
+        "frame_score": 0.6463
       },
       {
         "type": "exhale_start",
-        "t_ms": 7730,
-        "conf": 0.9839
+        "t_ms": 7750,
+        "conf": 0.8706,
+        "frame_score": 0.9839
       },
       {
         "type": "exhale_end",
         "t_ms": 9620,
-        "conf": 0.9839
+        "conf": 0.8893,
+        "frame_score": 0.9839
       }
     ],
     "inhales": [
       {
         "start_ms": 3010,
-        "end_ms": 3970,
-        "duration_ms": 960,
+        "end_ms": 3940,
+        "duration_ms": 930,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
         "press_delta_ms": null,
         "overlap_ms": null,
         "coordination": "no_match",
-        "next_breath_ms": 7730
+        "next_breath_ms": 7750
       }
     ],
     "press_intervals_ms": [],
     "unscored": true
   },
   "_f1/rec2018-02-05_10h44m37.655s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -82.37,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -80.61,
       -80.61,
@@ -512,56 +594,67 @@
     "events": [
       {
         "type": "exhale_start",
-        "t_ms": 700,
-        "conf": 0.9474
+        "t_ms": 720,
+        "conf": 0.7684,
+        "frame_score": 0.9474
       },
       {
         "type": "exhale_end",
         "t_ms": 2400,
-        "conf": 0.9474
+        "conf": 0.767,
+        "frame_score": 0.9474
       },
       {
         "type": "inhale_start",
         "t_ms": 3320,
-        "conf": 0.6853
+        "conf": 0.5589,
+        "frame_score": 0.6853
       },
       {
         "type": "inhale_end",
-        "t_ms": 4430,
-        "conf": 0.6853
+        "t_ms": 4400,
+        "conf": 0.5985,
+        "frame_score": 0.6853
       },
       {
         "type": "exhale_start",
-        "t_ms": 7470,
-        "conf": 0.9519
+        "t_ms": 7490,
+        "conf": 0.7779,
+        "frame_score": 0.9519
       },
       {
         "type": "exhale_end",
         "t_ms": 9390,
-        "conf": 0.9519
+        "conf": 0.7789,
+        "frame_score": 0.9519
       }
     ],
     "inhales": [
       {
         "start_ms": 3320,
-        "end_ms": 4430,
-        "duration_ms": 1110,
+        "end_ms": 4400,
+        "duration_ms": 1080,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
         "press_delta_ms": null,
         "overlap_ms": null,
         "coordination": "no_match",
-        "next_breath_ms": 7470
+        "next_breath_ms": 7490
       }
     ],
     "press_intervals_ms": [],
     "unscored": true
   },
   "_f1/rec2018-02-05_10h45m35.939s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -82.45,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -74.72,
       -74.72,
@@ -581,78 +674,91 @@
     "events": [
       {
         "type": "exhale_start",
-        "t_ms": 130,
-        "conf": 0.9683
+        "t_ms": 150,
+        "conf": 0.8184,
+        "frame_score": 0.9683
       },
       {
         "type": "exhale_end",
         "t_ms": 1970,
-        "conf": 0.9683
+        "conf": 0.8289,
+        "frame_score": 0.9683
       },
       {
         "type": "inhale_start",
         "t_ms": 2620,
-        "conf": 0.7768
+        "conf": 0.6249,
+        "frame_score": 0.7768
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 3270,
+        "conf": 0.6766,
+        "frame_score": 0.7768
       },
       {
         "type": "inhale_start",
         "t_ms": 3270,
-        "conf": 0.5949
+        "conf": 0.5017,
+        "frame_score": 0.5949
       },
       {
         "type": "inhale_end",
-        "t_ms": 3300,
-        "conf": 0.7768
-      },
-      {
-        "type": "inhale_end",
-        "t_ms": 3880,
-        "conf": 0.5949
+        "t_ms": 3850,
+        "conf": 0.5285,
+        "frame_score": 0.5949
       },
       {
         "type": "exhale_start",
-        "t_ms": 8020,
-        "conf": 0.9815
+        "t_ms": 8040,
+        "conf": 0.861,
+        "frame_score": 0.9815
       },
       {
         "type": "exhale_end",
         "t_ms": 9610,
-        "conf": 0.9815
+        "conf": 0.8787,
+        "frame_score": 0.9815
       }
     ],
     "inhales": [
       {
         "start_ms": 2620,
-        "end_ms": 3300,
-        "duration_ms": 680,
+        "end_ms": 3270,
+        "duration_ms": 650,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
         "press_delta_ms": null,
         "overlap_ms": null,
         "coordination": "no_match",
-        "next_breath_ms": 8020
+        "next_breath_ms": 3270
       },
       {
         "start_ms": 3270,
-        "end_ms": 3880,
-        "duration_ms": 610,
-        "quiet_start_ms": 4080,
-        "post_quiet_ms": 130,
+        "end_ms": 3850,
+        "duration_ms": 580,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
         "quiet_truncated": false,
         "press_delta_ms": null,
         "overlap_ms": null,
         "coordination": "no_match",
-        "next_breath_ms": 8020
+        "next_breath_ms": 8040
       }
     ],
     "press_intervals_ms": [],
     "unscored": true
   },
   "_f1/rec2018-02-05_10h46m18.048s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -71.3,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -77.28,
       -77.2,
@@ -675,9 +781,14 @@
     "unscored": true
   },
   "_f1/rec2018-02-05_10h49m00.249s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -48.98,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -43.54,
       -42.88,
@@ -700,9 +811,14 @@
     "unscored": true
   },
   "_f1/rec2018-02-05_10h51m51.389s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -40.55,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -36.15,
       -37.17,
@@ -723,22 +839,26 @@
       {
         "type": "exhale_start",
         "t_ms": 2080,
-        "conf": 0.5398
+        "conf": 0.4055,
+        "frame_score": 0.5398
       },
       {
         "type": "exhale_end",
         "t_ms": 2510,
-        "conf": 0.5398
+        "conf": 0.3088,
+        "frame_score": 0.5398
       },
       {
         "type": "exhale_start",
         "t_ms": 6010,
-        "conf": 0.5435
+        "conf": 0.4076,
+        "frame_score": 0.5435
       },
       {
         "type": "exhale_end",
         "t_ms": 6670,
-        "conf": 0.5435
+        "conf": 0.3112,
+        "frame_score": 0.5435
       }
     ],
     "inhales": [],
@@ -746,9 +866,14 @@
     "unscored": true
   },
   "_f1/rec2018-02-05_10h52m39.045s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -67.66,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -58.49,
       -58.49,
@@ -769,60 +894,70 @@
       {
         "type": "inhale_start",
         "t_ms": 850,
-        "conf": 0.9793
+        "conf": 0.8842,
+        "frame_score": 0.9793
       },
       {
         "type": "inhale_end",
-        "t_ms": 2830,
-        "conf": 0.9793
+        "t_ms": 2800,
+        "conf": 0.9325,
+        "frame_score": 0.9793
       },
       {
         "type": "actuation",
-        "t_ms": 3020,
-        "conf": 0.9485
+        "t_ms": 3040,
+        "conf": 0.845,
+        "frame_score": 0.9485
       },
       {
         "type": "hiss_candidate",
-        "t_ms": 3020,
+        "t_ms": 3040,
         "end_ms": 3230
       },
       {
         "type": "exhale_start",
-        "t_ms": 4690,
-        "conf": 0.9852
+        "t_ms": 4710,
+        "conf": 0.8762,
+        "frame_score": 0.9852
       },
       {
         "type": "exhale_end",
         "t_ms": 6980,
-        "conf": 0.9852
+        "conf": 0.8954,
+        "frame_score": 0.9852
       }
     ],
     "inhales": [
       {
         "start_ms": 850,
-        "end_ms": 2830,
-        "duration_ms": 1980,
+        "end_ms": 2800,
+        "duration_ms": 1950,
         "quiet_start_ms": 2870,
         "post_quiet_ms": 90,
         "quiet_truncated": false,
-        "press_delta_ms": 2170,
+        "press_delta_ms": 2190,
         "overlap_ms": 0,
         "coordination": "breath_first",
-        "next_breath_ms": 4690
+        "next_breath_ms": 4710
       }
     ],
     "press_intervals_ms": [
       [
-        3020,
+        3040,
         3480
       ]
     ],
     "unscored": false
   },
   "_f1/rec2018-02-05_10h53m45.411s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -80.17,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -73.82,
       -73.82,
@@ -843,17 +978,20 @@
       {
         "type": "inhale_start",
         "t_ms": 540,
-        "conf": 0.9816
+        "conf": 0.8912,
+        "frame_score": 0.9816
       },
       {
         "type": "inhale_end",
-        "t_ms": 2790,
-        "conf": 0.9816
+        "t_ms": 2760,
+        "conf": 0.9378,
+        "frame_score": 0.9816
       },
       {
         "type": "actuation",
-        "t_ms": 2870,
-        "conf": 0.9368
+        "t_ms": 2880,
+        "conf": 0.8258,
+        "frame_score": 0.9368
       },
       {
         "type": "hiss_candidate",
@@ -863,29 +1001,33 @@
       {
         "type": "inhale_start",
         "t_ms": 3970,
-        "conf": 0.9343
+        "conf": 0.7911,
+        "frame_score": 0.9343
       },
       {
         "type": "exhale_start",
-        "t_ms": 4620,
-        "conf": 0.4597
+        "t_ms": 4640,
+        "conf": 0.3616,
+        "frame_score": 0.4597
       },
       {
         "type": "inhale_end",
-        "t_ms": 4870,
-        "conf": 0.9343
+        "t_ms": 4840,
+        "conf": 0.8528,
+        "frame_score": 0.9343
       },
       {
         "type": "exhale_end",
         "t_ms": 6300,
-        "conf": 0.4597
+        "conf": 0.2611,
+        "frame_score": 0.4597
       }
     ],
     "inhales": [
       {
         "start_ms": 540,
-        "end_ms": 2790,
-        "duration_ms": 2250,
+        "end_ms": 2760,
+        "duration_ms": 2220,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
@@ -896,8 +1038,8 @@
       },
       {
         "start_ms": 3970,
-        "end_ms": 4870,
-        "duration_ms": 900,
+        "end_ms": 4840,
+        "duration_ms": 870,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
@@ -909,16 +1051,21 @@
     ],
     "press_intervals_ms": [
       [
-        2870,
+        2880,
         3440
       ]
     ],
     "unscored": true
   },
   "_f1/rec2018-02-05_10h54m35.447s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -75.96,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -78.76,
       -78.76,
@@ -938,28 +1085,33 @@
     "events": [
       {
         "type": "exhale_start",
-        "t_ms": 1050,
-        "conf": 0.9913
+        "t_ms": 1070,
+        "conf": 0.9059,
+        "frame_score": 0.9913
       },
       {
         "type": "exhale_end",
         "t_ms": 2770,
-        "conf": 0.9913
+        "conf": 0.9266,
+        "frame_score": 0.9913
       },
       {
         "type": "inhale_start",
         "t_ms": 3460,
-        "conf": 0.9739
+        "conf": 0.8692,
+        "frame_score": 0.9739
       },
       {
         "type": "inhale_end",
-        "t_ms": 5660,
-        "conf": 0.9739
+        "t_ms": 5630,
+        "conf": 0.9208,
+        "frame_score": 0.9739
       },
       {
         "type": "actuation",
         "t_ms": 5730,
-        "conf": 0.8691
+        "conf": 0.7384,
+        "frame_score": 0.8691
       },
       {
         "type": "hiss_candidate",
@@ -968,27 +1120,29 @@
       },
       {
         "type": "exhale_start",
-        "t_ms": 7340,
-        "conf": 0.8841
+        "t_ms": 7360,
+        "conf": 0.6686,
+        "frame_score": 0.8841
       },
       {
         "type": "exhale_end",
         "t_ms": 9920,
-        "conf": 0.8841
+        "conf": 0.6372,
+        "frame_score": 0.8841
       }
     ],
     "inhales": [
       {
         "start_ms": 3460,
-        "end_ms": 5660,
-        "duration_ms": 2200,
+        "end_ms": 5630,
+        "duration_ms": 2170,
         "quiet_start_ms": 5670,
         "post_quiet_ms": 10,
         "quiet_truncated": false,
         "press_delta_ms": 2270,
         "overlap_ms": 0,
         "coordination": "breath_first",
-        "next_breath_ms": 7340
+        "next_breath_ms": 7360
       }
     ],
     "press_intervals_ms": [
@@ -1000,9 +1154,14 @@
     "unscored": false
   },
   "_f1/rec2018-02-05_10h55m27.871s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -81.48,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -80.06,
       -81.08,
@@ -1023,45 +1182,54 @@
       {
         "type": "inhale_start",
         "t_ms": 950,
-        "conf": 0.9798
+        "conf": 0.8857,
+        "frame_score": 0.9798
       },
       {
         "type": "inhale_end",
-        "t_ms": 2810,
-        "conf": 0.9798
+        "t_ms": 2780,
+        "conf": 0.9337,
+        "frame_score": 0.9798
       },
       {
         "type": "exhale_start",
-        "t_ms": 4570,
-        "conf": 0.9319
+        "t_ms": 4590,
+        "conf": 0.7389,
+        "frame_score": 0.9319
       },
       {
         "type": "exhale_end",
         "t_ms": 6640,
-        "conf": 0.9319
+        "conf": 0.7292,
+        "frame_score": 0.9319
       }
     ],
     "inhales": [
       {
         "start_ms": 950,
-        "end_ms": 2810,
-        "duration_ms": 1860,
+        "end_ms": 2780,
+        "duration_ms": 1830,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
         "press_delta_ms": null,
         "overlap_ms": null,
         "coordination": "no_match",
-        "next_breath_ms": 4570
+        "next_breath_ms": 4590
       }
     ],
     "press_intervals_ms": [],
     "unscored": true
   },
   "_f1/rec2018-02-05_10h56m11.262s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -77.77,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -69.71,
       -69.71,
@@ -1082,75 +1250,90 @@
       {
         "type": "exhale_start",
         "t_ms": 0,
-        "conf": 0.7801
+        "conf": 0.5643,
+        "frame_score": 0.7801
       },
       {
         "type": "exhale_end",
         "t_ms": 440,
-        "conf": 0.7801
+        "conf": 0.5009,
+        "frame_score": 0.7801
       },
       {
         "type": "inhale_start",
         "t_ms": 1430,
-        "conf": 0.9798
+        "conf": 0.8856,
+        "frame_score": 0.9798
       },
       {
         "type": "exhale_start",
         "t_ms": 3630,
-        "conf": 0.5815
+        "conf": 0.4294,
+        "frame_score": 0.5815
       },
       {
         "type": "inhale_end",
-        "t_ms": 3990,
-        "conf": 0.9798
+        "t_ms": 3960,
+        "conf": 0.9336,
+        "frame_score": 0.9798
       },
       {
         "type": "exhale_end",
         "t_ms": 4140,
-        "conf": 0.5815
+        "conf": 0.3359,
+        "frame_score": 0.5815
       },
       {
         "type": "exhale_start",
-        "t_ms": 5350,
-        "conf": 0.9843
+        "t_ms": 5370,
+        "conf": 0.8725,
+        "frame_score": 0.9843
       },
       {
         "type": "exhale_end",
         "t_ms": 7750,
-        "conf": 0.9843
+        "conf": 0.8914,
+        "frame_score": 0.9843
       },
       {
         "type": "exhale_start",
         "t_ms": 9400,
-        "conf": 0.4349
+        "conf": 0.3483,
+        "frame_score": 0.4349
       },
       {
         "type": "exhale_end",
         "t_ms": 9860,
-        "conf": 0.4349
+        "conf": 0.2472,
+        "frame_score": 0.4349
       }
     ],
     "inhales": [
       {
         "start_ms": 1430,
-        "end_ms": 3990,
-        "duration_ms": 2560,
+        "end_ms": 3960,
+        "duration_ms": 2530,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
         "press_delta_ms": null,
         "overlap_ms": null,
         "coordination": "no_match",
-        "next_breath_ms": 5350
+        "next_breath_ms": 5370
       }
     ],
     "press_intervals_ms": [],
     "unscored": true
   },
   "_f1/rec2018-02-05_10h58m35.817s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -77.96,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -71.15,
       -71.15,
@@ -1171,59 +1354,69 @@
       {
         "type": "exhale_start",
         "t_ms": 0,
-        "conf": 0.9588
+        "conf": 0.7936,
+        "frame_score": 0.9588
       },
       {
         "type": "exhale_end",
         "t_ms": 1130,
-        "conf": 0.9588
+        "conf": 0.7986,
+        "frame_score": 0.9588
       },
       {
         "type": "inhale_start",
         "t_ms": 1990,
-        "conf": 0.9788
+        "conf": 0.8828,
+        "frame_score": 0.9788
       },
       {
         "type": "exhale_start",
         "t_ms": 4090,
-        "conf": 0.5081
+        "conf": 0.3879,
+        "frame_score": 0.5081
       },
       {
         "type": "inhale_end",
-        "t_ms": 4410,
-        "conf": 0.9788
+        "t_ms": 4380,
+        "conf": 0.9315,
+        "frame_score": 0.9788
       },
       {
         "type": "exhale_end",
         "t_ms": 4530,
-        "conf": 0.5081
+        "conf": 0.2893,
+        "frame_score": 0.5081
       },
       {
         "type": "inhale_start",
         "t_ms": 6260,
-        "conf": 0.6883
+        "conf": 0.5609,
+        "frame_score": 0.6883
       },
       {
         "type": "exhale_start",
-        "t_ms": 6560,
-        "conf": 0.9471
+        "t_ms": 6580,
+        "conf": 0.7678,
+        "frame_score": 0.9471
       },
       {
         "type": "inhale_end",
-        "t_ms": 6890,
-        "conf": 0.6883
+        "t_ms": 6860,
+        "conf": 0.6009,
+        "frame_score": 0.6883
       },
       {
         "type": "exhale_end",
         "t_ms": 8440,
-        "conf": 0.9471
+        "conf": 0.7662,
+        "frame_score": 0.9471
       }
     ],
     "inhales": [
       {
         "start_ms": 1990,
-        "end_ms": 4410,
-        "duration_ms": 2420,
+        "end_ms": 4380,
+        "duration_ms": 2390,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
@@ -1234,8 +1427,8 @@
       },
       {
         "start_ms": 6260,
-        "end_ms": 6890,
-        "duration_ms": 630,
+        "end_ms": 6860,
+        "duration_ms": 600,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
@@ -1249,9 +1442,14 @@
     "unscored": true
   },
   "_f1/rec2018-02-05_11h01m02.037s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -79.55,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -72.54,
       -72.54,
@@ -1271,71 +1469,83 @@
     "events": [
       {
         "type": "exhale_start",
-        "t_ms": 470,
-        "conf": 0.9704
+        "t_ms": 490,
+        "conf": 0.8242,
+        "frame_score": 0.9704
       },
       {
         "type": "exhale_end",
         "t_ms": 1930,
-        "conf": 0.9704
+        "conf": 0.8358,
+        "frame_score": 0.9704
       },
       {
         "type": "inhale_start",
         "t_ms": 2460,
-        "conf": 0.9745
+        "conf": 0.8707,
+        "frame_score": 0.9745
       },
       {
         "type": "inhale_end",
-        "t_ms": 3700,
-        "conf": 0.9745
+        "t_ms": 3670,
+        "conf": 0.922,
+        "frame_score": 0.9745
       },
       {
         "type": "actuation",
-        "t_ms": 3710,
-        "conf": 0.9055
+        "t_ms": 3720,
+        "conf": 0.7816,
+        "frame_score": 0.9055
       },
       {
         "type": "hiss_candidate",
-        "t_ms": 3710,
-        "end_ms": 3960
+        "t_ms": 4100,
+        "end_ms": 4350
       },
       {
         "type": "exhale_start",
-        "t_ms": 4550,
-        "conf": 0.8953
+        "t_ms": 4570,
+        "conf": 0.683,
+        "frame_score": 0.8953
       },
       {
         "type": "exhale_end",
         "t_ms": 5410,
-        "conf": 0.8953
+        "conf": 0.6561,
+        "frame_score": 0.8953
       }
     ],
     "inhales": [
       {
         "start_ms": 2460,
-        "end_ms": 3700,
-        "duration_ms": 1240,
+        "end_ms": 3670,
+        "duration_ms": 1210,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
-        "press_delta_ms": 1250,
+        "press_delta_ms": 1260,
         "overlap_ms": 0,
         "coordination": "breath_first",
-        "next_breath_ms": 4550
+        "next_breath_ms": 4570
       }
     ],
     "press_intervals_ms": [
       [
-        3710,
+        3720,
         4380
       ]
     ],
     "unscored": false
   },
   "_f1/rec2018-02-05_11h02m06.737s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -78.5,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -70.67,
       -70.67,
@@ -1356,80 +1566,94 @@
       {
         "type": "exhale_start",
         "t_ms": 0,
-        "conf": 0.7932
+        "conf": 0.5753,
+        "frame_score": 0.7932
       },
       {
         "type": "exhale_end",
         "t_ms": 650,
-        "conf": 0.7932
+        "conf": 0.5151,
+        "frame_score": 0.7932
       },
       {
         "type": "inhale_start",
         "t_ms": 1120,
-        "conf": 0.977
+        "conf": 0.8776,
+        "frame_score": 0.977
       },
       {
         "type": "actuation",
-        "t_ms": 2360,
-        "conf": 0.9137
+        "t_ms": 2380,
+        "conf": 0.7923,
+        "frame_score": 0.9137
       },
       {
         "type": "hiss_candidate",
-        "t_ms": 2360,
+        "t_ms": 2380,
         "end_ms": 2800
       },
       {
         "type": "inhale_end",
-        "t_ms": 2410,
-        "conf": 0.977
+        "t_ms": 2380,
+        "conf": 0.9275,
+        "frame_score": 0.977
       },
       {
         "type": "exhale_start",
-        "t_ms": 3070,
-        "conf": 0.9388
+        "t_ms": 3090,
+        "conf": 0.7514,
+        "frame_score": 0.9388
       },
       {
         "type": "exhale_end",
         "t_ms": 4000,
-        "conf": 0.9388
+        "conf": 0.7452,
+        "frame_score": 0.9388
       },
       {
         "type": "exhale_start",
         "t_ms": 8260,
-        "conf": 0.4862
+        "conf": 0.3759,
+        "frame_score": 0.4862
       },
       {
         "type": "exhale_end",
         "t_ms": 8880,
-        "conf": 0.4862
+        "conf": 0.2763,
+        "frame_score": 0.4862
       }
     ],
     "inhales": [
       {
         "start_ms": 1120,
-        "end_ms": 2410,
-        "duration_ms": 1290,
+        "end_ms": 2380,
+        "duration_ms": 1260,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
-        "press_delta_ms": 1240,
-        "overlap_ms": 50,
+        "press_delta_ms": 1260,
+        "overlap_ms": 0,
         "coordination": "breath_first",
-        "next_breath_ms": 3070
+        "next_breath_ms": 3090
       }
     ],
     "press_intervals_ms": [
       [
-        2360,
+        2380,
         2970
       ]
     ],
     "unscored": false
   },
   "_f1/rec2018-02-05_11h03m04.776s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -74.48,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -69.51,
       -69.51,
@@ -1450,80 +1674,94 @@
       {
         "type": "exhale_start",
         "t_ms": 0,
-        "conf": 0.5662
+        "conf": 0.4205,
+        "frame_score": 0.5662
       },
       {
         "type": "exhale_end",
         "t_ms": 230,
-        "conf": 0.5662
+        "conf": 0.3257,
+        "frame_score": 0.5662
       },
       {
         "type": "exhale_start",
-        "t_ms": 1090,
-        "conf": 0.9399
+        "t_ms": 1110,
+        "conf": 0.7535,
+        "frame_score": 0.9399
       },
       {
         "type": "exhale_end",
         "t_ms": 2220,
-        "conf": 0.9399
+        "conf": 0.748,
+        "frame_score": 0.9399
       },
       {
         "type": "inhale_start",
         "t_ms": 2610,
-        "conf": 0.9823
+        "conf": 0.8933,
+        "frame_score": 0.9823
       },
       {
         "type": "actuation",
-        "t_ms": 4020,
-        "conf": 0.9343
+        "t_ms": 4050,
+        "conf": 0.8219,
+        "frame_score": 0.9343
       },
       {
         "type": "hiss_candidate",
-        "t_ms": 4030,
+        "t_ms": 4050,
         "end_ms": 4700
       },
       {
         "type": "inhale_end",
-        "t_ms": 4100,
-        "conf": 0.9823
+        "t_ms": 4070,
+        "conf": 0.9394,
+        "frame_score": 0.9823
       },
       {
         "type": "exhale_start",
-        "t_ms": 5680,
-        "conf": 0.9772
+        "t_ms": 5700,
+        "conf": 0.8458,
+        "frame_score": 0.9772
       },
       {
         "type": "exhale_end",
         "t_ms": 7300,
-        "conf": 0.9772
+        "conf": 0.8613,
+        "frame_score": 0.9772
       }
     ],
     "inhales": [
       {
         "start_ms": 2610,
-        "end_ms": 4100,
-        "duration_ms": 1490,
+        "end_ms": 4070,
+        "duration_ms": 1460,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
-        "press_delta_ms": 1410,
-        "overlap_ms": 80,
+        "press_delta_ms": 1440,
+        "overlap_ms": 20,
         "coordination": "breath_first",
-        "next_breath_ms": 5680
+        "next_breath_ms": 5700
       }
     ],
     "press_intervals_ms": [
       [
-        4020,
+        4050,
         4700
       ]
     ],
     "unscored": false
   },
   "_f1/rec2018-02-05_11h03m43.815s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -70.7,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -70.7,
       -70.7,
@@ -1543,28 +1781,33 @@
     "events": [
       {
         "type": "exhale_start",
-        "t_ms": 1070,
-        "conf": 0.9813
+        "t_ms": 1090,
+        "conf": 0.8603,
+        "frame_score": 0.9813
       },
       {
         "type": "exhale_end",
         "t_ms": 2680,
-        "conf": 0.9813
+        "conf": 0.8778,
+        "frame_score": 0.9813
       },
       {
         "type": "inhale_start",
         "t_ms": 3310,
-        "conf": 0.9785
+        "conf": 0.8818,
+        "frame_score": 0.9785
       },
       {
         "type": "inhale_end",
-        "t_ms": 4530,
-        "conf": 0.9785
+        "t_ms": 4500,
+        "conf": 0.9307,
+        "frame_score": 0.9785
       },
       {
         "type": "actuation",
-        "t_ms": 4700,
-        "conf": 0.979
+        "t_ms": 4710,
+        "conf": 0.9085,
+        "frame_score": 0.979
       },
       {
         "type": "hiss_candidate",
@@ -1573,41 +1816,48 @@
       },
       {
         "type": "exhale_start",
-        "t_ms": 6540,
-        "conf": 0.9776
+        "t_ms": 6560,
+        "conf": 0.8472,
+        "frame_score": 0.9776
       },
       {
         "type": "exhale_end",
         "t_ms": 8270,
-        "conf": 0.9776
+        "conf": 0.8629,
+        "frame_score": 0.9776
       }
     ],
     "inhales": [
       {
         "start_ms": 3310,
-        "end_ms": 4530,
-        "duration_ms": 1220,
+        "end_ms": 4500,
+        "duration_ms": 1190,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
-        "press_delta_ms": 1390,
+        "press_delta_ms": 1400,
         "overlap_ms": 0,
         "coordination": "breath_first",
-        "next_breath_ms": 6540
+        "next_breath_ms": 6560
       }
     ],
     "press_intervals_ms": [
       [
-        4700,
+        4710,
         5380
       ]
     ],
     "unscored": false
   },
   "_f1/rec2018-02-05_11h04m48.418s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -79.9,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -72.49,
       -72.49,
@@ -1627,28 +1877,33 @@
     "events": [
       {
         "type": "exhale_start",
-        "t_ms": 100,
-        "conf": 0.9225
+        "t_ms": 120,
+        "conf": 0.723,
+        "frame_score": 0.9225
       },
       {
         "type": "exhale_end",
         "t_ms": 1210,
-        "conf": 0.9225
+        "conf": 0.7085,
+        "frame_score": 0.9225
       },
       {
         "type": "inhale_start",
         "t_ms": 1440,
-        "conf": 0.9658
+        "conf": 0.8497,
+        "frame_score": 0.9658
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 2370,
+        "conf": 0.9049,
+        "frame_score": 0.9658
       },
       {
         "type": "actuation",
         "t_ms": 2380,
-        "conf": 0.9314
-      },
-      {
-        "type": "inhale_end",
-        "t_ms": 2400,
-        "conf": 0.9658
+        "conf": 0.8175,
+        "frame_score": 0.9314
       },
       {
         "type": "hiss_candidate",
@@ -1657,27 +1912,29 @@
       },
       {
         "type": "exhale_start",
-        "t_ms": 4200,
-        "conf": 0.9413
+        "t_ms": 4220,
+        "conf": 0.7561,
+        "frame_score": 0.9413
       },
       {
         "type": "exhale_end",
         "t_ms": 5410,
-        "conf": 0.9413
+        "conf": 0.7513,
+        "frame_score": 0.9413
       }
     ],
     "inhales": [
       {
         "start_ms": 1440,
-        "end_ms": 2400,
-        "duration_ms": 960,
+        "end_ms": 2370,
+        "duration_ms": 930,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
         "press_delta_ms": 940,
-        "overlap_ms": 20,
+        "overlap_ms": 0,
         "coordination": "breath_first",
-        "next_breath_ms": 4200
+        "next_breath_ms": 4220
       }
     ],
     "press_intervals_ms": [
@@ -1689,9 +1946,14 @@
     "unscored": false
   },
   "_f1/rec2018-02-05_11h05m32.273s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -79.47,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -71.89,
       -71.89,
@@ -1711,56 +1973,67 @@
     "events": [
       {
         "type": "exhale_start",
-        "t_ms": 320,
-        "conf": 0.9666
+        "t_ms": 340,
+        "conf": 0.8136,
+        "frame_score": 0.9666
       },
       {
         "type": "exhale_end",
         "t_ms": 1530,
-        "conf": 0.9666
+        "conf": 0.8231,
+        "frame_score": 0.9666
       },
       {
         "type": "inhale_start",
         "t_ms": 1960,
-        "conf": 0.9827
+        "conf": 0.8947,
+        "frame_score": 0.9827
       },
       {
         "type": "inhale_end",
-        "t_ms": 3510,
-        "conf": 0.9827
+        "t_ms": 3480,
+        "conf": 0.9404,
+        "frame_score": 0.9827
       },
       {
         "type": "exhale_start",
-        "t_ms": 3960,
-        "conf": 0.9819
+        "t_ms": 3980,
+        "conf": 0.8627,
+        "frame_score": 0.9819
       },
       {
         "type": "exhale_end",
         "t_ms": 5620,
-        "conf": 0.9819
+        "conf": 0.8805,
+        "frame_score": 0.9819
       }
     ],
     "inhales": [
       {
         "start_ms": 1960,
-        "end_ms": 3510,
-        "duration_ms": 1550,
+        "end_ms": 3480,
+        "duration_ms": 1520,
         "quiet_start_ms": 3640,
-        "post_quiet_ms": 320,
+        "post_quiet_ms": 330,
         "quiet_truncated": false,
         "press_delta_ms": null,
         "overlap_ms": null,
         "coordination": "no_match",
-        "next_breath_ms": 3960
+        "next_breath_ms": 3980
       }
     ],
     "press_intervals_ms": [],
     "unscored": true
   },
   "_f1/rec2018-02-05_11h06m12.128s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -78.61,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -70.94,
       -70.94,
@@ -1780,56 +2053,67 @@
     "events": [
       {
         "type": "exhale_start",
-        "t_ms": 110,
-        "conf": 0.9782
+        "t_ms": 130,
+        "conf": 0.8493,
+        "frame_score": 0.9782
       },
       {
         "type": "exhale_end",
         "t_ms": 1650,
-        "conf": 0.9782
+        "conf": 0.8653,
+        "frame_score": 0.9782
       },
       {
         "type": "inhale_start",
         "t_ms": 1900,
-        "conf": 0.9753
+        "conf": 0.8729,
+        "frame_score": 0.9753
       },
       {
         "type": "inhale_end",
-        "t_ms": 3260,
-        "conf": 0.9753
+        "t_ms": 3230,
+        "conf": 0.9238,
+        "frame_score": 0.9753
       },
       {
         "type": "exhale_start",
-        "t_ms": 3670,
-        "conf": 0.9777
+        "t_ms": 3690,
+        "conf": 0.8473,
+        "frame_score": 0.9777
       },
       {
         "type": "exhale_end",
         "t_ms": 5470,
-        "conf": 0.9777
+        "conf": 0.863,
+        "frame_score": 0.9777
       }
     ],
     "inhales": [
       {
         "start_ms": 1900,
-        "end_ms": 3260,
-        "duration_ms": 1360,
+        "end_ms": 3230,
+        "duration_ms": 1330,
         "quiet_start_ms": 3430,
         "post_quiet_ms": 240,
         "quiet_truncated": false,
         "press_delta_ms": null,
         "overlap_ms": null,
         "coordination": "no_match",
-        "next_breath_ms": 3670
+        "next_breath_ms": 3690
       }
     ],
     "press_intervals_ms": [],
     "unscored": true
   },
   "_f1/rec2018-02-05_11h06m59.857s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -80.33,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -72.48,
       -72.48,
@@ -1850,55 +2134,66 @@
       {
         "type": "exhale_start",
         "t_ms": 0,
-        "conf": 0.9261
+        "conf": 0.729,
+        "frame_score": 0.9261
       },
       {
         "type": "exhale_end",
         "t_ms": 1010,
-        "conf": 0.9261
+        "conf": 0.7163,
+        "frame_score": 0.9261
       },
       {
         "type": "inhale_start",
         "t_ms": 1680,
-        "conf": 0.9783
+        "conf": 0.8813,
+        "frame_score": 0.9783
       },
       {
         "type": "inhale_end",
-        "t_ms": 2990,
-        "conf": 0.9783
+        "t_ms": 2960,
+        "conf": 0.9303,
+        "frame_score": 0.9783
       },
       {
         "type": "exhale_start",
-        "t_ms": 3570,
-        "conf": 0.9874
+        "t_ms": 3590,
+        "conf": 0.8858,
+        "frame_score": 0.9874
       },
       {
         "type": "exhale_end",
         "t_ms": 5480,
-        "conf": 0.9874
+        "conf": 0.9058,
+        "frame_score": 0.9874
       }
     ],
     "inhales": [
       {
         "start_ms": 1680,
-        "end_ms": 2990,
-        "duration_ms": 1310,
+        "end_ms": 2960,
+        "duration_ms": 1280,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
         "press_delta_ms": null,
         "overlap_ms": null,
         "coordination": "no_match",
-        "next_breath_ms": 3570
+        "next_breath_ms": 3590
       }
     ],
     "press_intervals_ms": [],
     "unscored": true
   },
   "_f1/rec2018-02-05_11h20m08.624s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -79.83,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -80.25,
       -79.83,
@@ -1919,59 +2214,68 @@
       {
         "type": "inhale_start",
         "t_ms": 380,
-        "conf": 0.7178
+        "conf": 0.5811,
+        "frame_score": 0.7178
       },
       {
         "type": "exhale_start",
         "t_ms": 1020,
-        "conf": 0.677
+        "conf": 0.4884,
+        "frame_score": 0.677
       },
       {
         "type": "inhale_end",
-        "t_ms": 1070,
-        "conf": 0.7178
+        "t_ms": 1040,
+        "conf": 0.6252,
+        "frame_score": 0.7178
       },
       {
         "type": "exhale_end",
         "t_ms": 1420,
-        "conf": 0.677
+        "conf": 0.4058,
+        "frame_score": 0.677
       },
       {
         "type": "inhale_start",
         "t_ms": 3320,
-        "conf": 0.9468
+        "conf": 0.8118,
+        "frame_score": 0.9468
       },
       {
         "type": "inhale_end",
-        "t_ms": 4310,
-        "conf": 0.9468
+        "t_ms": 4280,
+        "conf": 0.872,
+        "frame_score": 0.9468
       },
       {
         "type": "actuation",
-        "t_ms": 4560,
-        "conf": 0.8411
+        "t_ms": 4580,
+        "conf": 0.7092,
+        "frame_score": 0.8411
       },
       {
         "type": "hiss_candidate",
-        "t_ms": 4560,
+        "t_ms": 4580,
         "end_ms": 4770
       },
       {
         "type": "exhale_start",
-        "t_ms": 6580,
-        "conf": 0.9706
+        "t_ms": 6600,
+        "conf": 0.825,
+        "frame_score": 0.9706
       },
       {
         "type": "exhale_end",
         "t_ms": 7870,
-        "conf": 0.9706
+        "conf": 0.8368,
+        "frame_score": 0.9706
       }
     ],
     "inhales": [
       {
         "start_ms": 380,
-        "end_ms": 1070,
-        "duration_ms": 690,
+        "end_ms": 1040,
+        "duration_ms": 660,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
@@ -1982,29 +2286,34 @@
       },
       {
         "start_ms": 3320,
-        "end_ms": 4310,
-        "duration_ms": 990,
+        "end_ms": 4280,
+        "duration_ms": 960,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
-        "press_delta_ms": 1240,
+        "press_delta_ms": 1260,
         "overlap_ms": 0,
         "coordination": "breath_first",
-        "next_breath_ms": 6580
+        "next_breath_ms": 6600
       }
     ],
     "press_intervals_ms": [
       [
-        4560,
+        4580,
         4990
       ]
     ],
     "unscored": false
   },
   "_f1/rec2018-02-05_11h20m47.521s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -78.0,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -83.31,
       -82.86,
@@ -2025,37 +2334,44 @@
       {
         "type": "inhale_start",
         "t_ms": 2590,
-        "conf": 0.8052
+        "conf": 0.6481,
+        "frame_score": 0.8052
       },
       {
         "type": "exhale_start",
-        "t_ms": 3030,
-        "conf": 0.9336
+        "t_ms": 3050,
+        "conf": 0.7419,
+        "frame_score": 0.9336
       },
       {
         "type": "inhale_end",
-        "t_ms": 3340,
-        "conf": 0.8052
+        "t_ms": 3310,
+        "conf": 0.7032,
+        "frame_score": 0.8052
       },
       {
         "type": "exhale_end",
         "t_ms": 4030,
-        "conf": 0.9336
+        "conf": 0.7331,
+        "frame_score": 0.9336
       },
       {
         "type": "inhale_start",
         "t_ms": 5570,
-        "conf": 0.9639
+        "conf": 0.8454,
+        "frame_score": 0.9639
       },
       {
         "type": "inhale_end",
-        "t_ms": 7080,
-        "conf": 0.9639
+        "t_ms": 7050,
+        "conf": 0.9014,
+        "frame_score": 0.9639
       },
       {
         "type": "actuation",
-        "t_ms": 7230,
-        "conf": 0.9633
+        "t_ms": 7240,
+        "conf": 0.8728,
+        "frame_score": 0.9633
       },
       {
         "type": "hiss_candidate",
@@ -2065,29 +2381,33 @@
       {
         "type": "inhale_start",
         "t_ms": 9530,
-        "conf": 0.7869
+        "conf": 0.6329,
+        "frame_score": 0.7869
       },
       {
         "type": "exhale_start",
-        "t_ms": 9960,
-        "conf": 0.9764
+        "t_ms": 9980,
+        "conf": 0.8429,
+        "frame_score": 0.9764
       },
       {
         "type": "inhale_end",
-        "t_ms": 10260,
-        "conf": 0.7869
+        "t_ms": 10230,
+        "conf": 0.6859,
+        "frame_score": 0.7869
       },
       {
         "type": "exhale_end",
         "t_ms": 11390,
-        "conf": 0.9764
+        "conf": 0.858,
+        "frame_score": 0.9764
       }
     ],
     "inhales": [
       {
         "start_ms": 2590,
-        "end_ms": 3340,
-        "duration_ms": 750,
+        "end_ms": 3310,
+        "duration_ms": 720,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
@@ -2098,20 +2418,20 @@
       },
       {
         "start_ms": 5570,
-        "end_ms": 7080,
-        "duration_ms": 1510,
+        "end_ms": 7050,
+        "duration_ms": 1480,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
-        "press_delta_ms": 1660,
+        "press_delta_ms": 1670,
         "overlap_ms": 0,
         "coordination": "breath_first",
         "next_breath_ms": 9530
       },
       {
         "start_ms": 9530,
-        "end_ms": 10260,
-        "duration_ms": 730,
+        "end_ms": 10230,
+        "duration_ms": 700,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
@@ -2123,16 +2443,21 @@
     ],
     "press_intervals_ms": [
       [
-        7230,
+        7240,
         7690
       ]
     ],
     "unscored": false
   },
   "_f1/rec2018-02-05_11h22m34.731s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -68.47,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -80.62,
       -80.82,
@@ -2151,44 +2476,46 @@
     "breath_heard": true,
     "events": [
       {
-        "type": "actuation",
-        "t_ms": 3320,
-        "conf": 0.7913
-      },
-      {
         "type": "inhale_start",
         "t_ms": 3430,
-        "conf": 0.6595
+        "conf": 0.542,
+        "frame_score": 0.6595
       },
       {
         "type": "inhale_end",
-        "t_ms": 4320,
-        "conf": 0.6595
+        "t_ms": 4290,
+        "conf": 0.578,
+        "frame_score": 0.6595
       },
       {
         "type": "exhale_start",
         "t_ms": 4340,
-        "conf": 0.7688
+        "conf": 0.555,
+        "frame_score": 0.7688
       },
       {
         "type": "exhale_end",
         "t_ms": 4890,
-        "conf": 0.7688
+        "conf": 0.489,
+        "frame_score": 0.7688
       },
       {
         "type": "inhale_start",
         "t_ms": 6630,
-        "conf": 0.9741
+        "conf": 0.8698,
+        "frame_score": 0.9741
       },
       {
         "type": "inhale_end",
-        "t_ms": 8120,
-        "conf": 0.9741
+        "t_ms": 8090,
+        "conf": 0.9214,
+        "frame_score": 0.9741
       },
       {
         "type": "actuation",
-        "t_ms": 8400,
-        "conf": 0.8803
+        "t_ms": 8410,
+        "conf": 0.751,
+        "frame_score": 0.8803
       },
       {
         "type": "hiss_candidate",
@@ -2197,57 +2524,60 @@
       },
       {
         "type": "exhale_start",
-        "t_ms": 10150,
-        "conf": 0.9794
+        "t_ms": 10170,
+        "conf": 0.8535,
+        "frame_score": 0.9794
       },
       {
         "type": "exhale_end",
         "t_ms": 12220,
-        "conf": 0.9794
+        "conf": 0.8701,
+        "frame_score": 0.9794
       }
     ],
     "inhales": [
       {
         "start_ms": 3430,
-        "end_ms": 4320,
-        "duration_ms": 890,
+        "end_ms": 4290,
+        "duration_ms": 860,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
-        "press_delta_ms": -110,
-        "overlap_ms": 270,
-        "coordination": "order_uncertain",
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
         "next_breath_ms": 4340
       },
       {
         "start_ms": 6630,
-        "end_ms": 8120,
-        "duration_ms": 1490,
+        "end_ms": 8090,
+        "duration_ms": 1460,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
-        "press_delta_ms": 1770,
+        "press_delta_ms": 1780,
         "overlap_ms": 0,
         "coordination": "breath_first",
-        "next_breath_ms": 10150
+        "next_breath_ms": 10170
       }
     ],
     "press_intervals_ms": [
       [
-        3320,
-        3700
-      ],
-      [
-        8400,
+        8410,
         8800
       ]
     ],
     "unscored": false
   },
   "_f1/rec2018-02-05_11h23m35.644s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -79.9,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -82.79,
       -82.49,
@@ -2267,44 +2597,49 @@
     "events": [
       {
         "type": "exhale_start",
-        "t_ms": 1820,
-        "conf": 0.9845
+        "t_ms": 1840,
+        "conf": 0.8732,
+        "frame_score": 0.9845
       },
       {
         "type": "exhale_end",
         "t_ms": 3100,
-        "conf": 0.9845
+        "conf": 0.8922,
+        "frame_score": 0.9845
       },
       {
         "type": "inhale_start",
         "t_ms": 5510,
-        "conf": 0.9758
+        "conf": 0.8744,
+        "frame_score": 0.9758
       },
       {
         "type": "inhale_end",
-        "t_ms": 7200,
-        "conf": 0.9758
+        "t_ms": 7170,
+        "conf": 0.925,
+        "frame_score": 0.9758
       },
       {
         "type": "actuation",
-        "t_ms": 7350,
-        "conf": 0.8499
+        "t_ms": 7390,
+        "conf": 0.7181,
+        "frame_score": 0.8499
       },
       {
         "type": "hiss_candidate",
-        "t_ms": 7350,
-        "end_ms": 7580
+        "t_ms": 7650,
+        "end_ms": 7850
       }
     ],
     "inhales": [
       {
         "start_ms": 5510,
-        "end_ms": 7200,
-        "duration_ms": 1690,
+        "end_ms": 7170,
+        "duration_ms": 1660,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
-        "press_delta_ms": 1840,
+        "press_delta_ms": 1880,
         "overlap_ms": 0,
         "coordination": "breath_first",
         "next_breath_ms": null
@@ -2312,16 +2647,21 @@
     ],
     "press_intervals_ms": [
       [
-        7350,
+        7390,
         7850
       ]
     ],
     "unscored": false
   },
   "_f1/rec2018-02-05_11h24m38.099s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -82.27,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -83.05,
       -82.7,
@@ -2341,43 +2681,51 @@
     "events": [
       {
         "type": "exhale_start",
-        "t_ms": 2050,
-        "conf": 0.9108
+        "t_ms": 2070,
+        "conf": 0.7048,
+        "frame_score": 0.9108
       },
       {
         "type": "exhale_end",
         "t_ms": 3260,
-        "conf": 0.9108
+        "conf": 0.6848,
+        "frame_score": 0.9108
       },
       {
         "type": "exhale_start",
-        "t_ms": 4590,
-        "conf": 0.9206
+        "t_ms": 4610,
+        "conf": 0.7199,
+        "frame_score": 0.9206
       },
       {
         "type": "exhale_end",
         "t_ms": 5730,
-        "conf": 0.9206
+        "conf": 0.7045,
+        "frame_score": 0.9206
       },
       {
         "type": "exhale_start",
-        "t_ms": 7620,
-        "conf": 0.8478
+        "t_ms": 7640,
+        "conf": 0.6271,
+        "frame_score": 0.8478
       },
       {
         "type": "exhale_end",
         "t_ms": 8590,
-        "conf": 0.8478
+        "conf": 0.5825,
+        "frame_score": 0.8478
       },
       {
         "type": "exhale_start",
-        "t_ms": 10640,
-        "conf": 0.8253
+        "t_ms": 10660,
+        "conf": 0.6045,
+        "frame_score": 0.8253
       },
       {
         "type": "exhale_end",
         "t_ms": 11470,
-        "conf": 0.8253
+        "conf": 0.5529,
+        "frame_score": 0.8253
       }
     ],
     "inhales": [],
@@ -2385,9 +2733,14 @@
     "unscored": true
   },
   "_f1/rec2018-02-05_11h30m02.540s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -80.84,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -82.23,
       -82.09,
@@ -2407,50 +2760,58 @@
     "events": [
       {
         "type": "exhale_start",
-        "t_ms": 1550,
-        "conf": 0.9178
+        "t_ms": 1570,
+        "conf": 0.7155,
+        "frame_score": 0.9178
       },
       {
         "type": "exhale_end",
         "t_ms": 3010,
-        "conf": 0.9178
+        "conf": 0.6987,
+        "frame_score": 0.9178
       },
       {
         "type": "exhale_start",
-        "t_ms": 4610,
-        "conf": 0.8682
+        "t_ms": 4630,
+        "conf": 0.6494,
+        "frame_score": 0.8682
       },
       {
         "type": "exhale_end",
         "t_ms": 6380,
-        "conf": 0.8682
+        "conf": 0.612,
+        "frame_score": 0.8682
       },
       {
         "type": "inhale_start",
         "t_ms": 8340,
-        "conf": 0.8213
+        "conf": 0.662,
+        "frame_score": 0.8213
       },
       {
         "type": "exhale_start",
-        "t_ms": 8840,
-        "conf": 0.8868
+        "t_ms": 8860,
+        "conf": 0.672,
+        "frame_score": 0.8868
       },
       {
         "type": "inhale_end",
-        "t_ms": 9100,
-        "conf": 0.8213
+        "t_ms": 9070,
+        "conf": 0.719,
+        "frame_score": 0.8213
       },
       {
         "type": "exhale_end",
         "t_ms": 10230,
-        "conf": 0.8868
+        "conf": 0.6417,
+        "frame_score": 0.8868
       }
     ],
     "inhales": [
       {
         "start_ms": 8340,
-        "end_ms": 9100,
-        "duration_ms": 760,
+        "end_ms": 9070,
+        "duration_ms": 730,
         "quiet_start_ms": null,
         "post_quiet_ms": null,
         "quiet_truncated": false,
@@ -2464,9 +2825,14 @@
     "unscored": true
   },
   "_f1/rec2018-02-05_11h30m48.760s.wav": {
+    "schema_version": "1.0",
+    "source": "audio",
+    "time_origin": "wav_start",
+    "analysis_rate_hz": 8000,
+    "duration_ms": 12512,
     "noise_floor_db": -78.19,
     "quality_flags": [],
-    "confidence_kind": "peak_smoothed_calibrated_frame_score",
+    "confidence_kind": "event_timing_150ms",
     "adaptive_floor_db_per_second": [
       -78.19,
       -78.19,
@@ -2486,47 +2852,53 @@
     "events": [
       {
         "type": "exhale_start",
-        "t_ms": 960,
-        "conf": 0.9876
+        "t_ms": 980,
+        "conf": 0.8871,
+        "frame_score": 0.9876
       },
       {
         "type": "exhale_end",
         "t_ms": 2710,
-        "conf": 0.9876
+        "conf": 0.9071,
+        "frame_score": 0.9876
       },
       {
         "type": "inhale_start",
         "t_ms": 3870,
-        "conf": 0.9813
+        "conf": 0.8902,
+        "frame_score": 0.9813
       },
       {
         "type": "inhale_end",
-        "t_ms": 5870,
-        "conf": 0.9813
+        "t_ms": 5840,
+        "conf": 0.937,
+        "frame_score": 0.9813
       },
       {
         "type": "exhale_start",
-        "t_ms": 7800,
-        "conf": 0.9432
+        "t_ms": 7820,
+        "conf": 0.76,
+        "frame_score": 0.9432
       },
       {
         "type": "exhale_end",
         "t_ms": 9090,
-        "conf": 0.9432
+        "conf": 0.7563,
+        "frame_score": 0.9432
       }
     ],
     "inhales": [
       {
         "start_ms": 3870,
-        "end_ms": 5870,
-        "duration_ms": 2000,
+        "end_ms": 5840,
+        "duration_ms": 1970,
         "quiet_start_ms": 6020,
         "post_quiet_ms": 190,
         "quiet_truncated": false,
         "press_delta_ms": null,
         "overlap_ms": null,
         "coordination": "no_match",
-        "next_breath_ms": 7800
+        "next_breath_ms": 7820
       }
     ],
     "press_intervals_ms": [],

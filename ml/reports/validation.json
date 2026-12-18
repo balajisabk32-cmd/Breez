@@ -4,9 +4,9 @@
       "actuation": {
         "matches": 14,
         "references": 15,
-        "predicted": 15,
+        "predicted": 14,
         "recall": 0.9333,
-        "precision": 0.9333
+        "precision": 1.0
       },
       "inhale_start": {
         "matches": 25,
@@ -16,18 +16,18 @@
         "precision": 0.7143
       },
       "inhale_end": {
-        "matches": 23,
+        "matches": 25,
         "references": 27,
         "predicted": 35,
-        "recall": 0.8519,
-        "precision": 0.6571
+        "recall": 0.9259,
+        "precision": 0.7143
       },
       "exhale_start": {
-        "matches": 44,
+        "matches": 46,
         "references": 59,
         "predicted": 66,
-        "recall": 0.7458,
-        "precision": 0.6667
+        "recall": 0.7797,
+        "precision": 0.697
       },
       "exhale_end": {
         "matches": 37,
@@ -37,19 +37,46 @@
         "precision": 0.5606
       }
     },
+    "event_brier": {
+      "exhale_start": {
+        "n": 66,
+        "frame": 0.1790504562121212,
+        "event": 0.14464531530303032
+      },
+      "exhale_end": {
+        "n": 66,
+        "frame": 0.33124742590909095,
+        "event": 0.2589464672727273
+      },
+      "inhale_start": {
+        "n": 35,
+        "frame": 0.1741214382857143,
+        "event": 0.14200738857142858
+      },
+      "inhale_end": {
+        "n": 35,
+        "frame": 0.19316715257142855,
+        "event": 0.16478529057142857
+      },
+      "actuation": {
+        "n": 14,
+        "frame": 0.012940329285714286,
+        "event": 0.050264196428571425
+      }
+    },
     "duration": {
       "eligible": 27,
       "matched": 27,
-      "within_150": 20,
-      "median_absolute_ms": 115.75,
-      "p90_absolute_ms": 300.65000000000015
+      "within_150": 21,
+      "median_absolute_ms": 96.5,
+      "p90_absolute_ms": 270.65000000000015
     },
     "coordination": {
       "eligible": 15,
       "matched": 13,
       "within_150": 13,
-      "median_absolute_ms": 53.25,
-      "p90_absolute_ms": 101.9
+      "median_absolute_ms": 52.125,
+      "p90_absolute_ms": 99.97500000000001
     },
     "brier": {
       "raw": {
@@ -69,9 +96,9 @@
       "actuation": {
         "matches": 11,
         "references": 12,
-        "predicted": 17,
+        "predicted": 14,
         "recall": 0.9167,
-        "precision": 0.6471
+        "precision": 0.7857
       },
       "inhale_start": {
         "matches": 20,
@@ -81,40 +108,67 @@
         "precision": 0.9524
       },
       "inhale_end": {
-        "matches": 20,
+        "matches": 19,
         "references": 21,
         "predicted": 21,
-        "recall": 0.9524,
-        "precision": 0.9524
+        "recall": 0.9048,
+        "precision": 0.9048
       },
       "exhale_start": {
-        "matches": 21,
+        "matches": 19,
         "references": 29,
-        "predicted": 33,
-        "recall": 0.7241,
-        "precision": 0.6364
+        "predicted": 32,
+        "recall": 0.6552,
+        "precision": 0.5938
       },
       "exhale_end": {
-        "matches": 17,
+        "matches": 16,
         "references": 29,
-        "predicted": 33,
-        "recall": 0.5862,
-        "precision": 0.5152
+        "predicted": 32,
+        "recall": 0.5517,
+        "precision": 0.5
+      }
+    },
+    "event_brier": {
+      "exhale_start": {
+        "n": 32,
+        "frame": 0.2567632134375,
+        "event": 0.2172759084375
+      },
+      "exhale_end": {
+        "n": 32,
+        "frame": 0.3095694634375,
+        "event": 0.21684324
+      },
+      "inhale_start": {
+        "n": 21,
+        "frame": 0.0648687376190476,
+        "event": 0.10006685761904761
+      },
+      "inhale_end": {
+        "n": 21,
+        "frame": 0.08971635666666665,
+        "event": 0.09858870523809525
+      },
+      "actuation": {
+        "n": 14,
+        "frame": 0.14736296785714287,
+        "event": 0.12995266000000005
       }
     },
     "duration": {
       "eligible": 21,
       "matched": 20,
-      "within_150": 16,
-      "median_absolute_ms": 88.1875,
-      "p90_absolute_ms": 179.76250000000002
+      "within_150": 17,
+      "median_absolute_ms": 78.0,
+      "p90_absolute_ms": 163.86250000000007
     },
     "coordination": {
       "eligible": 8,
-      "matched": 5,
+      "matched": 6,
       "within_150": 5,
-      "median_absolute_ms": 60.0,
-      "p90_absolute_ms": 128.5
+      "median_absolute_ms": 82.0625,
+      "p90_absolute_ms": 148.5625
     },
     "brier": {
       "raw": {
@@ -131,11 +185,11 @@
   },
   "mic_response": {
     "actuation": {
-      "matches": 10,
+      "matches": 8,
       "references": 12,
-      "predicted": 12,
-      "recall": 0.8333,
-      "precision": 0.8333
+      "predicted": 9,
+      "recall": 0.6667,
+      "precision": 0.8889
     },
     "inhale_start": {
       "matches": 20,
@@ -152,11 +206,11 @@
       "precision": 0.9048
     },
     "exhale_start": {
-      "matches": 23,
+      "matches": 21,
       "references": 29,
       "predicted": 35,
-      "recall": 0.7931,
-      "precision": 0.6571
+      "recall": 0.7241,
+      "precision": 0.6
     },
     "exhale_end": {
       "matches": 16,
@@ -185,8 +239,7 @@
     },
     "sneezing": {
       "clips": 5,
-      "clips_triggering": 2,
-      "exhale_start": 2
+      "clips_triggering": 0
     },
     "speech": {
       "clips": 10,

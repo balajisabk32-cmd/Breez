@@ -6,6 +6,7 @@ from acoustics import ROOT,DEV,TEST,CLASSES,features,records,read
 from refine import microphone,scores
 from bench_audio import metrics
 from audio_only import analyze,load_models
+from calibrate_events import evaluate
 
 def errors(values,total):
     return dict(eligible=total,matched=len(values),within_150=sum(abs(v)<=150 for v in values),
@@ -39,7 +40,7 @@ def validate(rows,model):
             if possible and r['press_delta_ms'] is not None:
                 coord.append(r['press_delta_ms']-(near[0]-a))
     y=np.hstack(targets)
-    return dict(events=event_stats,duration=errors(duration,nd),coordination=errors(coord,nc),
+    return dict(events=event_stats,event_brier=evaluate(rows,results),duration=errors(duration,nd),coordination=errors(coord,nc),
                 brier={name:dict(zip(CLASSES,((np.hstack(s)-y)**2).mean(axis=1)))
                        for name,s in [('raw',raw),('calibrated',cal)]})
 

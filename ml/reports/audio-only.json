@@ -3,9 +3,9 @@
     "actuation": {
       "matches": 14,
       "references": 15,
-      "predicted": 15,
+      "predicted": 14,
       "recall": 0.9333,
-      "precision": 0.9333
+      "precision": 1.0
     },
     "inhale_start": {
       "matches": 25,
@@ -15,18 +15,18 @@
       "precision": 0.7143
     },
     "inhale_end": {
-      "matches": 23,
+      "matches": 25,
       "references": 27,
       "predicted": 35,
-      "recall": 0.8519,
-      "precision": 0.6571
+      "recall": 0.9259,
+      "precision": 0.7143
     },
     "exhale_start": {
-      "matches": 44,
+      "matches": 46,
       "references": 59,
       "predicted": 66,
-      "recall": 0.7458,
-      "precision": 0.6667
+      "recall": 0.7797,
+      "precision": 0.697
     },
     "exhale_end": {
       "matches": 37,
@@ -40,9 +40,9 @@
     "actuation": {
       "matches": 11,
       "references": 12,
-      "predicted": 17,
+      "predicted": 14,
       "recall": 0.9167,
-      "precision": 0.6471
+      "precision": 0.7857
     },
     "inhale_start": {
       "matches": 20,
@@ -52,25 +52,25 @@
       "precision": 0.9524
     },
     "inhale_end": {
-      "matches": 20,
+      "matches": 19,
       "references": 21,
       "predicted": 21,
-      "recall": 0.9524,
-      "precision": 0.9524
+      "recall": 0.9048,
+      "precision": 0.9048
     },
     "exhale_start": {
-      "matches": 21,
+      "matches": 19,
       "references": 29,
-      "predicted": 33,
-      "recall": 0.7241,
-      "precision": 0.6364
+      "predicted": 32,
+      "recall": 0.6552,
+      "precision": 0.5938
     },
     "exhale_end": {
-      "matches": 17,
+      "matches": 16,
       "references": 29,
-      "predicted": 33,
-      "recall": 0.5862,
-      "precision": 0.5152
+      "predicted": 32,
+      "recall": 0.5517,
+      "precision": 0.5
     }
   },
   "stress": {
@@ -89,31 +89,31 @@
       "precision": 0.95
     },
     "inhale_end": {
-      "matches": 17,
+      "matches": 18,
       "references": 21,
       "predicted": 20,
-      "recall": 0.8095,
-      "precision": 0.85
+      "recall": 0.8571,
+      "precision": 0.9
     },
     "exhale_start": {
       "matches": 12,
       "references": 29,
-      "predicted": 19,
+      "predicted": 18,
       "recall": 0.4138,
-      "precision": 0.6316
+      "precision": 0.6667
     },
     "exhale_end": {
       "matches": 9,
       "references": 29,
-      "predicted": 19,
+      "predicted": 18,
       "recall": 0.3103,
-      "precision": 0.4737
+      "precision": 0.5
     }
   },
   "synthetic": {
     "trials": 21,
-    "both_onsets_within_150ms": 13,
-    "hiss_candidates": 20
+    "both_onsets_within_150ms": 16,
+    "hiss_candidates": 18
   },
   "kitchen_100s_false_events": {}
 }

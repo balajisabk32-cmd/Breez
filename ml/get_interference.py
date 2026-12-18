@@ -26,3 +26,15 @@ for i in range(10):
     name=f'{i}_jackson_0.wav'
     fetch('speech-'+name,'https://raw.githubusercontent.com/Jakobovski/free-spoken-digit-dataset/master/recordings/'+name)
 print('Checked 35 interference recordings')
+for split,folds,kinds in [('negative_train','234',['sneezing','coughing']),
+                          ('external','5',['sneezing','coughing','door_wood_knock'])]:
+    folder=folder.parent/split
+    folder.mkdir(exist_ok=True)
+    for row in rows:
+        name=row['filename']
+        if row['fold'] in folds and row['category'] in kinds:
+            if Path(name).name!=name or not name.endswith('.wav'): raise ValueError(name)
+            fetch(row['category']+'-'+name,base+'audio/'+name)
+for i in range(10):
+    name=f'{i}_nicolas_1.wav'
+    fetch('speech-'+name,'https://raw.githubusercontent.com/Jakobovski/free-spoken-digit-dataset/master/recordings/'+name)

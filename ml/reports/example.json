@@ -1,7 +1,12 @@
 {
+  "schema_version": "1.0",
+  "source": "audio",
+  "time_origin": "wav_start",
+  "analysis_rate_hz": 8000,
+  "duration_ms": 12512,
   "noise_floor_db": -76.99,
   "quality_flags": [],
-  "confidence_kind": "peak_smoothed_calibrated_frame_score",
+  "confidence_kind": "event_timing_150ms",
   "adaptive_floor_db_per_second": [
     -72.77,
     -69.36,
@@ -22,27 +27,32 @@
     {
       "type": "exhale_start",
       "t_ms": 0,
-      "conf": 0.6709
+      "conf": 0.4844,
+      "frame_score": 0.6709
     },
     {
       "type": "exhale_end",
       "t_ms": 730,
-      "conf": 0.6709
+      "conf": 0.4009,
+      "frame_score": 0.6709
     },
     {
       "type": "inhale_start",
       "t_ms": 1660,
-      "conf": 0.9685
+      "conf": 0.856,
+      "frame_score": 0.9685
     },
     {
       "type": "inhale_end",
-      "t_ms": 2810,
-      "conf": 0.9685
+      "t_ms": 2780,
+      "conf": 0.9101,
+      "frame_score": 0.9685
     },
     {
       "type": "actuation",
-      "t_ms": 3290,
-      "conf": 0.9484
+      "t_ms": 3300,
+      "conf": 0.8449,
+      "frame_score": 0.9484
     },
     {
       "type": "hiss_candidate",
@@ -51,32 +61,34 @@
     },
     {
       "type": "exhale_start",
-      "t_ms": 7330,
-      "conf": 0.522
+      "t_ms": 7350,
+      "conf": 0.3956,
+      "frame_score": 0.522
     },
     {
       "type": "exhale_end",
       "t_ms": 8390,
-      "conf": 0.522
+      "conf": 0.2978,
+      "frame_score": 0.522
     }
   ],
   "inhales": [
     {
       "start_ms": 1660,
-      "end_ms": 2810,
-      "duration_ms": 1150,
+      "end_ms": 2780,
+      "duration_ms": 1120,
       "quiet_start_ms": null,
       "post_quiet_ms": null,
       "quiet_truncated": false,
-      "press_delta_ms": 1630,
+      "press_delta_ms": 1640,
       "overlap_ms": 0,
       "coordination": "breath_first",
-      "next_breath_ms": 7330
+      "next_breath_ms": 7350
     }
   ],
   "press_intervals_ms": [
     [
-      3290,
+      3300,
       4170
     ]
   ],

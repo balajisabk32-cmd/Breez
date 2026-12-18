@@ -1,4 +1,24 @@
-# RDA four-class classifier
+# Breez offline audio timeline
+
+The demo entry point is [detect.py](detect.py). It reads a complete WAV and emits [timeline v1.0](audio.schema.json). See [evaluation](reports/accuracy.md), [example output](reports/example.json) and [reproduction instructions](AUDIO_ONLY.md). Use trusted local joblib artifacts only.
+
+## Active models
+
+| Artifact | Role | Inputs used for fitting |
+|---|---|---|
+| primary.joblib | Support forest | 308 RDA recordings outside the evaluation dates |
+| refined.joblib | Three independent frame classifiers and sigmoid calibration | 260 RDA files, simulated mixtures and acoustic perturbations, 48 calibration files |
+| edges.joblib | Press onset and exhale boundaries | Same 260 files, perturbations and 850 synthetic trials |
+| exhale_gate.joblib | Reject cough and sneeze patterns | 470 RDA exhale examples and 48 ESC-50 clips from folds 2 through 4 |
+| timing.json | Estimate timing reliability per event type | February 2 and 8, 2018, the same 48 calibration files |
+
+Calibration overlaps the support forest training set. The two evaluation dates were excluded from fitting but used for development. Reported results are exploratory. Timing confidence estimates can be worse than frame scores for some classes. Unseen ESC-50 fold 5 and a second spoken-digit speaker test false alarms only. The separate DPI-Watch test exposed severe microphone and inhaler mismatch.
+
+The demo processes 8 kHz mono audio offline. It cannot establish dose delivery, verify breath holding or measure phone distance. There are no separate reference times for the mechanical click and spray. In noisy audio, missed events and ambiguous pairings are common. A quiet interval is an acoustic observation. No clinical score should be derived from it.
+
+The ESC-50 filter is for noncommercial demo evaluation. Review attribution and dataset terms before distributing trained weights. See [sources](AUDIO_ONLY.md).
+
+# Legacy RDA four-class classifier
 
 The [Python model](models/event_gate.joblib) classifies one 0.5-second audio window as Drug (actuation sound), Inhale, Exhale or Noise. It does not locate events in a stream, assess breath holds or verify a dose.
 

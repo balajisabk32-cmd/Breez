@@ -1,0 +1,766 @@
+{
+  "_f1/rec2018-02-06_10h28m57.917s.wav": [
+    {
+      "type": "exhale_start",
+      "t_ms": 0,
+      "conf": 0.92382
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 700,
+      "conf": 0.92382
+    },
+    {
+      "type": "inhale_start",
+      "t_ms": 1800,
+      "conf": 0.81619
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 2600,
+      "conf": 0.98108
+    },
+    {
+      "type": "actuation",
+      "t_ms": 3300,
+      "conf": 0.82691
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 7800,
+      "conf": 0.61366
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 8400,
+      "conf": 0.72817
+    }
+  ],
+  "_f1/rec2018-02-06_10h30m00.277s.wav": [
+    {
+      "type": "exhale_start",
+      "t_ms": 3000,
+      "conf": 0.71335
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 4300,
+      "conf": 0.97075
+    },
+    {
+      "type": "actuation",
+      "t_ms": 5500,
+      "conf": 0.60772
+    },
+    {
+      "type": "inhale_start",
+      "t_ms": 5700,
+      "conf": 0.97637
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 6600,
+      "conf": 0.99744
+    },
+    {
+      "type": "actuation",
+      "t_ms": 6600,
+      "conf": 0.7344
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 10900,
+      "conf": 0.6266
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 11400,
+      "conf": 0.70375
+    }
+  ],
+  "_f1/rec2018-02-06_10h32m03.907s.wav": [
+    {
+      "type": "exhale_start",
+      "t_ms": 2100,
+      "conf": 0.51925
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 2300,
+      "conf": 0.51925
+    },
+    {
+      "type": "actuation",
+      "t_ms": 3100,
+      "conf": 0.73575
+    },
+    {
+      "type": "inhale_start",
+      "t_ms": 5800,
+      "conf": 0.97537
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 6400,
+      "conf": 0.98302
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 9900,
+      "conf": 0.79967
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 10500,
+      "conf": 0.79967
+    }
+  ],
+  "_f1/rec2018-02-06_10h32m43.911s.wav": [
+    {
+      "type": "actuation",
+      "t_ms": 1400,
+      "conf": 0.70727
+    },
+    {
+      "type": "inhale_start",
+      "t_ms": 6200,
+      "conf": 0.95301
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 6800,
+      "conf": 0.98048
+    },
+    {
+      "type": "actuation",
+      "t_ms": 10200,
+      "conf": 0.7024
+    }
+  ],
+  "_f1/rec2018-02-06_11h39m13.131s.wav": [
+    {
+      "type": "exhale_start",
+      "t_ms": 3200,
+      "conf": 0.61662
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 3400,
+      "conf": 0.61662
+    },
+    {
+      "type": "actuation",
+      "t_ms": 6600,
+      "conf": 0.76306
+    },
+    {
+      "type": "inhale_start",
+      "t_ms": 7300,
+      "conf": 0.90213
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 8200,
+      "conf": 0.97626
+    }
+  ],
+  "_f1/rec2018-02-06_12h10m09.167s.wav": [
+    {
+      "type": "exhale_start",
+      "t_ms": 0,
+      "conf": 0.95557
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 400,
+      "conf": 0.95557
+    },
+    {
+      "type": "inhale_start",
+      "t_ms": 1500,
+      "conf": 0.95504
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 1900,
+      "conf": 0.96586
+    },
+    {
+      "type": "actuation",
+      "t_ms": 2600,
+      "conf": 0.7589
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 4600,
+      "conf": 0.67882
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 5000,
+      "conf": 0.72671
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 8300,
+      "conf": 0.76794
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 8500,
+      "conf": 0.76794
+    },
+    {
+      "type": "actuation",
+      "t_ms": 9600,
+      "conf": 0.55285
+    },
+    {
+      "type": "inhale_start",
+      "t_ms": 9800,
+      "conf": 0.68544
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 10000,
+      "conf": 0.68544
+    },
+    {
+      "type": "actuation",
+      "t_ms": 10400,
+      "conf": 0.96023
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 12000,
+      "conf": 0.69797
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 12300,
+      "conf": 0.69797
+    }
+  ],
+  "_f1/rec2018-02-06_12h11m01.614s.wav": [
+    {
+      "type": "actuation",
+      "t_ms": 1200,
+      "conf": 0.62071
+    },
+    {
+      "type": "actuation",
+      "t_ms": 2200,
+      "conf": 0.81344
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 3800,
+      "conf": 0.75189
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 4200,
+      "conf": 0.75189
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 7700,
+      "conf": 0.57015
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 8000,
+      "conf": 0.60362
+    },
+    {
+      "type": "actuation",
+      "t_ms": 9000,
+      "conf": 0.66063
+    },
+    {
+      "type": "inhale_start",
+      "t_ms": 9200,
+      "conf": 0.97911
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 9700,
+      "conf": 0.97911
+    },
+    {
+      "type": "actuation",
+      "t_ms": 10100,
+      "conf": 0.88503
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 12100,
+      "conf": 0.5491
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 12300,
+      "conf": 0.5491
+    }
+  ],
+  "_f1/rec2018-02-06_12h12m08.951s.wav": [
+    {
+      "type": "exhale_start",
+      "t_ms": 300,
+      "conf": 0.7381
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 600,
+      "conf": 0.7381
+    },
+    {
+      "type": "inhale_start",
+      "t_ms": 1800,
+      "conf": 0.93622
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 2000,
+      "conf": 0.93622
+    },
+    {
+      "type": "actuation",
+      "t_ms": 2500,
+      "conf": 0.78573
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 4400,
+      "conf": 0.83197
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 4800,
+      "conf": 0.83197
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 8100,
+      "conf": 0.65625
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 8500,
+      "conf": 0.70494
+    },
+    {
+      "type": "actuation",
+      "t_ms": 9600,
+      "conf": 0.73415
+    },
+    {
+      "type": "actuation",
+      "t_ms": 10700,
+      "conf": 0.92497
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 12100,
+      "conf": 0.89349
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 12300,
+      "conf": 0.89349
+    }
+  ],
+  "_f1/rec2018-02-06_12h13m05.267s.wav": [
+    {
+      "type": "exhale_start",
+      "t_ms": 0,
+      "conf": 0.81282
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 400,
+      "conf": 0.81282
+    },
+    {
+      "type": "inhale_start",
+      "t_ms": 1100,
+      "conf": 0.94705
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 1800,
+      "conf": 0.97658
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 3100,
+      "conf": 0.68706
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 3700,
+      "conf": 0.68706
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 6700,
+      "conf": 0.57664
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 7300,
+      "conf": 0.6924
+    },
+    {
+      "type": "inhale_start",
+      "t_ms": 8100,
+      "conf": 0.97565
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 8600,
+      "conf": 0.97565
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 9800,
+      "conf": 0.89394
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 10600,
+      "conf": 0.95123
+    }
+  ],
+  "_f1/rec2018-02-06_12h13m52.029s.wav": [
+    {
+      "type": "exhale_start",
+      "t_ms": 0,
+      "conf": 0.87874
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 900,
+      "conf": 0.95346
+    },
+    {
+      "type": "inhale_start",
+      "t_ms": 1900,
+      "conf": 0.94131
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 2500,
+      "conf": 0.9787
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 3900,
+      "conf": 0.74297
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 4500,
+      "conf": 0.7502
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 8000,
+      "conf": 0.72877
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 8400,
+      "conf": 0.72877
+    },
+    {
+      "type": "inhale_start",
+      "t_ms": 9300,
+      "conf": 0.96324
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 9900,
+      "conf": 0.9837
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 11300,
+      "conf": 0.81093
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 11700,
+      "conf": 0.88688
+    }
+  ],
+  "_f1/rec2018-02-06_12h15m08.616s.wav": [
+    {
+      "type": "inhale_start",
+      "t_ms": 1400,
+      "conf": 0.56846
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 1600,
+      "conf": 0.56846
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 1800,
+      "conf": 0.69204
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 2000,
+      "conf": 0.69204
+    },
+    {
+      "type": "inhale_start",
+      "t_ms": 3000,
+      "conf": 0.8551
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 3600,
+      "conf": 0.95538
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 4900,
+      "conf": 0.84081
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 5700,
+      "conf": 0.97102
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 9100,
+      "conf": 0.71806
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 9600,
+      "conf": 0.92935
+    },
+    {
+      "type": "inhale_start",
+      "t_ms": 10300,
+      "conf": 0.80125
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 10900,
+      "conf": 0.9469
+    }
+  ],
+  "_f1/rec2018-02-06_12h16m57.870s.wav": [
+    {
+      "type": "exhale_start",
+      "t_ms": 300,
+      "conf": 0.55264
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 500,
+      "conf": 0.55264
+    },
+    {
+      "type": "actuation",
+      "t_ms": 6600,
+      "conf": 0.65115
+    },
+    {
+      "type": "actuation",
+      "t_ms": 11000,
+      "conf": 0.55484
+    },
+    {
+      "type": "inhale_start",
+      "t_ms": 11600,
+      "conf": 0.68594
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 12200,
+      "conf": 0.72492
+    }
+  ],
+  "_f1/rec2018-02-06_12h17m38.883s.wav": [
+    {
+      "type": "inhale_start",
+      "t_ms": 1100,
+      "conf": 0.9592
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 1700,
+      "conf": 0.98458
+    },
+    {
+      "type": "actuation",
+      "t_ms": 1900,
+      "conf": 0.64629
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 3200,
+      "conf": 0.84231
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 3700,
+      "conf": 0.92829
+    }
+  ],
+  "_f1/rec2018-02-06_12h18m33.477s.wav": [
+    {
+      "type": "exhale_start",
+      "t_ms": 700,
+      "conf": 0.87287
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 1300,
+      "conf": 0.90815
+    },
+    {
+      "type": "inhale_start",
+      "t_ms": 2200,
+      "conf": 0.9471
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 2800,
+      "conf": 0.96746
+    },
+    {
+      "type": "actuation",
+      "t_ms": 2800,
+      "conf": 0.65703
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 4500,
+      "conf": 0.90069
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 5400,
+      "conf": 0.91833
+    }
+  ],
+  "_f1/rec2018-02-06_12h19m34.374s.wav": [
+    {
+      "type": "exhale_start",
+      "t_ms": 1400,
+      "conf": 0.95021
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 2000,
+      "conf": 0.95021
+    },
+    {
+      "type": "actuation",
+      "t_ms": 2900,
+      "conf": 0.76817
+    },
+    {
+      "type": "inhale_start",
+      "t_ms": 3100,
+      "conf": 0.97461
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 3800,
+      "conf": 0.98273
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 5700,
+      "conf": 0.72184
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 6600,
+      "conf": 0.80139
+    }
+  ],
+  "_f1/rec2018-02-06_12h20m19.800s.wav": [
+    {
+      "type": "exhale_start",
+      "t_ms": 900,
+      "conf": 0.86002
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 1300,
+      "conf": 0.86002
+    },
+    {
+      "type": "actuation",
+      "t_ms": 2500,
+      "conf": 0.62821
+    },
+    {
+      "type": "inhale_start",
+      "t_ms": 2700,
+      "conf": 0.98092
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 3300,
+      "conf": 0.99331
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 5300,
+      "conf": 0.85397
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 5700,
+      "conf": 0.85397
+    }
+  ],
+  "_f1/rec2018-02-06_12h21m35.410s.wav": [
+    {
+      "type": "exhale_start",
+      "t_ms": 1300,
+      "conf": 0.9214
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 1900,
+      "conf": 0.92375
+    },
+    {
+      "type": "actuation",
+      "t_ms": 2800,
+      "conf": 0.69142
+    },
+    {
+      "type": "inhale_start",
+      "t_ms": 3100,
+      "conf": 0.97801
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 3800,
+      "conf": 0.98036
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 6200,
+      "conf": 0.88726
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 7000,
+      "conf": 0.91379
+    }
+  ]
+}

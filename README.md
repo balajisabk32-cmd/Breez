@@ -96,3 +96,7 @@ Without that file, release builds are signed with the debug key.
 ## Licence
 
 Apache-2.0. Third-party parts are listed in `THIRD_PARTY.md`.
+
+## NITHIN branch audio work
+
+The [standalone audio lab](android/README.md) includes the [signed debug APK](android/dist/InhalerEarLab.apk), streaming detector and USB test script. The team app in app/ remains unchanged. See the [vision handoff](plan.md), [clip classifier](ml/MODEL_CARD.md) and [streaming evaluation](ml/reports/continuous-stream-2018-02-06.json). Only 3 of 21 inhale starts were within 150 ms on the final held-out date. Smartphone accuracy at 15 cm is unverified. Use this for experimental sound detection only.

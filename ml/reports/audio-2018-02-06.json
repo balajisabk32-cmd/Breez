@@ -1,0 +1,1539 @@
+{
+  "_f1/rec2018-02-06_10h28m57.917s.wav": {
+    "noise_floor_db": -76.99,
+    "quality_flags": [],
+    "adaptive_floor_db_per_second": [
+      -72.77,
+      -69.36,
+      -69.36,
+      -73.79,
+      -76.34,
+      -76.79,
+      -77.19,
+      -77.67,
+      -77.97,
+      -78.08,
+      -78.27,
+      -78.33,
+      -78.35
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 0,
+        "conf": 0.8567
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 730,
+        "conf": 0.8567
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 1760,
+        "conf": 0.9144
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 2770,
+        "conf": 0.9144
+      },
+      {
+        "type": "actuation",
+        "t_ms": 3370,
+        "conf": 0.6944
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 3590,
+        "end_ms": 4060
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 7420,
+        "conf": 0.6376
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 8350,
+        "conf": 0.6376
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 1760,
+        "end_ms": 2770,
+        "duration_ms": 1010,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": 1610,
+        "overlap_ms": 0,
+        "coordination": "breath_first",
+        "next_breath_ms": 7420
+      }
+    ],
+    "press_intervals_ms": [
+      [
+        3370,
+        4060
+      ]
+    ],
+    "unscored": false
+  },
+  "_f1/rec2018-02-06_10h30m00.277s.wav": {
+    "noise_floor_db": -77.87,
+    "quality_flags": [],
+    "adaptive_floor_db_per_second": [
+      -78.5,
+      -78.37,
+      -78.16,
+      -77.83,
+      -76.7,
+      -69.94,
+      -76.19,
+      -77.38,
+      -77.68,
+      -77.77,
+      -78.36,
+      -78.39,
+      -78.3
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 3050,
+        "conf": 0.8634
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 4310,
+        "conf": 0.8634
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 5530,
+        "conf": 0.9407
+      },
+      {
+        "type": "actuation",
+        "t_ms": 6660,
+        "conf": 0.5461
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 6670,
+        "end_ms": 7000
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 7170,
+        "conf": 0.9407
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 5530,
+        "end_ms": 7170,
+        "duration_ms": 1640,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": 1130,
+        "overlap_ms": 510,
+        "coordination": "breath_first",
+        "next_breath_ms": null
+      }
+    ],
+    "press_intervals_ms": [
+      [
+        6660,
+        7390
+      ]
+    ],
+    "unscored": false
+  },
+  "_f1/rec2018-02-06_10h32m03.907s.wav": {
+    "noise_floor_db": -76.1,
+    "quality_flags": [],
+    "adaptive_floor_db_per_second": [
+      -64.97,
+      -64.97,
+      -68.99,
+      -70.92,
+      -70.92,
+      -72.35,
+      -76.11,
+      -76.67,
+      -76.93,
+      -77.54,
+      -77.54,
+      -77.87,
+      -78.0
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "actuation",
+        "t_ms": 3110,
+        "conf": 0.6974
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 3320,
+        "end_ms": 3560
+      },
+      {
+        "type": "actuation",
+        "t_ms": 5610,
+        "conf": 0.4649
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 5610,
+        "end_ms": 5810
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 5670,
+        "conf": 0.9211
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 6520,
+        "conf": 0.9211
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 12210,
+        "conf": 0.6473
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 12520,
+        "conf": 0.6473
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 5670,
+        "end_ms": 6520,
+        "duration_ms": 850,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": -60,
+        "overlap_ms": 140,
+        "coordination": "order_uncertain",
+        "next_breath_ms": 12210
+      }
+    ],
+    "press_intervals_ms": [
+      [
+        3110,
+        3560
+      ],
+      [
+        5610,
+        5810
+      ]
+    ],
+    "unscored": false
+  },
+  "_f1/rec2018-02-06_10h32m43.911s.wav": {
+    "noise_floor_db": -75.57,
+    "quality_flags": [],
+    "adaptive_floor_db_per_second": [
+      -74.59,
+      -74.56,
+      -66.0,
+      -66.0,
+      -66.0,
+      -71.08,
+      -77.36,
+      -77.74,
+      -77.66,
+      -77.66,
+      -77.74,
+      -75.81,
+      -75.57
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "inhale_start",
+        "t_ms": 1370,
+        "conf": 0.5001
+      },
+      {
+        "type": "actuation",
+        "t_ms": 1410,
+        "conf": 0.5138
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 1410,
+        "end_ms": 1590
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 1760,
+        "conf": 0.5001
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 6050,
+        "conf": 0.8897
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 6850,
+        "conf": 0.8897
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 9790,
+        "conf": 0.5392
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 10070,
+        "conf": 0.5392
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 10280,
+        "conf": 0.5672
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 10780,
+        "conf": 0.5672
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 1370,
+        "end_ms": 1760,
+        "duration_ms": 390,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": 40,
+        "overlap_ms": 350,
+        "coordination": "order_uncertain",
+        "next_breath_ms": 6050
+      },
+      {
+        "start_ms": 6050,
+        "end_ms": 6850,
+        "duration_ms": 800,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": 9790
+      },
+      {
+        "start_ms": 10280,
+        "end_ms": 10780,
+        "duration_ms": 500,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": null
+      }
+    ],
+    "press_intervals_ms": [
+      [
+        1410,
+        2000
+      ]
+    ],
+    "unscored": false
+  },
+  "_f1/rec2018-02-06_11h39m13.131s.wav": {
+    "noise_floor_db": -79.72,
+    "quality_flags": [],
+    "adaptive_floor_db_per_second": [
+      -79.61,
+      -79.61,
+      -79.63,
+      -80.12,
+      -80.12,
+      -72.05,
+      -72.05,
+      -78.68,
+      -79.59,
+      -80.87,
+      -81.45,
+      -81.85,
+      -81.89
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 3110,
+        "conf": 0.6693
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 3610,
+        "conf": 0.6693
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 4160,
+        "conf": 0.5922
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 4670,
+        "conf": 0.5922
+      },
+      {
+        "type": "actuation",
+        "t_ms": 6640,
+        "conf": 0.5541
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 6680,
+        "end_ms": 6800
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 6790,
+        "conf": 0.8979
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 8170,
+        "conf": 0.8979
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 6790,
+        "end_ms": 8170,
+        "duration_ms": 1380,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": -150,
+        "overlap_ms": 210,
+        "coordination": "order_uncertain",
+        "next_breath_ms": null
+      }
+    ],
+    "press_intervals_ms": [
+      [
+        6640,
+        7000
+      ]
+    ],
+    "unscored": false
+  },
+  "_f1/rec2018-02-06_12h10m09.167s.wav": {
+    "noise_floor_db": -64.85,
+    "quality_flags": [],
+    "adaptive_floor_db_per_second": [
+      -60.49,
+      -63.69,
+      -58.72,
+      -68.17,
+      -77.12,
+      -77.12,
+      -77.61,
+      -77.93,
+      -73.46,
+      -59.56,
+      -59.56,
+      -63.12,
+      -60.99
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 0,
+        "conf": 0.8471
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 440,
+        "conf": 0.8471
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 1340,
+        "conf": 0.7752
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 1970,
+        "conf": 0.7752
+      },
+      {
+        "type": "actuation",
+        "t_ms": 2700,
+        "conf": 0.7909
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 2770,
+        "end_ms": 3150
+      },
+      {
+        "type": "actuation",
+        "t_ms": 9610,
+        "conf": 0.4726
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 9610,
+        "end_ms": 9770
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 9650,
+        "conf": 0.5721
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 10060,
+        "conf": 0.5721
+      },
+      {
+        "type": "actuation",
+        "t_ms": 10390,
+        "conf": 0.7892
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 10390,
+        "end_ms": 10660
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 1340,
+        "end_ms": 1970,
+        "duration_ms": 630,
+        "quiet_start_ms": 2170,
+        "post_quiet_ms": 40,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": 9650
+      },
+      {
+        "start_ms": 9650,
+        "end_ms": 10060,
+        "duration_ms": 410,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "ambiguous",
+        "next_breath_ms": null
+      }
+    ],
+    "press_intervals_ms": [
+      [
+        2700,
+        3150
+      ],
+      [
+        9610,
+        9990
+      ],
+      [
+        10390,
+        10830
+      ]
+    ],
+    "unscored": true
+  },
+  "_f1/rec2018-02-06_12h11m01.614s.wav": {
+    "noise_floor_db": -78.2,
+    "quality_flags": [],
+    "adaptive_floor_db_per_second": [
+      -69.91,
+      -71.42,
+      -73.73,
+      -79.12,
+      -79.8,
+      -80.06,
+      -80.39,
+      -80.37,
+      -79.7,
+      -78.18,
+      -77.21,
+      -77.09,
+      -77.09
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "actuation",
+        "t_ms": 1210,
+        "conf": 0.5941
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 1210,
+        "end_ms": 1410
+      },
+      {
+        "type": "actuation",
+        "t_ms": 2270,
+        "conf": 0.6445
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 2270,
+        "end_ms": 2470
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 3860,
+        "conf": 0.4738
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 4240,
+        "conf": 0.4738
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 9060,
+        "conf": 0.8001
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 9650,
+        "conf": 0.8001
+      },
+      {
+        "type": "actuation",
+        "t_ms": 10090,
+        "conf": 0.7131
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 10350,
+        "end_ms": 10580
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 9060,
+        "end_ms": 9650,
+        "duration_ms": 590,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": 1030,
+        "overlap_ms": 0,
+        "coordination": "breath_first",
+        "next_breath_ms": null
+      }
+    ],
+    "press_intervals_ms": [
+      [
+        1210,
+        1640
+      ],
+      [
+        2270,
+        2670
+      ],
+      [
+        10090,
+        10580
+      ]
+    ],
+    "unscored": false
+  },
+  "_f1/rec2018-02-06_12h12m08.951s.wav": {
+    "noise_floor_db": -77.09,
+    "quality_flags": [],
+    "adaptive_floor_db_per_second": [
+      -68.02,
+      -67.86,
+      -67.86,
+      -78.15,
+      -78.45,
+      -80.84,
+      -80.84,
+      -80.84,
+      -79.5,
+      -79.07,
+      -69.6,
+      -68.78,
+      -68.28
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "inhale_start",
+        "t_ms": 1630,
+        "conf": 0.7193
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 2150,
+        "conf": 0.7193
+      },
+      {
+        "type": "actuation",
+        "t_ms": 2620,
+        "conf": 0.7279
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 2880,
+        "end_ms": 3090
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 4480,
+        "conf": 0.5056
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 4760,
+        "conf": 0.5056
+      },
+      {
+        "type": "actuation",
+        "t_ms": 9570,
+        "conf": 0.4722
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 9570,
+        "end_ms": 9770
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 9670,
+        "conf": 0.6677
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 10120,
+        "conf": 0.6677
+      },
+      {
+        "type": "actuation",
+        "t_ms": 10730,
+        "conf": 0.7818
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 10940,
+        "end_ms": 11160
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 12090,
+        "conf": 0.8172
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 12520,
+        "conf": 0.8172
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 1630,
+        "end_ms": 2150,
+        "duration_ms": 520,
+        "quiet_start_ms": 2350,
+        "post_quiet_ms": 250,
+        "quiet_truncated": false,
+        "press_delta_ms": 990,
+        "overlap_ms": 0,
+        "coordination": "breath_first",
+        "next_breath_ms": 4480
+      },
+      {
+        "start_ms": 9670,
+        "end_ms": 10120,
+        "duration_ms": 450,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": -100,
+        "overlap_ms": 370,
+        "coordination": "order_uncertain",
+        "next_breath_ms": 12090
+      }
+    ],
+    "press_intervals_ms": [
+      [
+        2620,
+        3090
+      ],
+      [
+        9570,
+        10040
+      ],
+      [
+        10730,
+        11160
+      ]
+    ],
+    "unscored": false
+  },
+  "_f1/rec2018-02-06_12h13m05.267s.wav": {
+    "noise_floor_db": -78.08,
+    "quality_flags": [],
+    "adaptive_floor_db_per_second": [
+      -70.55,
+      -70.55,
+      -75.74,
+      -77.73,
+      -78.08,
+      -75.11,
+      -76.41,
+      -78.82,
+      -78.7,
+      -81.3,
+      -81.59,
+      -82.21,
+      -82.02
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 0,
+        "conf": 0.4789
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 450,
+        "conf": 0.4789
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 1010,
+        "conf": 0.9019
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 1850,
+        "conf": 0.9019
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 7920,
+        "conf": 0.8449
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 8570,
+        "conf": 0.8449
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 9800,
+        "conf": 0.8889
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 10580,
+        "conf": 0.8889
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 1010,
+        "end_ms": 1850,
+        "duration_ms": 840,
+        "quiet_start_ms": 2010,
+        "post_quiet_ms": 60,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": 7920
+      },
+      {
+        "start_ms": 7920,
+        "end_ms": 8570,
+        "duration_ms": 650,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": 9800
+      }
+    ],
+    "press_intervals_ms": [],
+    "unscored": true
+  },
+  "_f1/rec2018-02-06_12h13m52.029s.wav": {
+    "noise_floor_db": -80.55,
+    "quality_flags": [],
+    "adaptive_floor_db_per_second": [
+      -72.09,
+      -76.4,
+      -76.4,
+      -79.93,
+      -81.52,
+      -81.72,
+      -81.71,
+      -81.71,
+      -81.41,
+      -80.26,
+      -80.22,
+      -80.22,
+      -80.74
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 330,
+        "conf": 0.5561
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 880,
+        "conf": 0.5561
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 1790,
+        "conf": 0.903
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 2450,
+        "conf": 0.903
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 9180,
+        "conf": 0.8839
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 9860,
+        "conf": 0.8839
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 11350,
+        "conf": 0.6346
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 11740,
+        "conf": 0.6346
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 1790,
+        "end_ms": 2450,
+        "duration_ms": 660,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": 9180
+      },
+      {
+        "start_ms": 9180,
+        "end_ms": 9860,
+        "duration_ms": 680,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": 11350
+      }
+    ],
+    "press_intervals_ms": [],
+    "unscored": true
+  },
+  "_f1/rec2018-02-06_12h15m08.616s.wav": {
+    "noise_floor_db": -80.74,
+    "quality_flags": [],
+    "adaptive_floor_db_per_second": [
+      -71.94,
+      -72.55,
+      -74.86,
+      -72.54,
+      -80.09,
+      -80.76,
+      -80.85,
+      -80.84,
+      -80.84,
+      -80.66,
+      -81.16,
+      -81.28,
+      -81.28
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "actuation",
+        "t_ms": 1220,
+        "conf": 0.4536
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 1220,
+        "end_ms": 1470
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 2950,
+        "conf": 0.7946
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 3540,
+        "conf": 0.7946
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 5010,
+        "conf": 0.8713
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 5650,
+        "conf": 0.8713
+      },
+      {
+        "type": "actuation",
+        "t_ms": 8840,
+        "conf": 0.5061
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 8840,
+        "end_ms": 9150
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 9260,
+        "conf": 0.7187
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 9690,
+        "conf": 0.7187
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 10340,
+        "conf": 0.7713
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 10900,
+        "conf": 0.7713
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 2950,
+        "end_ms": 3540,
+        "duration_ms": 590,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": -1730,
+        "overlap_ms": 0,
+        "coordination": "press_first",
+        "next_breath_ms": 5010
+      },
+      {
+        "start_ms": 10340,
+        "end_ms": 10900,
+        "duration_ms": 560,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": -1500,
+        "overlap_ms": 0,
+        "coordination": "press_first",
+        "next_breath_ms": null
+      }
+    ],
+    "press_intervals_ms": [
+      [
+        1220,
+        1480
+      ],
+      [
+        8840,
+        9150
+      ]
+    ],
+    "unscored": false
+  },
+  "_f1/rec2018-02-06_12h16m57.870s.wav": {
+    "noise_floor_db": -42.19,
+    "quality_flags": [],
+    "adaptive_floor_db_per_second": [
+      -79.21,
+      -74.47,
+      -72.87,
+      -70.79,
+      -46.31,
+      -41.55,
+      -41.88,
+      -41.88,
+      -42.17,
+      -42.17,
+      -42.19,
+      -41.55,
+      -41.55
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 140,
+        "conf": 0.5723
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 550,
+        "conf": 0.5723
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 3650,
+        "conf": 0.4624
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 3930,
+        "conf": 0.4624
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 11220,
+        "conf": 0.6351
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 12120,
+        "conf": 0.6351
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 11220,
+        "end_ms": 12120,
+        "duration_ms": 900,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": null
+      }
+    ],
+    "press_intervals_ms": [],
+    "unscored": true
+  },
+  "_f1/rec2018-02-06_12h17m38.883s.wav": {
+    "noise_floor_db": -76.32,
+    "quality_flags": [],
+    "adaptive_floor_db_per_second": [
+      -64.97,
+      -65.82,
+      -67.66,
+      -64.4,
+      -74.72,
+      -78.61,
+      -78.61,
+      -78.61,
+      -78.72,
+      -75.95,
+      -76.32,
+      -76.32,
+      -77.32
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "inhale_start",
+        "t_ms": 1010,
+        "conf": 0.8729
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 1670,
+        "conf": 0.8729
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 3230,
+        "conf": 0.7568
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 3660,
+        "conf": 0.7568
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 1010,
+        "end_ms": 1670,
+        "duration_ms": 660,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": 3230
+      }
+    ],
+    "press_intervals_ms": [],
+    "unscored": true
+  },
+  "_f1/rec2018-02-06_12h18m33.477s.wav": {
+    "noise_floor_db": -81.73,
+    "quality_flags": [],
+    "adaptive_floor_db_per_second": [
+      -73.77,
+      -73.77,
+      -73.77,
+      -73.77,
+      -76.33,
+      -80.31,
+      -81.95,
+      -82.46,
+      -82.67,
+      -83.44,
+      -83.59,
+      -83.63,
+      -83.62
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 630,
+        "conf": 0.8656
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 1300,
+        "conf": 0.8656
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 2100,
+        "conf": 0.9423
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 2860,
+        "conf": 0.9423
+      },
+      {
+        "type": "actuation",
+        "t_ms": 3030,
+        "conf": 0.621
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 3380,
+        "end_ms": 3800
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 4470,
+        "conf": 0.9274
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 5370,
+        "conf": 0.9274
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 2100,
+        "end_ms": 2860,
+        "duration_ms": 760,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": 930,
+        "overlap_ms": 0,
+        "coordination": "breath_first",
+        "next_breath_ms": 4470
+      }
+    ],
+    "press_intervals_ms": [
+      [
+        3030,
+        3810
+      ]
+    ],
+    "unscored": false
+  },
+  "_f1/rec2018-02-06_12h19m34.374s.wav": {
+    "noise_floor_db": -81.97,
+    "quality_flags": [],
+    "adaptive_floor_db_per_second": [
+      -81.43,
+      -81.23,
+      -80.64,
+      -80.59,
+      -79.92,
+      -81.22,
+      -82.2,
+      -82.86,
+      -83.08,
+      -83.3,
+      -83.57,
+      -83.76,
+      -83.67
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 1320,
+        "conf": 0.8038
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 2030,
+        "conf": 0.8038
+      },
+      {
+        "type": "actuation",
+        "t_ms": 2950,
+        "conf": 0.4772
+      },
+      {
+        "type": "hiss_candidate",
+        "t_ms": 2970,
+        "end_ms": 3140
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 3020,
+        "conf": 0.9213
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 3830,
+        "conf": 0.9213
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 6110,
+        "conf": 0.5812
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 6590,
+        "conf": 0.5812
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 3020,
+        "end_ms": 3830,
+        "duration_ms": 810,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": -70,
+        "overlap_ms": 130,
+        "coordination": "order_uncertain",
+        "next_breath_ms": 6110
+      }
+    ],
+    "press_intervals_ms": [
+      [
+        2950,
+        3150
+      ]
+    ],
+    "unscored": false
+  },
+  "_f1/rec2018-02-06_12h20m19.800s.wav": {
+    "noise_floor_db": -83.16,
+    "quality_flags": [],
+    "adaptive_floor_db_per_second": [
+      -81.25,
+      -81.32,
+      -80.95,
+      -78.52,
+      -81.3,
+      -82.54,
+      -83.21,
+      -83.81,
+      -84.31,
+      -84.39,
+      -84.39,
+      -84.44,
+      -84.44
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 820,
+        "conf": 0.7547
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 1360,
+        "conf": 0.7547
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 2550,
+        "conf": 0.9805
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 3420,
+        "conf": 0.9805
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 5200,
+        "conf": 0.735
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 5780,
+        "conf": 0.735
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 2550,
+        "end_ms": 3420,
+        "duration_ms": 870,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": 5200
+      }
+    ],
+    "press_intervals_ms": [],
+    "unscored": true
+  },
+  "_f1/rec2018-02-06_12h21m35.410s.wav": {
+    "noise_floor_db": -82.87,
+    "quality_flags": [],
+    "adaptive_floor_db_per_second": [
+      -78.8,
+      -78.69,
+      -78.46,
+      -80.75,
+      -81.14,
+      -81.98,
+      -82.98,
+      -83.54,
+      -83.99,
+      -84.27,
+      -84.27,
+      -84.21,
+      -84.16
+    ],
+    "breath_heard": true,
+    "events": [
+      {
+        "type": "exhale_start",
+        "t_ms": 1190,
+        "conf": 0.851
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 1960,
+        "conf": 0.851
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 2450,
+        "conf": 0.5554
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 2700,
+        "conf": 0.5554
+      },
+      {
+        "type": "inhale_start",
+        "t_ms": 2920,
+        "conf": 0.9784
+      },
+      {
+        "type": "inhale_end",
+        "t_ms": 3830,
+        "conf": 0.9784
+      },
+      {
+        "type": "exhale_start",
+        "t_ms": 6180,
+        "conf": 0.8662
+      },
+      {
+        "type": "exhale_end",
+        "t_ms": 7020,
+        "conf": 0.8662
+      }
+    ],
+    "inhales": [
+      {
+        "start_ms": 2920,
+        "end_ms": 3830,
+        "duration_ms": 910,
+        "quiet_start_ms": null,
+        "post_quiet_ms": null,
+        "quiet_truncated": false,
+        "press_delta_ms": null,
+        "overlap_ms": null,
+        "coordination": "no_match",
+        "next_breath_ms": 6180
+      }
+    ],
+    "press_intervals_ms": [],
+    "unscored": true
+  }
+}

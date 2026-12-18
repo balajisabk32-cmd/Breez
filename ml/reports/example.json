@@ -1,0 +1,83 @@
+{
+  "noise_floor_db": -76.99,
+  "quality_flags": [],
+  "adaptive_floor_db_per_second": [
+    -72.77,
+    -69.36,
+    -69.36,
+    -73.79,
+    -76.34,
+    -76.79,
+    -77.19,
+    -77.67,
+    -77.97,
+    -78.08,
+    -78.27,
+    -78.33,
+    -78.35
+  ],
+  "breath_heard": true,
+  "events": [
+    {
+      "type": "exhale_start",
+      "t_ms": 0,
+      "conf": 0.8567
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 730,
+      "conf": 0.8567
+    },
+    {
+      "type": "inhale_start",
+      "t_ms": 1760,
+      "conf": 0.9144
+    },
+    {
+      "type": "inhale_end",
+      "t_ms": 2770,
+      "conf": 0.9144
+    },
+    {
+      "type": "actuation",
+      "t_ms": 3370,
+      "conf": 0.6944
+    },
+    {
+      "type": "hiss_candidate",
+      "t_ms": 3590,
+      "end_ms": 4060
+    },
+    {
+      "type": "exhale_start",
+      "t_ms": 7420,
+      "conf": 0.6376
+    },
+    {
+      "type": "exhale_end",
+      "t_ms": 8350,
+      "conf": 0.6376
+    }
+  ],
+  "inhales": [
+    {
+      "start_ms": 1760,
+      "end_ms": 2770,
+      "duration_ms": 1010,
+      "quiet_start_ms": null,
+      "post_quiet_ms": null,
+      "quiet_truncated": false,
+      "press_delta_ms": 1610,
+      "overlap_ms": 0,
+      "coordination": "breath_first",
+      "next_breath_ms": 7420
+    }
+  ],
+  "press_intervals_ms": [
+    [
+      3370,
+      4060
+    ]
+  ],
+  "unscored": false
+}

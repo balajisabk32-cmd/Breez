@@ -5,7 +5,6 @@ import numpy as np
 from scipy.io import wavfile
 from sklearn.ensemble import ExtraTreesClassifier
 from train import ROOT,features
-from export_android import export, ASSETS
 import joblib
 
 if __name__=='__main__':
@@ -29,5 +28,3 @@ if __name__=='__main__':
     clf=ExtraTreesClassifier(n_estimators=80,min_samples_leaf=4,max_depth=18,
                              class_weight='balanced',random_state=42,n_jobs=4).fit(xs,ys)
     joblib.dump(clf,ROOT/'models/stream.joblib',compress=3)
-    export(clf,ROOT/'models/stream.bin')
-    export(clf,ASSETS/'stream.bin')

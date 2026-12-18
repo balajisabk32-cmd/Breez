@@ -6,6 +6,12 @@ Updated 18 December 2026. Santhosh is working on the computer vision tasks in `.
 
 Open `tools/shake/index.html` in Chrome or Edge for the two-hand tester with region fallback and video replay. Run `node tools/shake/test_shake.cjs`. The supplied 341-frame screen recording yielded 27 cycles with one landmark loss and no confirmed reacquisition. Live accuracy remains unverified. The recording is local only.
 
+## ShakeLab native Android test app
+
+Added standalone `ShakeLab/` (CameraX + MediaPipe `HandLandmarker` dual-hand empty-hand tracking + `PalmFlow` + `RegionMotion` recovery + `BlueDetector` asset).
+- Run `.\gradlew.bat testDebugUnitTest --no-daemon` inside `ShakeLab/`: `TrackingTest` passed 9/9; `RegionMotionTest` passed 3/4 (`pixelReplay` skipped without `SHAKE_REPLAY` file).
+- Physical device tests on `realme RMX5070` (Android 16) verified empty-hand shake counting at 1.7–4.0 Hz (~15–20 FPS) before `PalmFlow` / `RegionMotion` blur recovery; full Phase 4/5 re-test on phone with `PalmFlow`/`RegionMotion` remains pending.
+
 ## Android WebView and earlier work
 
 - Development branch `santhosh`, formerly `santhosh/dual-hand-shake`.

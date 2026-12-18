@@ -21,12 +21,13 @@ import app.breez.speech.FixSpeaker
 import app.breez.ui.CalibrateScreen
 import app.breez.ui.CheckScreen
 import app.breez.ui.HistoryScreen
+import app.breez.ui.ShakeScreen
 import app.breez.ui.HomeScreen
 import app.breez.ui.PerfScreen
 import app.breez.ui.RecorderScreen
 import app.breez.ui.ReplayScreen
 
-enum class Screen { Home, Recorder, Replay, Calibrate, Check, History, Perf }
+enum class Screen { Home, Recorder, Replay, Calibrate, Check, History, Perf, Shake }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -56,6 +57,7 @@ fun BreezApp() {
         BackHandler(enabled = screen != Screen.Home) { screen = Screen.Home }
         Surface(Modifier.fillMaxSize().safeDrawingPadding()) {
             when (screen) {
+                Screen.Shake -> ShakeScreen(go)
                 Screen.Home -> HomeScreen(go)
                 Screen.Recorder -> RecorderScreen(go)
                 Screen.Replay -> ReplayScreen(go)

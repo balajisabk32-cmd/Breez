@@ -1,0 +1,1366 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Breez · Shake test</title>
+<style>
+body{font:16px/1.4 system-ui;color:#153c42;background:#eff6f4;max-width:720px;margin:18px auto;padding:0 16px}
+h1{font-size:1.5rem;margin:0 0 8px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button{font:inherit;padding:8px 16px;cursor:pointer}
+label.toggle{font-size:14px;display:inline-flex;align-items:center;gap:6px;user-select:none}
+canvas{width:100%;height:auto;background:#163239;touch-action:manipulation;border-radius:6px;display:block}
+output{display:block;font-size:1.15rem;font-weight:650;margin:12px 0 6px}
+#sub-counts{font-size:14px;color:#275961;margin:0 0 10px}
+pre#debug{font:12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;background:#e1eeec;color:#123238;padding:10px 12px;border-radius:6px;overflow-x:auto;margin:8px 0;white-space:pre-wrap}
+video{display:none}
+</style>
+<h1>Hand shake test</h1>
+<p>Keep the camera still and show one or both hands. Shake either hand up and down; each hand is tracked separately and both add to the same counter.</p>
+<div class="controls">
+  <button id="start">Start camera</button>
+  <button id="stop" disabled>Stop</button>
+  <label class="toggle"><input type="checkbox" id="strictInhaler"> Require blue inhaler</label>
+</div>
+<p id="message" role="status">Camera off</p>
+<canvas width="640" height="480"></canvas>
+<video muted autoplay playsinline></video>
+<output id="result">0 shakes · 0.0 s</output>
+<p id="shake-state" style="margin:0 0 6px;font-weight:650">No shaking</p>
+<div id="sub-counts">Left: 0 · Right: 0 · Inhaler: not detected</div>
+<pre id="debug">Debug: waiting for camera…</pre>
+<script>
+// Exact RoboCanes linear SVM weights exported from tools/blue_inhaler.npy (108 RGB6x6 + 2 shape + 1 bias).
+const BLUE_INHALER_WEIGHTS = [
+  -0.9005339,-0.6277179,1.307832,-1.371114,-0.2093797,2.14468,-1.821179,-0.8713997,1.622263,-1.782409,-0.851543,1.627461,-1.368212,-0.2044503,2.157701,-0.8870077,-0.6707565,1.305795,
+  -0.2327573,-0.3460627,0.9326802,-0.8669105,-0.5520306,2.126093,-0.6712332,-0.7320923,1.733006,-0.698256,-0.7565537,1.731535,-0.8317754,-0.5532453,2.127341,-0.1965944,-0.335875,0.9524579,
+  2.009826,-0.365346,-0.4639433,-0.627328,-0.3793408,0.0639448,1.344968,0.3785224,-1.589251,1.388602,0.3905813,-1.559639,-0.6654037,-0.4391902,0.04848897,2.031079,-0.3576618,-0.462825,
+  1.996417,-0.3544017,-0.4575264,-0.6530595,-0.4272307,0.02580049,1.393005,0.3469197,-1.610934,1.386788,0.3673744,-1.595589,-0.6636168,-0.4134887,0.05307563,1.993987,-0.3638152,-0.4937655,
+  -0.2128453,-0.3461933,0.9651626,-0.8621411,-0.5104893,2.135469,-0.6974459,-0.7236052,1.756833,-0.6931738,-0.7449928,1.703345,-0.8634428,-0.5301968,2.15029,-0.2088413,-0.3281083,0.9828692,
+  -0.8878793,-0.6405227,1.30344,-1.397725,-0.1954945,2.162436,-1.820862,-0.8555661,1.679729,-1.800233,-0.8559854,1.636356,-1.398769,-0.2271483,2.14232,-0.9100314,-0.6655625,1.318106,
+  -0.2280541,-1.494264,-3.125161
+];
+
+function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+
+class ShakeCounter {
+  constructor(opts = {}) {
+    this.minThreshold = opts.minThreshold ?? 12;
+    this.minStrokeMs = opts.minStrokeMs ?? 55;
+    this.maxStrokeMs = opts.maxStrokeMs ?? 650;
+    this.jitterDeadband = opts.jitterDeadband ?? 0;
+    this.returnFraction = opts.returnFraction ?? 0.7;
+    this.count = 0;
+    this.duration = 0;
+    this.resetMotion();
+  }
+  resetMotion() {
+    this.start = null;
+    this.peak = null;
+    this.direction = 0;
+    this.filteredY = null;
+    this.returnDir = 0;
+  }
+  observe(y, t, threshold = this.minThreshold) {
+    if (!Number.isFinite(y) || !Number.isFinite(t)) return 0;
+    if (this.filteredY !== null && this.jitterDeadband > 0 && Math.abs(y - this.filteredY) < this.jitterDeadband) {
+      y = this.filteredY;
+    } else {
+      this.filteredY = y;
+    }
+    if (!this.start) {
+      this.start = { y, t };
+      return 0;
+    }
+    if (!this.direction) {
+      // A cycle completes at 70% of the return stroke. Follow the rest of that same stroke to its
+      // extreme so the remainder is not mistaken for the first half of a new cycle (double count).
+      if (this.returnDir && (y - this.start.y) * this.returnDir > 0) {
+        this.start = { y, t };
+        return 0;
+      }
+      const delta = y - this.start.y;
+      if (Math.abs(delta) < threshold) {
+        if (t - this.start.t > this.maxStrokeMs) this.start = { y, t };
+        return 0;
+      }
+      this.direction = Math.sign(delta);
+      this.returnDir = 0;
+      this.peak = { y, t };
+      return 0;
+    }
+    if ((y - this.peak.y) * this.direction > 0) this.peak = { y, t };
+    const out = this.peak.t - this.start.t;
+    const back = t - this.peak.t;
+    if (out > this.maxStrokeMs || back > this.maxStrokeMs) {
+      this.resetMotion();
+      this.start = { y, t };
+      return 0;
+    }
+    const excursion = Math.abs(this.peak.y - this.start.y);
+    if ((this.peak.y - y) * this.direction < Math.max(threshold, excursion * this.returnFraction)) return 0;
+    let completed = 0;
+    if (out >= this.minStrokeMs && back >= this.minStrokeMs) {
+      this.count++;
+      this.duration += (t - this.start.t) / 1000;
+      completed = 1;
+    }
+    const returning = -this.direction;
+    this.resetMotion();
+    this.start = { y, t };
+    if (completed) this.returnDir = returning;
+    return completed;
+  }
+}
+
+// Detects rapid up/down reversals of one 1-D signal using hysteresis on the raw (unsmoothed) samples,
+// so a single-frame stroke at 30 fps still registers. Each confirmed reversal closes one "swing".
+class SwingTracker {
+  constructor() { this.reset(); }
+  reset() {
+    this.anchor = null; // last confirmed extreme (or start point)
+    this.cand = null;   // running extreme in the current direction
+    this.dir = 0;
+    this.swings = [];
+  }
+  update(v, t, hysteresis, maxSwingMs) {
+    if (!this.anchor) { this.anchor = this.cand = { v, t }; return null; }
+    if (!this.dir) {
+      if (Math.abs(v - this.anchor.v) >= hysteresis) {
+        this.dir = Math.sign(v - this.anchor.v);
+        this.cand = { v, t };
+      } else {
+        // Follow a resting hand so the first swing is timed from when the movement actually starts.
+        this.anchor = { v, t };
+      }
+      return null;
+    }
+    if ((v - this.cand.v) * this.dir > 0) {
+      this.cand = { v, t };
+      return null;
+    }
+    if (t - this.cand.t > maxSwingMs) {
+      // Hand stopped (or drifted) at an extreme: the oscillation chain is over.
+      this.anchor = this.cand = { v, t };
+      this.dir = 0;
+      this.swings = [];
+      return null;
+    }
+    if ((this.cand.v - v) * this.dir < hysteresis) return null;
+    const swing = { amp: Math.abs(this.cand.v - this.anchor.v), dur: Math.max(1, this.cand.t - this.anchor.t), end: this.cand.t };
+    this.swings.push(swing);
+    if (this.swings.length > 12) this.swings.shift();
+    this.anchor = this.cand;
+    this.cand = { v, t };
+    this.dir = -this.dir;
+    return swing;
+  }
+}
+
+// Per-hand shake-action detector. Palm and wrist vertical motion are analysed independently; either
+// one showing >= minSwings consecutive, fast, comparable reversals inside a short window = shaking.
+class ShakeActivityDetector {
+  constructor(opts = {}) {
+    this.minSwings = opts.minSwings ?? 3;          // up-down-up (1.5 cycles)
+    this.maxSwingMs = opts.maxSwingMs ?? 650;      // slowest half-cycle accepted (~0.8 Hz)
+    this.windowMs = opts.windowMs ?? 1600;         // rolling history used for the decision
+    this.holdMs = opts.holdMs ?? 600;              // keep "shaking" this long after the last valid reversal
+    this.minSwingPalm = opts.minSwingPalm ?? 0.08; // min swing amplitude, in palm sizes
+    this.minSwingAbs = opts.minSwingAbs ?? 0.010;  // absolute floor (fraction of frame height)
+    this.noiseMult = opts.noiseMult ?? 3.5;        // min swing >= 3.5 x mean frame-to-frame jitter (~5.5 sigma)
+    this.minSpeedPalm = opts.minSpeedPalm ?? 0.6;  // min mean swing speed, palm sizes per second
+    this.minAmpRatio = opts.minAmpRatio ?? 0.3;    // smallest/largest swing in the chain
+    this.maxDurRatio = opts.maxDurRatio ?? 4;      // longest/shortest swing duration in the chain
+    this.largeSwingPalm = opts.largeSwingPalm ?? 0.25; // swings >= this (palm sizes) need only minSwings
+    this.signals = { palm: new SwingTracker(), wrist: new SwingTracker() };
+    this.noise = { palm: null, wrist: null };
+    this.last = { palm: null, wrist: null };
+    this.lastValidMs = -Infinity;
+    this.shaking = false;
+    this.lastSwings = 0;
+    this.minSwing = 0;
+  }
+  reset() {
+    for (const k in this.signals) { this.signals[k].reset(); this.last[k] = null; }
+    this.lastSwings = 0;
+  }
+  updateNoise(key, v, t, quietLimit) {
+    const prev = this.last[key];
+    this.last[key] = { v, t };
+    if (!prev || t <= prev.t || this.shaking) return;
+    const d = Math.abs(v - prev.v);
+    if (d >= quietLimit) return; // real movement, not jitter
+    // Mean frame-to-frame jitter (~1.6 x landmark noise sigma). Learn it while the signal has no swing in
+    // progress; during movement learn only very slowly so a small shake cannot raise its own threshold.
+    const alpha = this.signals[key].dir === 0 ? 0.08 : 0.01;
+    const n = this.noise[key];
+    this.noise[key] = n === null ? d : n * (1 - alpha) + d * alpha;
+  }
+  // Length of the newest run of consecutive swings that look like one oscillation: each big enough and
+  // fast enough, comparable amplitudes, and similar durations (random jitter reversals are irregular).
+  chainLength(swings, t, palm, minSwing) {
+    let n = 0, lo = Infinity, hi = 0, dLo = Infinity, dHi = 0;
+    for (let i = swings.length - 1; i >= 0; i--) {
+      const s = swings[i];
+      if (t - s.end > this.windowMs) break;
+      if (s.amp < minSwing || s.dur > this.maxSwingMs || s.amp / (s.dur / 1000) < this.minSpeedPalm * palm) break;
+      lo = Math.min(lo, s.amp);
+      hi = Math.max(hi, s.amp);
+      dLo = Math.min(dLo, s.dur);
+      dHi = Math.max(dHi, s.dur);
+      if (lo < this.minAmpRatio * hi || dHi > this.maxDurRatio * dLo) break;
+      n++;
+    }
+    // Small swings need one extra reversal before they count as shaking.
+    return { n, needed: lo >= this.largeSwingPalm * palm ? this.minSwings : this.minSwings + 1 };
+  }
+  update(sample, t) {
+    const palm = sample.palmSize;
+    let best = 0, valid = false;
+    for (const key of ['palm', 'wrist']) {
+      const v = sample[key];
+      this.updateNoise(key, v, t, 0.15 * palm);
+      const noiseFloor = Math.min(this.noiseMult * (this.noise[key] ?? 0), 0.3 * palm);
+      const minSwing = Math.max(this.minSwingAbs, this.minSwingPalm * palm, noiseFloor);
+      if (key === 'palm') this.minSwing = minSwing;
+      const tr = this.signals[key];
+      // Only a freshly confirmed reversal can (re)validate shaking; old swings never extend the state.
+      if (tr.update(v, t, 0.5 * minSwing, this.maxSwingMs)) {
+        const c = this.chainLength(tr.swings, t, palm, minSwing);
+        best = Math.max(best, c.n);
+        if (c.n >= c.needed) valid = true;
+      }
+    }
+    if (best) this.lastSwings = best;
+    if (valid) this.lastValidMs = t;
+    else if (t - this.lastValidMs > this.holdMs + this.maxSwingMs) this.lastSwings = best;
+    this.shaking = t - this.lastValidMs <= this.holdMs;
+    return this.shaking;
+  }
+  refresh(t) {
+    this.shaking = t - this.lastValidMs <= this.holdMs;
+    return this.shaking;
+  }
+}
+
+function normalizeHandedness(raw) {
+  if (!raw) return { label: 'Unknown', score: 0 };
+  if (typeof raw === 'string') return { label: raw === 'Left' || raw === 'Right' ? raw : 'Unknown', score: 0.85 };
+  const top = Array.isArray(raw) ? raw[0] : raw;
+  const name = top?.categoryName || top?.displayName || top?.label || '';
+  const score = Number.isFinite(top?.score) ? top.score : 0;
+  if (name === 'Left' || name === 'Right') return { label: name, score };
+  return { label: 'Unknown', score: 0 };
+}
+
+function extractHandFeatures(landmarks, rawHandedness, aspect = 4 / 3) {
+  if (!Array.isArray(landmarks) || landmarks.length !== 21) return null;
+  const palmIdx = [0, 5, 9, 13, 17];
+  const knuckleIdx = [5, 9, 13, 17];
+  let px = 0, py = 0, kx = 0, ky = 0;
+  let minX = 1, minY = 1, maxX = 0, maxY = 0;
+  for (const i of palmIdx) {
+    px += landmarks[i].x;
+    py += landmarks[i].y;
+  }
+  for (const i of knuckleIdx) {
+    kx += landmarks[i].x;
+    ky += landmarks[i].y;
+  }
+  for (const p of landmarks) {
+    if (p.x < minX) minX = p.x;
+    if (p.y < minY) minY = p.y;
+    if (p.x > maxX) maxX = p.x;
+    if (p.y > maxY) maxY = p.y;
+  }
+  px /= palmIdx.length;
+  py /= palmIdx.length;
+  kx /= knuckleIdx.length;
+  ky /= knuckleIdx.length;
+  const rawPalm = Math.hypot((landmarks[9].x - landmarks[0].x) * aspect, landmarks[9].y - landmarks[0].y);
+  const span = Math.hypot((landmarks[17].x - landmarks[5].x) * aspect, landmarks[17].y - landmarks[5].y);
+  const diag = Math.hypot((maxX - minX) * aspect, maxY - minY);
+  const measured = Math.max(rawPalm, span, diag * 0.45);
+  const palmSize = measured < 0.02 ? 0.18 : clamp(measured, 0.08, 0.45);
+  return {
+    landmarks,
+    handedness: normalizeHandedness(rawHandedness),
+    palmCenter: { x: px, y: py },
+    knuckleCenter: { x: kx, y: ky },
+    palmSize,
+    bbox: [minX, minY, maxX, maxY],
+  };
+}
+
+class HandTrack {
+  constructor(id, features, t, camX = 0, camY = 0, aspect = 4 / 3) {
+    this.id = id;
+    // minStrokeMs 55 -> 25 lets a one-frame stroke at 30 fps count; returnFraction 0.7 -> 0.55 tolerates the
+    // uneven peaks of an under-sampled fast shake; deadband 0.008 -> 0.004 keeps small fast strokes.
+    this.counter = new ShakeCounter({ minThreshold: 0.05, minStrokeMs: 25, maxStrokeMs: 650, jitterDeadband: 0.004, returnFraction: 0.55 });
+    this.detector = new ShakeActivityDetector();
+    this.pendingCounts = [];
+    this.votes = { Left: 0, Right: 0 };
+    this.handedness = 'Unknown';
+    this.handednessScore = 0;
+    this.vx = 0;
+    this.vy = 0;
+    this.speed = 0;
+    this.lastRaw = null;
+    this.pendingObs = null;
+    this.active = true;
+    this.missingFrames = 0;
+    this.inhalerAssociated = false;
+    this.inhalerScore = 0;
+    this.lastSeenMs = t;
+    // Per-hand motion state; never shared between tracks.
+    this.prevPos = null;
+    this.pos = null;
+    this.history = [];
+    this.lastShakeMs = null;
+    this.applyGeometry(features, t, camX, camY, aspect, true);
+  }
+  get direction() {
+    return this.vy > 0.05 ? 'down' : this.vy < -0.05 ? 'up' : 'still';
+  }
+  get verticalDisplacement() {
+    return this.counter.start && this.lastRaw ? this.lastRaw.compY - this.counter.start.y : 0;
+  }
+  recordPosition(x, y, t, gap) {
+    if (gap) this.history = [];
+    this.prevPos = gap ? null : this.pos;
+    this.pos = { x, y };
+    this.history.push({ x, y, t });
+    while (this.history.length > 40 || (this.history.length && t - this.history[0].t > 700)) this.history.shift();
+  }
+  updateHandedness(h) {
+    this.votes.Left *= 0.85;
+    this.votes.Right *= 0.85;
+    if (h.label === 'Left' || h.label === 'Right') {
+      this.votes[h.label] += Math.max(0.2, h.score);
+    }
+    const diff = this.votes.Left - this.votes.Right;
+    const total = this.votes.Left + this.votes.Right;
+    if (total > 0 && Math.abs(diff) > 0.12) {
+      this.handedness = diff > 0 ? 'Left' : 'Right';
+      this.handednessScore = Math.max(this.votes.Left, this.votes.Right) / total;
+    }
+  }
+  applyGeometry(det, t, camX, camY, aspect, isInit = false) {
+    const dt = (t - this.lastSeenMs) / 1000;
+    const compX = det.knuckleCenter.x - camX;
+    const compY = det.knuckleCenter.y - camY;
+    this.updateHandedness(det.handedness);
+    this.landmarks = det.landmarks;
+    this.palmCenter = det.palmCenter;
+    this.knuckleCenter = det.knuckleCenter;
+    this.palmSize = det.palmSize;
+    this.bbox = det.bbox;
+    this.active = true;
+    this.missingFrames = 0;
+    let gap = isInit;
+
+    if (!isInit && dt > 0 && dt <= 0.375 && this.lastRaw) {
+      const dx = compX - this.lastRaw.compX;
+      const dy = compY - this.lastRaw.compY;
+      const instVx = (dx * aspect) / dt;
+      const instVy = dy / dt;
+      this.vx = this.vx * 0.55 + instVx * 0.45;
+      this.vy = this.vy * 0.55 + instVy * 0.45;
+      this.speed = Math.hypot(this.vx, this.vy);
+      // A one-frame jump much larger than a shake stroke means the detection probably came from the
+      // other hand (identity swap) or a re-detection; it must not form half of a shake cycle.
+      const lateralJump = Math.abs(dx) > Math.max(0.12, 0.85 * det.palmSize) && Math.abs(dx) > 1.6 * Math.abs(dy);
+      // Vertical jump limit 1.5 -> 1.8 palm (min 0.22 -> 0.26) so a very fast, large stroke at a low
+      // frame rate is not mistaken for an identity swap.
+      const verticalJump = Math.abs(dy) > Math.max(0.26, 1.8 * det.palmSize);
+      if (lateralJump || verticalJump) {
+        this.counter.resetMotion();
+        this.detector.reset();
+        gap = true;
+      }
+    } else if (!isInit) {
+      this.vx = 0;
+      this.vy = 0;
+      this.speed = 0;
+      this.counter.resetMotion();
+      // A slow frame or a short loss (<= 700 ms) keeps the oscillation history; swing timing checks
+      // already reject anything too slow to be a shake.
+      if (dt > 0.7 || dt <= 0) this.detector.reset();
+      gap = true;
+    }
+    this.recordPosition(det.knuckleCenter.x, det.knuckleCenter.y, t, gap);
+    // Counter amplitude: 0.28 x palm (min 0.04) -> 0.2 x palm (min 0.025), raised by measured jitter.
+    const jitter = this.detector.noise.palm ?? 0;
+    this.pendingObs = {
+      compX, compY, t,
+      ampThreshold: clamp(Math.max(0.2 * det.palmSize, 3 * jitter), 0.025, 0.09),
+      detSample: { palm: det.palmCenter.y - camY, wrist: det.landmarks[0].y - camY, palmSize: det.palmSize },
+    };
+  }
+  observePending() {
+    if (!this.pendingObs) return { count: 0, dur: 0 };
+    const { compX, compY, t, ampThreshold, detSample } = this.pendingObs;
+    this.pendingObs = null;
+    const beforeDur = this.counter.duration;
+    this.detector.update(detSample, t);
+    const completed = this.counter.observe(compY, t, ampThreshold);
+    if (completed) this.lastShakeMs = t;
+    this.lastRaw = { compX, compY };
+    this.lastSeenMs = t;
+    return { count: completed, dur: this.counter.duration - beforeDur };
+  }
+  markMissing(t) {
+    this.active = false;
+    this.missingFrames++;
+    // Short losses (motion blur) keep the shake state; only a loss > 375 ms resets it.
+    this.detector.refresh(t);
+    if (t - this.lastSeenMs > 700) this.detector.reset();
+    if (t - this.lastSeenMs > 375) {
+      this.counter.resetMotion();
+      this.vx = 0;
+      this.vy = 0;
+      this.speed = 0;
+    }
+  }
+}
+
+function pointToBoxDistance(px, py, box, aspect) {
+  const cx = clamp(px, box[0], box[2]);
+  const cy = clamp(py, box[1], box[3]);
+  return Math.hypot((px - cx) * aspect, py - cy);
+}
+
+function boxContainment(handBox, inhalerBox) {
+  const ix1 = Math.max(handBox[0], inhalerBox[0]);
+  const iy1 = Math.max(handBox[1], inhalerBox[1]);
+  const ix2 = Math.min(handBox[2], inhalerBox[2]);
+  const iy2 = Math.min(handBox[3], inhalerBox[3]);
+  if (ix2 <= ix1 || iy2 <= iy1) return 0;
+  const inter = (ix2 - ix1) * (iy2 - iy1);
+  const inhArea = Math.max(1e-6, (inhalerBox[2] - inhalerBox[0]) * (inhalerBox[3] - inhalerBox[1]));
+  return inter / inhArea;
+}
+
+function scoreHandInhalerAssociation(track, inhalerBox, aspect = 4 / 3) {
+  if (!track.landmarks || !inhalerBox) return 0;
+  const [x1, y1, x2, y2] = inhalerBox;
+  const bx = (x1 + x2) / 2;
+  const by = (y1 + y2) / 2;
+  const bw = Math.max(1e-4, x2 - x1);
+  const bh = Math.max(1e-4, y2 - y1);
+  const refScale = Math.max(track.palmSize, Math.hypot(bw * aspect, bh) * 0.6, 0.12);
+
+  const gripPoints = [4, 8, 12, 5, 9, 13, 0];
+  let minGripDist = Infinity;
+  let insideCount = 0;
+  const marginX = 0.25 * track.palmSize / aspect;
+  const marginY = 0.25 * track.palmSize;
+  for (const idx of gripPoints) {
+    const p = track.landmarks[idx];
+    const d = pointToBoxDistance(p.x, p.y, inhalerBox, aspect);
+    if (d < minGripDist) minGripDist = d;
+    if (p.x >= x1 - marginX && p.x <= x2 + marginX && p.y >= y1 - marginY && p.y <= y2 + marginY) {
+      insideCount++;
+    }
+  }
+
+  const palmDist = Math.hypot((track.palmCenter.x - bx) * aspect, track.palmCenter.y - by) / refScale;
+  const containment = boxContainment(track.bbox, inhalerBox);
+  const gripNorm = minGripDist / track.palmSize;
+  if (gripNorm > 0.7 && containment < 0.12 && palmDist > 1.7) return 0;
+
+  const distScore = Math.max(0, 1 - palmDist / 2.2);
+  const gripScore = Math.max(0, 1 - gripNorm / 0.8);
+  const insideScore = insideCount / gripPoints.length;
+  return clamp(0.4 * gripScore + 0.25 * insideScore + 0.2 * containment + 0.15 * distScore, 0, 1);
+}
+
+function boxIoU(a, b) {
+  const ix = Math.min(a[2], b[2]) - Math.max(a[0], b[0]);
+  const iy = Math.min(a[3], b[3]) - Math.max(a[1], b[1]);
+  if (ix <= 0 || iy <= 0) return 0;
+  const inter = ix * iy;
+  const area = r => Math.max(1e-6, (r[2] - r[0]) * (r[3] - r[1]));
+  return inter / (area(a) + area(b) - inter);
+}
+
+// MediaPipe can occasionally put both hand slots on the same physical hand. Keep one of them so the
+// duplicate cannot hold a track (and a hand slot) that belongs to the other, real hand.
+function dedupeDetections(dets, aspect = 4 / 3) {
+  const keep = [];
+  let dropped = 0;
+  const order = dets.map((d, i) => i).sort((i, j) => dets[j].handedness.score - dets[i].handedness.score);
+  for (const i of order) {
+    const d = dets[i];
+    const dup = keep.some(k => {
+      const center = Math.hypot((k.palmCenter.x - d.palmCenter.x) * aspect, k.palmCenter.y - d.palmCenter.y);
+      return boxIoU(k.bbox, d.bbox) > 0.6 || center < 0.3 * Math.min(k.palmSize, d.palmSize);
+    });
+    if (dup) dropped++; else keep.push(d);
+  }
+  keep.sort((a, b) => dets.indexOf(a) - dets.indexOf(b));
+  return { detections: keep, dropped };
+}
+
+class MultiHandTracker {
+  constructor(opts = {}) {
+    this.maxHands = opts.maxHands ?? 2;
+    this.reappearTtlMs = opts.reappearTtlMs ?? 12000;
+    this.inhalerGraceMs = opts.inhalerGraceMs ?? 1200;
+    this.strictInhaler = Boolean(opts.strictInhaler);
+    this.tracks = [];
+    this.nextId = 1;
+    this.camX = 0;
+    this.camY = 0;
+    this.cameraUnstable = false;
+    this.inhalerHandId = null;
+    this.inhalerSeenInSession = false;
+    this.lastInhalerSeenMs = -Infinity;
+    this.pendingSwitch = null;
+    this.mainShakeCount = 0;
+    this.mainShakeDuration = 0;
+    this.lastInhalerBoxes = [];
+    this.duplicatesDropped = 0;
+    this.shakingDetected = false;
+    this.everShaking = false;
+    this.lastShakingMs = null;
+  }
+
+  reset() {
+    this.tracks = [];
+    this.nextId = 1;
+    this.camX = 0;
+    this.camY = 0;
+    this.cameraUnstable = false;
+    this.inhalerHandId = null;
+    this.inhalerSeenInSession = false;
+    this.lastInhalerSeenMs = -Infinity;
+    this.pendingSwitch = null;
+    this.mainShakeCount = 0;
+    this.mainShakeDuration = 0;
+    this.lastInhalerBoxes = [];
+    this.duplicatesDropped = 0;
+    this.shakingDetected = false;
+    this.everShaking = false;
+    this.lastShakingMs = null;
+  }
+
+  matchCost(track, det, t, aspect) {
+    const dt = Math.max(0, (t - track.lastSeenMs) / 1000);
+    if (dt * 1000 > this.reappearTtlMs) return Infinity;
+    const predDt = Math.min(dt, 0.08);
+    const predX = track.palmCenter.x * aspect + 0.5 * track.vx * predDt;
+    const predY = track.palmCenter.y + 0.5 * track.vy * predDt;
+    const dx = det.palmCenter.x * aspect - predX;
+    const dy = det.palmCenter.y - predY;
+    const dist = Math.hypot(dx, dy);
+    const scale = Math.max(track.palmSize, det.palmSize, 0.14);
+    const isDormant = (t - track.lastSeenMs) > 450;
+
+    let spatialNorm;
+    if (!isDormant) {
+      spatialNorm = Math.hypot(dx / (1.9 * scale), dy / (2.8 * scale));
+      if (spatialNorm > 1.7 && dist > 0.45) return Infinity;
+    } else {
+      const sameHanded = track.handedness !== 'Unknown' && det.handedness.label === track.handedness;
+      const oppositeHanded = track.handedness !== 'Unknown' && det.handedness.label !== 'Unknown' && det.handedness.score >= 0.6 && track.handedness !== det.handedness.label;
+      if (oppositeHanded) return Infinity;
+      const maxDist = sameHanded ? 0.7 : 0.3;
+      if (dist > maxDist) return Infinity;
+      spatialNorm = dist / (2.2 * scale);
+    }
+
+    let handednessAdj = 0;
+    if (track.handedness !== 'Unknown' && det.handedness.label !== 'Unknown' && det.handedness.score >= 0.6) {
+      handednessAdj = track.handedness === det.handedness.label ? -0.18 : 2.0;
+    }
+    return Math.max(0, spatialNorm + handednessAdj);
+  }
+
+  assignTracks(detections, t, aspect) {
+    const nT = this.tracks.length;
+    const nD = detections.length;
+    const UNMATCHED_COST = 3.0;
+    const costs = Array.from({ length: nT }, (_, i) =>
+      Array.from({ length: nD }, (_, j) => this.matchCost(this.tracks[i], detections[j], t, aspect))
+    );
+
+    let bestScore = Infinity;
+    let bestMap = new Array(nT).fill(-1);
+    const usedD = new Array(nD).fill(false);
+    const curMap = new Array(nT).fill(-1);
+
+    const search = (ti, accCost) => {
+      if (accCost >= bestScore) return;
+      if (ti === nT) {
+        let unmatchedD = 0;
+        for (let j = 0; j < nD; j++) if (!usedD[j]) unmatchedD++;
+        const total = accCost + unmatchedD * UNMATCHED_COST;
+        if (total < bestScore) {
+          bestScore = total;
+          bestMap = curMap.slice();
+        }
+        return;
+      }
+      for (let j = 0; j < nD; j++) {
+        if (usedD[j] || !Number.isFinite(costs[ti][j]) || costs[ti][j] >= UNMATCHED_COST) continue;
+        usedD[j] = true;
+        curMap[ti] = j;
+        search(ti + 1, accCost + costs[ti][j]);
+        curMap[ti] = -1;
+        usedD[j] = false;
+      }
+      search(ti + 1, accCost + UNMATCHED_COST);
+    };
+    search(0, 0);
+    return bestMap;
+  }
+
+  updateInhalerAssociation(inhalerBoxes, t, aspect) {
+    const activeTracks = this.tracks.filter(tr => tr.active);
+    let bestTrack = null;
+    let bestScore = 0;
+    const scoreById = new Map();
+
+    for (const tr of activeTracks) {
+      let maxS = 0;
+      for (const item of inhalerBoxes) {
+        const box = Array.isArray(item) ? item : item.box;
+        const s = scoreHandInhalerAssociation(tr, box, aspect);
+        if (s > maxS) maxS = s;
+      }
+      tr.inhalerScore = maxS;
+      scoreById.set(tr.id, maxS);
+      if (maxS > bestScore) {
+        bestScore = maxS;
+        bestTrack = tr;
+      }
+    }
+
+    if (bestTrack && bestScore >= 0.3) {
+      this.inhalerSeenInSession = true;
+      this.lastInhalerSeenMs = t;
+      if (this.inhalerHandId === null) {
+        this.inhalerHandId = bestTrack.id;
+        this.pendingSwitch = null;
+      } else if (this.inhalerHandId !== bestTrack.id) {
+        const currScore = scoreById.get(this.inhalerHandId) ?? 0;
+        if (currScore < 0.15 && bestScore >= 0.35) {
+          this.inhalerHandId = bestTrack.id;
+          bestTrack.counter.resetMotion();
+          this.pendingSwitch = null;
+        } else if (bestScore > currScore + 0.15) {
+          if (this.pendingSwitch && this.pendingSwitch.id === bestTrack.id) {
+            this.pendingSwitch.frames++;
+            if (this.pendingSwitch.frames >= 2 || t - this.pendingSwitch.sinceMs >= 120) {
+              this.inhalerHandId = bestTrack.id;
+              bestTrack.counter.resetMotion();
+              this.pendingSwitch = null;
+            }
+          } else {
+            this.pendingSwitch = { id: bestTrack.id, frames: 1, sinceMs: t };
+          }
+        } else {
+          this.pendingSwitch = null;
+        }
+      } else {
+        this.pendingSwitch = null;
+      }
+    } else {
+      this.pendingSwitch = null;
+      const holder = this.tracks.find(tr => tr.id === this.inhalerHandId);
+      if (this.inhalerHandId !== null && (!holder || t - this.lastInhalerSeenMs > this.inhalerGraceMs)) {
+        this.inhalerHandId = null;
+      }
+    }
+
+    for (const tr of this.tracks) {
+      tr.inhalerAssociated = tr.id === this.inhalerHandId;
+    }
+  }
+
+  update(rawHands, t, options = {}) {
+    const aspect = options.aspect ?? (4 / 3);
+    const cam = options.cameraMotion ?? { dx: 0, dy: 0, unstable: false };
+    this.camX += cam.dx || 0;
+    this.camY += cam.dy || 0;
+    this.cameraUnstable = Boolean(cam.unstable);
+    if (options.strictInhaler !== undefined) this.strictInhaler = Boolean(options.strictInhaler);
+
+    const handednesses = options.handednesses || [];
+    const rawDetections = [];
+    if (Array.isArray(rawHands)) {
+      for (let i = 0; i < rawHands.length; i++) {
+        const feat = extractHandFeatures(rawHands[i], handednesses[i], aspect);
+        if (feat) rawDetections.push(feat);
+      }
+    }
+    const { detections, dropped } = dedupeDetections(rawDetections, aspect);
+    this.duplicatesDropped = dropped;
+
+    const assignment = this.assignTracks(detections, t, aspect);
+    const matchedDet = new Set();
+
+    for (let ti = 0; ti < this.tracks.length; ti++) {
+      const tr = this.tracks[ti];
+      const di = assignment[ti];
+      if (di >= 0) {
+        matchedDet.add(di);
+        tr.applyGeometry(detections[di], t, this.camX, this.camY, aspect, false);
+      } else {
+        tr.markMissing(t);
+      }
+    }
+
+    for (let di = 0; di < detections.length; di++) {
+      if (matchedDet.has(di)) continue;
+      const tr = new HandTrack(`H${this.nextId++}`, detections[di], t, this.camX, this.camY, aspect);
+      this.tracks.push(tr);
+    }
+
+    this.tracks = this.tracks.filter(tr => tr.active || (t - tr.lastSeenMs) <= this.reappearTtlMs);
+
+    const hasInhalerInput = options.inhalerBoxes !== undefined;
+    const boxes = hasInhalerInput ? (options.inhalerBoxes || []) : [];
+    this.lastInhalerBoxes = boxes;
+    if (hasInhalerInput) {
+      this.updateInhalerAssociation(boxes, t, aspect);
+    } else {
+      for (const tr of this.tracks) {
+        tr.inhalerAssociated = false;
+        tr.inhalerScore = 0;
+      }
+    }
+
+    const completedByTrack = new Map();
+    if (this.cameraUnstable) {
+      for (const tr of this.tracks) {
+        if (tr.pendingObs) {
+          tr.lastRaw = { compX: tr.pendingObs.compX, compY: tr.pendingObs.compY };
+          tr.lastSeenMs = tr.pendingObs.t;
+          tr.pendingObs = null;
+        }
+        tr.counter.resetMotion();
+        tr.detector.reset();
+      }
+    } else {
+      for (const tr of this.tracks) {
+        if (!tr.pendingObs) continue;
+        const delta = tr.observePending();
+        if (delta.count > 0) completedByTrack.set(tr.id, delta);
+      }
+    }
+
+    // Every hand feeds the single shared counter. The automatic blue-object detector must not gate
+    // counting: one false blue box (sleeve, jeans, background) used to lock counting onto one hand for
+    // the rest of the session. Only the explicit "Require blue inhaler" toggle restricts counting.
+    const gatingActive = this.strictInhaler;
+    // A completed stroke only reaches the shared counter once that hand's shake action is detected.
+    // Strokes seen just before detection are held briefly and released on detection, so a single raise
+    // and lower (or jitter) never counts, while the first strokes of a real shake are not lost.
+    let anyShaking = false;
+    for (const tr of this.tracks) {
+      const eligible = !gatingActive || tr.id === this.inhalerHandId;
+      const delta = completedByTrack.get(tr.id);
+      if (delta) tr.pendingCounts.push({ t, count: delta.count, dur: delta.dur });
+      tr.pendingCounts = tr.pendingCounts.filter(p => t - p.t <= 2000);
+      if (tr.detector.shaking && eligible) {
+        anyShaking = true;
+        for (const p of tr.pendingCounts) {
+          this.mainShakeCount += p.count;
+          this.mainShakeDuration += p.dur;
+        }
+        tr.pendingCounts = [];
+      } else if (!eligible) {
+        tr.pendingCounts = [];
+      }
+    }
+    this.shakingDetected = anyShaking;
+    if (anyShaking) {
+      this.everShaking = true;
+      this.lastShakingMs = t;
+    }
+    return this.snapshot();
+  }
+
+  snapshot() {
+    const leftCount = this.tracks.filter(tr => tr.handedness === 'Left').reduce((s, tr) => s + tr.counter.count, 0);
+    const rightCount = this.tracks.filter(tr => tr.handedness === 'Right').reduce((s, tr) => s + tr.counter.count, 0);
+    return {
+      mainShakeCount: this.mainShakeCount,
+      mainShakeDuration: this.mainShakeDuration,
+      inhalerHandId: this.inhalerHandId,
+      inhalerBoxes: this.lastInhalerBoxes,
+      leftCount,
+      rightCount,
+      cameraUnstable: this.cameraUnstable,
+      duplicatesDropped: this.duplicatesDropped,
+      shakingDetected: this.shakingDetected,
+      everShaking: this.everShaking,
+      lastShakingMs: this.lastShakingMs,
+      tracks: this.tracks.map(tr => ({
+        id: tr.id,
+        active: tr.active,
+        handedness: tr.handedness,
+        handednessScore: tr.handednessScore,
+        vx: tr.vx,
+        vy: tr.vy,
+        speed: tr.speed,
+        shakeCount: tr.counter.count,
+        shakeDuration: tr.counter.duration,
+        inhalerAssociated: tr.inhalerAssociated,
+        inhalerScore: tr.inhalerScore,
+        palmCenter: tr.palmCenter,
+        bbox: tr.bbox,
+        landmarks: tr.landmarks,
+        prevPos: tr.prevPos,
+        pos: tr.pos,
+        history: tr.history.slice(),
+        direction: tr.direction,
+        verticalDisplacement: tr.verticalDisplacement,
+        lastShakeMs: tr.lastShakeMs,
+        shaking: tr.detector.shaking,
+        swings: tr.detector.lastSwings,
+        minSwing: tr.detector.minSwing,
+        jitter: tr.detector.noise.palm ?? 0,
+      })),
+    };
+  }
+}
+
+class HandMotion {
+  constructor(opts = {}) {
+    this.tracker = new MultiHandTracker(opts);
+    this.counter = {
+      get count() { return this.tracker.mainShakeCount; },
+      get duration() { return this.tracker.mainShakeDuration; },
+    };
+    Object.defineProperty(this.counter, 'tracker', { value: this.tracker });
+  }
+  update(handOrHands, t, options = {}) {
+    const list = !handOrHands ? [] : (Array.isArray(handOrHands[0]) ? handOrHands : [handOrHands]);
+    return this.tracker.update(list, t, options);
+  }
+  clear() {
+    this.tracker.reset();
+  }
+}
+
+class BlueInhalerDetector {
+  constructor(maxDim = 320) {
+    this.maxDim = maxDim;
+    this.mask = null;
+    this.tmp = null;
+    this.closed = null;
+    this.visited = null;
+    this.queue = null;
+  }
+  ensureBuffers(w, h) {
+    const n = w * h;
+    if (!this.mask || this.mask.length !== n) {
+      this.mask = new Uint8Array(n);
+      this.tmp = new Uint8Array(n);
+      this.closed = new Uint8Array(n);
+      this.visited = new Uint8Array(n);
+      this.queue = new Int32Array(n);
+    }
+  }
+  detect(rgba, w, h) {
+    this.ensureBuffers(w, h);
+    const mask = this.mask, tmp = this.tmp, closed = this.closed, visited = this.visited, queue = this.queue;
+    visited.fill(0);
+    for (let i = 0, p = 0; i < w * h; i++, p += 4) {
+      const r = rgba[p], g = rgba[p + 1], b = rgba[p + 2];
+      const max = r > g ? (r > b ? r : b) : (g > b ? g : b);
+      const min = r < g ? (r < b ? r : b) : (g < b ? g : b);
+      const d = max - min;
+      let ok = 0;
+      if (max >= 45 && d > 0) {
+        const s = (255 * d) / max;
+        if (s >= 66) {
+          let hue;
+          if (max === r) hue = (30 * (g - b)) / d;
+          else if (max === g) hue = 60 + (30 * (b - r)) / d;
+          else hue = 120 + (30 * (r - g)) / d;
+          if (hue < 0) hue += 180;
+          if (hue >= 97 && hue <= 129) ok = 1;
+        }
+      }
+      mask[i] = ok;
+    }
+
+    // 5x5 morphological close (dilate then erode via separable 1D passes).
+    for (let y = 0; y < h; y++) {
+      const row = y * w;
+      for (let x = 0; x < w; x++) {
+        let on = 0;
+        const x0 = x > 1 ? x - 2 : 0, x1 = x + 2 < w ? x + 2 : w - 1;
+        for (let k = x0; k <= x1; k++) { if (mask[row + k]) { on = 1; break; } }
+        tmp[row + x] = on;
+      }
+    }
+    for (let y = 0; y < h; y++) {
+      const y0 = y > 1 ? y - 2 : 0, y1 = y + 2 < h ? y + 2 : h - 1;
+      for (let x = 0; x < w; x++) {
+        let on = 0;
+        for (let k = y0; k <= y1; k++) { if (tmp[k * w + x]) { on = 1; break; } }
+        closed[y * w + x] = on;
+      }
+    }
+    for (let y = 0; y < h; y++) {
+      const row = y * w;
+      for (let x = 0; x < w; x++) {
+        let on = 1;
+        const x0 = x > 1 ? x - 2 : 0, x1 = x + 2 < w ? x + 2 : w - 1;
+        for (let k = x0; k <= x1; k++) { if (!closed[row + k]) { on = 0; break; } }
+        tmp[row + x] = on;
+      }
+    }
+    for (let y = 0; y < h; y++) {
+      const y0 = y > 1 ? y - 2 : 0, y1 = y + 2 < h ? y + 2 : h - 1;
+      for (let x = 0; x < w; x++) {
+        let on = 1;
+        for (let k = y0; k <= y1; k++) { if (!tmp[k * w + x]) { on = 0; break; } }
+        closed[y * w + x] = on;
+      }
+    }
+
+    const scaleRatio = Math.max(w, h) / 480;
+    const minSmall = Math.max(4, Math.round(9 * scaleRatio));
+    const minLarge = Math.max(8, Math.round(17 * scaleRatio));
+    const maxLarge = Math.round(265 * scaleRatio);
+    const results = [];
+
+    for (let start = 0; start < w * h; start++) {
+      if (!closed[start] || visited[start]) continue;
+      let head = 0, tail = 0;
+      queue[tail++] = start;
+      visited[start] = 1;
+      let minX = w, minY = h, maxX = 0, maxY = 0, area = 0;
+      while (head < tail) {
+        const idx = queue[head++];
+        const cy = (idx / w) | 0;
+        const cx = idx - cy * w;
+        area++;
+        if (cx < minX) minX = cx;
+        if (cx > maxX) maxX = cx;
+        if (cy < minY) minY = cy;
+        if (cy > maxY) maxY = cy;
+        for (let dy = -1; dy <= 1; dy++) {
+          const ny = cy + dy;
+          if (ny < 0 || ny >= h) continue;
+          for (let dx = -1; dx <= 1; dx++) {
+            const nx = cx + dx;
+            if (nx < 0 || nx >= w) continue;
+            const nIdx = ny * w + nx;
+            if (closed[nIdx] && !visited[nIdx]) {
+              visited[nIdx] = 1;
+              queue[tail++] = nIdx;
+            }
+          }
+        }
+      }
+      const bw = maxX - minX + 1;
+      const bh = maxY - minY + 1;
+      const sMin = Math.min(bw, bh), sMax = Math.max(bw, bh);
+      if (sMin < minSmall || sMax < minLarge || sMax > maxLarge) continue;
+
+      const evalCrop = (px, py, transposed) => {
+        const a = Math.max(0, minX - Math.round(px * bw));
+        const b = Math.max(0, minY - Math.round(py * bh));
+        const c = Math.min(w, minX + Math.round((1 + px) * bw));
+        const d = Math.min(h, minY + Math.round((1 + py) * bh));
+        const cw = c - a, ch = d - b;
+        if (cw < 6 || ch < 6) return null;
+        let sc = BLUE_INHALER_WEIGHTS[110];
+        for (let gy = 0; gy < 6; gy++) {
+          const sy0 = b + Math.floor((gy * ch) / 6);
+          const sy1 = Math.max(sy0 + 1, b + Math.floor(((gy + 1) * ch) / 6));
+          for (let gx = 0; gx < 6; gx++) {
+            const sx0 = a + Math.floor((gx * cw) / 6);
+            const sx1 = Math.max(sx0 + 1, a + Math.floor(((gx + 1) * cw) / 6));
+            let sumB = 0, sumG = 0, sumR = 0, cnt = 0;
+            for (let yy = sy0; yy < sy1; yy++) {
+              let p = (yy * w + sx0) * 4;
+              for (let xx = sx0; xx < sx1; xx++, p += 4) {
+                sumR += rgba[p];
+                sumG += rgba[p + 1];
+                sumB += rgba[p + 2];
+                cnt++;
+              }
+            }
+            const inv = 1 / (255 * cnt);
+            const k = (transposed ? (gx * 6 + gy) : (gy * 6 + gx)) * 3;
+            sc += sumB * inv * BLUE_INHALER_WEIGHTS[k]
+              + sumG * inv * BLUE_INHALER_WEIGHTS[k + 1]
+              + sumR * inv * BLUE_INHALER_WEIGHTS[k + 2];
+          }
+        }
+        sc += (area / (bw * bh)) * BLUE_INHALER_WEIGHTS[108] + (sMin / sMax) * BLUE_INHALER_WEIGHTS[109];
+        return { box: [a / w, b / h, c / w, d / h], score: sc };
+      };
+
+      const resN = evalCrop(0.26, 0.16, false);
+      const resT = evalCrop(0.16, 0.26, true);
+      const best = (!resT || (resN && resN.score >= resT.score)) ? resN : resT;
+      if (best && best.score > 0) {
+        results.push(best);
+      }
+    }
+    results.sort((u, v) => v.score - u.score);
+    return results.slice(0, 2);
+  }
+}
+
+class CameraMotionEstimator {
+  constructor(w = 80, h = 60) {
+    this.w = w;
+    this.h = h;
+    this.prev = null;
+  }
+  reset() { this.prev = null; }
+  estimate(rgba, excludeBoxes = []) {
+    const w = this.w, h = this.h;
+    const curr = new Uint8Array(w * h);
+    for (let i = 0, p = 0; i < curr.length; i++, p += 4) {
+      curr[i] = (rgba[p] * 77 + rgba[p + 1] * 150 + rgba[p + 2] * 29) >> 8;
+    }
+    if (!this.prev) {
+      this.prev = curr;
+      return { dx: 0, dy: 0, unstable: false };
+    }
+    const prev = this.prev;
+    const dxs = [], dys = [];
+    const patch = 8, radius = 4;
+    for (let gy = 0; gy < 3; gy++) {
+      for (let gx = 0; gx < 4; gx++) {
+        const cx = Math.floor(8 + gx * 18);
+        const cy = Math.floor(8 + gy * 18);
+        const nx = (cx + patch / 2) / w;
+        const ny = (cy + patch / 2) / h;
+        let inside = false;
+        for (const box of excludeBoxes) {
+          if (nx >= box[0] - 0.06 && nx <= box[2] + 0.06 && ny >= box[1] - 0.06 && ny <= box[3] + 0.06) {
+            inside = true; break;
+          }
+        }
+        if (inside) continue;
+
+        let grad = 0;
+        for (let yy = cy; yy < cy + patch; yy += 2) {
+          for (let xx = cx; xx < cx + patch; xx += 2) {
+            grad += Math.abs(prev[yy * w + xx + 1] - prev[yy * w + xx]) + Math.abs(prev[(yy + 1) * w + xx] - prev[yy * w + xx]);
+          }
+        }
+        if (grad < 180) continue;
+
+        let bestSad = Infinity, bdx = 0, bdy = 0;
+        for (let sy = -radius; sy <= radius; sy++) {
+          for (let sx = -radius; sx <= radius; sx++) {
+            let sad = 0;
+            for (let yy = 0; yy < patch; yy += 2) {
+              const py = (cy + yy) * w + cx;
+              const qy = (cy + yy + sy) * w + (cx + sx);
+              for (let xx = 0; xx < patch; xx += 2) {
+                sad += Math.abs(prev[py + xx] - curr[qy + xx]);
+              }
+            }
+            if (sad < bestSad) { bestSad = sad; bdx = sx; bdy = sy; }
+          }
+        }
+        dxs.push(bdx);
+        dys.push(bdy);
+      }
+    }
+    this.prev = curr;
+    if (dxs.length < 3) return { dx: 0, dy: 0, unstable: false };
+    const sx = dxs.slice().sort((a, b) => a - b)[dxs.length >> 1];
+    const sy = dys.slice().sort((a, b) => a - b)[dys.length >> 1];
+    // Only a shift shared by most background patches is camera motion; a fast hand smearing into a
+    // few patches must not register as camera shake (which would reset shake detection).
+    let agree = 0;
+    for (let i = 0; i < dxs.length; i++) if (Math.abs(dxs[i] - sx) <= 1 && Math.abs(dys[i] - sy) <= 1) agree++;
+    if (agree < 0.6 * dxs.length) return { dx: 0, dy: 0, unstable: false };
+    const mdx = sx / w;
+    const mdy = sy / h;
+    const mag = Math.hypot(mdx * (w / h), mdy);
+    return { dx: mag > 0.018 ? mdx : 0, dy: mag > 0.018 ? mdy : 0, unstable: mag > 0.06 };
+  }
+}
+</script>
+<script src="vendor/vision.js"></script>
+<script src="vendor/hand-assets.js"></script>
+<script>
+const el = id => document.getElementById(id);
+const canvas = document.querySelector('canvas');
+const video = document.querySelector('video');
+const ctx = canvas.getContext('2d');
+const bgCanvas = document.createElement('canvas');
+bgCanvas.width = 80;
+bgCanvas.height = 60;
+const bgCtx = bgCanvas.getContext('2d', { willReadFrequently: true });
+const inhCanvas = document.createElement('canvas');
+const inhCtx = inhCanvas.getContext('2d', { willReadFrequently: true });
+
+let stream = null, timer = null, generation = 0, mediaTime = -1, modelPromise = null;
+let tracker = new MultiHandTracker({ maxHands: 2 });
+let blueDetector = new BlueInhalerDetector(320);
+let camEstimator = new CameraMotionEstimator(80, 60);
+let fpsSmooth = 0, lastFrameMs = 0, lastDetectTs = -Infinity, redetectPending = false, lastRedetectMs = -Infinity;
+const blankCanvas = document.createElement('canvas');
+blankCanvas.width = 160;
+blankCanvas.height = 120;
+blankCanvas.getContext('2d').fillRect(0, 0, 160, 120);
+const HAND_CONNECTIONS = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],
+  [9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+
+function getModel() {
+  if (!modelPromise) {
+    const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+    const wasm = URL.createObjectURL(new Blob([bytes(handAssets.wasm)], { type: 'application/wasm' }));
+    // The loader may be bundled as base64 or as plain JavaScript source; accept either.
+    const loaderSrc = /^[A-Za-z0-9+/=\s]+$/.test(handAssets.loader) ? bytes(handAssets.loader) : handAssets.loader;
+    const loader = URL.createObjectURL(new Blob([loaderSrc], { type: 'application/javascript' }));
+    modelPromise = vision.HandLandmarker.createFromOptions({
+      wasmLoaderPath: loader, wasmBinaryPath: wasm
+    }, {
+      baseOptions: { modelAssetBuffer: bytes(handAssets.model) },
+      runningMode: 'VIDEO',
+      numHands: 2,
+      minHandDetectionConfidence: 0.45,
+      minHandPresenceConfidence: 0.45,
+      minTrackingConfidence: 0.45,
+    }).finally(() => {
+      URL.revokeObjectURL(wasm);
+      URL.revokeObjectURL(loader);
+    }).catch(error => { modelPromise = null; throw error; });
+  }
+  return modelPromise;
+}
+
+function report(snap) {
+  const st = el('shake-state');
+  const who = snap.tracks.filter(tr => tr.shaking).map(tr => tr.id).join(' + ');
+  st.textContent = snap.shakingDetected ? `Shaking Detected (${who})` : 'No shaking';
+  st.style.color = snap.shakingDetected ? '#0a7d4f' : '#5b7479';
+  const unit = snap.mainShakeCount === 1 ? 'shake' : 'shakes';
+  el('result').textContent = `${snap.mainShakeCount} ${unit} · ${snap.mainShakeDuration.toFixed(1)} s`;
+  const inhLabel = snap.inhalerHandId
+    ? `held by ${snap.inhalerHandId}`
+    : (tracker.strictInhaler ? 'none (strict gate)' : 'not detected');
+  el('sub-counts').textContent = `Left: ${snap.leftCount} · Right: ${snap.rightCount} · Inhaler: ${inhLabel}`;
+
+  const lines = [
+    `FPS: ${fpsSmooth.toFixed(1)} | Active hands: ${snap.tracks.filter(t => t.active).length}/2 | Camera: ${snap.cameraUnstable ? 'UNSTABLE' : 'steady'} | Boxes: ${snap.inhalerBoxes.length}${snap.duplicatesDropped ? ' | duplicate hand dropped' : ''}`,
+  ];
+  if (snap.tracks.length === 0) {
+    lines.push('Tracks: none');
+  } else {
+    for (const tr of snap.tracks) {
+      const state = tr.active ? 'visible' : 'hidden';
+      const inh = tr.inhalerAssociated ? `YES(${tr.inhalerScore.toFixed(2)})` : `no(${tr.inhalerScore.toFixed(2)})`;
+      lines.push(
+        `${tr.id} [${tr.handedness} ${(tr.handednessScore * 100).toFixed(0)}%] ${state} | vy=${tr.vy.toFixed(2)}/s ${tr.direction} dy=${tr.verticalDisplacement.toFixed(3)} | shaking=${tr.shaking ? 'YES' : 'no'} swings=${tr.swings} min=${tr.minSwing.toFixed(3)} jit=${tr.jitter.toFixed(4)} | shakes=${tr.shakeCount} last=${tr.lastShakeMs === null ? '-' : ((performance.now() - tr.lastShakeMs) / 1000).toFixed(1) + 's'} | inhaler=${inh}`
+      );
+    }
+  }
+  el('debug').textContent = lines.join('\n');
+}
+
+function end() {
+  generation++;
+  clearInterval(timer);
+  stream?.getTracks().forEach(t => t.stop());
+  stream = null;
+  video.srcObject = null;
+  mediaTime = -1;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  el('message').textContent = 'Camera off';
+  el('start').disabled = false;
+  el('stop').disabled = true;
+}
+
+function drawOverlay(snap, w, h) {
+  for (const item of snap.inhalerBoxes) {
+    const [x1, y1, x2, y2] = item.box;
+    ctx.strokeStyle = '#ffaa00';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x1 * w, y1 * h, (x2 - x1) * w, (y2 - y1) * h);
+    ctx.fillStyle = '#ffaa00';
+    ctx.font = 'bold 12px system-ui';
+    ctx.fillText(`Inhaler (${item.score.toFixed(1)})`, x1 * w + 4, Math.max(14, y1 * h - 4));
+  }
+  // Each hand gets its own paths: skeleton, trail and dots never share a path with another hand.
+  for (const tr of snap.tracks) {
+    if (!tr.active || !tr.landmarks) continue;
+    const pts = tr.landmarks;
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(0, 255, 160, 0.75)';
+    ctx.beginPath();
+    for (const [a, b] of HAND_CONNECTIONS) {
+      ctx.moveTo(pts[a].x * w, pts[a].y * h);
+      ctx.lineTo(pts[b].x * w, pts[b].y * h);
+    }
+    ctx.stroke();
+
+    if (tr.history.length > 1) {
+      ctx.strokeStyle = 'rgba(160, 255, 210, 0.9)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(tr.history[0].x * w, tr.history[0].y * h);
+      for (let i = 1; i < tr.history.length; i++) ctx.lineTo(tr.history[i].x * w, tr.history[i].y * h);
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = '#00ffa0';
+    for (const p of pts) {
+      ctx.beginPath();
+      ctx.arc(p.x * w, p.y * h, 3, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+    const label = `${tr.id} ${tr.handedness} (${tr.shakeCount})${tr.shaking ? ' SHAKING' : ''}${tr.inhalerAssociated ? ' [INHALER]' : ''}`;
+    const lx = clamp(tr.palmCenter.x * w - 40, 6, w - 140);
+    const ly = clamp(tr.bbox[1] * h - 6, 16, h - 8);
+    ctx.font = 'bold 13px system-ui';
+    ctx.fillStyle = 'rgba(15, 38, 43, 0.78)';
+    ctx.fillRect(lx - 4, ly - 13, ctx.measureText(label).width + 8, 17);
+    ctx.fillStyle = tr.inhalerAssociated ? '#ffdd44' : '#00ffa0';
+    ctx.fillText(label, lx, ly);
+  }
+}
+
+let frameIndex = 0, lastInhalerBoxes = [], prevHandBoxes = [];
+function frame(model, frameTimeMs) {
+  if (video.readyState < 2) return;
+  if (frameTimeMs === undefined) {
+    if (video.currentTime === mediaTime) return;
+    mediaTime = video.currentTime;
+  }
+  // Use the camera frame's own timestamp (capture time when available) for velocity / stroke timing.
+  const w = canvas.width, h = canvas.height;
+  const t = Math.max(frameTimeMs ?? performance.now(), lastFrameMs + 0.5);
+  if (lastFrameMs > 0 && t > lastFrameMs) {
+    const instFps = 1000 / (t - lastFrameMs);
+    fpsSmooth = fpsSmooth ? fpsSmooth * 0.8 + instFps * 0.2 : instFps;
+  }
+  lastFrameMs = t;
+
+  ctx.drawImage(video, 0, 0, w, h);
+  if (redetectPending) {
+    // Both MediaPipe hand slots were tracking one hand. A blank frame drops that tracking state so the
+    // palm detector searches the next real frame for both hands again.
+    redetectPending = false;
+    lastRedetectMs = t;
+    lastDetectTs = Math.max(t, lastDetectTs + 1);
+    model.detectForVideo(blankCanvas, lastDetectTs);
+  }
+  lastDetectTs = Math.max(t, lastDetectTs + 1);
+  const res = model.detectForVideo(video, lastDetectTs);
+  const landmarks = res.landmarks || [];
+  const handednesses = res.handednesses || res.handedness || [];
+
+  const handBoxes = landmarks.map(pts => {
+    let x1 = 1, y1 = 1, x2 = 0, y2 = 0;
+    for (const p of pts) {
+      if (p.x < x1) x1 = p.x; if (p.y < y1) y1 = p.y;
+      if (p.x > x2) x2 = p.x; if (p.y > y2) y2 = p.y;
+    }
+    return [x1, y1, x2, y2];
+  });
+
+  // The blue-inhaler scan is the heaviest non-model step; when it does not gate counting, run it on
+  // every 3rd frame so hand inference keeps the highest sustainable frame rate.
+  frameIndex++;
+  const strict = el('strictInhaler').checked;
+  if (strict || frameIndex % 3 === 0) {
+    const scale = 320 / Math.max(w, h);
+    const iw = Math.max(1, Math.round(w * scale)), ih = Math.max(1, Math.round(h * scale));
+    if (inhCanvas.width !== iw || inhCanvas.height !== ih) { inhCanvas.width = iw; inhCanvas.height = ih; }
+    inhCtx.drawImage(video, 0, 0, iw, ih);
+    const inhImg = inhCtx.getImageData(0, 0, iw, ih);
+    lastInhalerBoxes = blueDetector.detect(inhImg.data, iw, ih);
+  }
+  const inhalerBoxes = lastInhalerBoxes;
+
+  bgCtx.drawImage(video, 0, 0, 80, 60);
+  const bgImg = bgCtx.getImageData(0, 0, 80, 60);
+  // Exclude where the hands are now and where they were last frame (a fast hand smears across both).
+  const excludeBoxes = handBoxes.concat(prevHandBoxes, inhalerBoxes.map(b => b.box));
+  prevHandBoxes = handBoxes;
+  const cameraMotion = camEstimator.estimate(bgImg.data, excludeBoxes);
+
+  const snap = tracker.update(landmarks, t, {
+    handednesses,
+    aspect: w / h,
+    cameraMotion,
+    inhalerBoxes,
+    strictInhaler: el('strictInhaler').checked,
+  });
+
+  if (snap.duplicatesDropped > 0 && t - lastRedetectMs > 500) redetectPending = true;
+  report(snap);
+  const activeCount = snap.tracks.filter(tr => tr.active).length;
+  el('message').textContent = activeCount
+    ? `Tracking ${activeCount} hand${activeCount > 1 ? 's' : ''}${snap.inhalerHandId ? ' · inhaler locked on ' + snap.inhalerHandId : ''}`
+    : 'Show one or both hands to the camera';
+  drawOverlay(snap, w, h);
+}
+
+el('strictInhaler').onchange = () => {
+  tracker.strictInhaler = el('strictInhaler').checked;
+  report(tracker.snapshot());
+};
+
+el('start').onclick = async () => {
+  end();
+  const id = generation;
+  el('start').disabled = true;
+  el('stop').disabled = false;
+  try {
+    el('message').textContent = 'Loading dual-hand detector…';
+    const model = await getModel();
+    if (id !== generation) return;
+    const acquired = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+      audio: false,
+    });
+    if (id !== generation) { acquired.getTracks().forEach(t => t.stop()); return; }
+    stream = acquired;
+    video.srcObject = stream;
+    await video.play();
+    if (id !== generation) return;
+    const vw = video.videoWidth || 640;
+    const vh = video.videoHeight || 480;
+    canvas.width = 640;
+    canvas.height = Math.max(60, Math.round(640 * vh / vw));
+    tracker = new MultiHandTracker({ maxHands: 2, strictInhaler: el('strictInhaler').checked });
+    camEstimator.reset();
+    fpsSmooth = 0;
+    lastFrameMs = 0;
+    redetectPending = false;
+    frameIndex = 0;
+    lastInhalerBoxes = [];
+    prevHandBoxes = [];
+    report(tracker.snapshot());
+    // One inference per new camera frame, never queued: if inference is slower than the camera, the
+    // callback simply fires for the newest frame, so there is no backlog.
+    const step = (now, meta) => {
+      if (id !== generation) return;
+      try {
+        // Camera capture time when the browser provides a sane one; otherwise the callback time
+        // (expectedDisplayTime is a future display deadline, not when the frame was captured).
+        const cap = meta && meta.captureTime;
+        frame(model, Number.isFinite(cap) && cap <= now + 50 && cap > now - 500 ? cap : (now ?? performance.now()));
+      } catch (err) { end(); el('message').textContent = 'Hand detection failed: ' + err.message; return; }
+      if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(step);
+      else requestAnimationFrame(() => step());
+    };
+    if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(step);
+    else requestAnimationFrame(() => step());
+  } catch (err) {
+    if (id === generation) { end(); el('message').textContent = 'Unable to start: ' + err.message; }
+  }
+};
+el('stop').onclick = end;
+window.addEventListener('pagehide', end);
+document.addEventListener('visibilitychange', () => { if (document.hidden) end(); });
+</script></html>

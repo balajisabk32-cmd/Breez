@@ -36,3 +36,11 @@ Export SHA-256 `b0791f53b7f86a1659444ad8eab4b1b492a3b947ad6d68331caea9ed8fb63b2e
 ## Audio lab
 
 The bundled Extra Trees models were trained with scikit-learn on the Respiratory and Drug Actuation dataset by Nousias et al. (2022), [DOI 10.21227/g84h-ma24](https://doi.org/10.21227/g84h-ma24). See [dataset notes](ml/DATASETS.md) for provenance. The repository excludes raw audio. Python training and evaluation use NumPy, SciPy, scikit-learn and joblib. Audio augmentation uses the [DEMAND kitchen recording](https://zenodo.org/records/1227121).
+
+## Hand shake test
+
+The Hand shake test bundles the Google MediaPipe Hand Landmarker float16 v1
+model and the Tasks Vision 0.10.22-rc.20250304 JavaScript and SIMD WebAssembly
+runtime. The assets are packaged as browser scripts for offline use.
+[Model](https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task)
+and [runtime](https://www.npmjs.com/package/@mediapipe/tasks-vision/v/0.10.22-rc.20250304).

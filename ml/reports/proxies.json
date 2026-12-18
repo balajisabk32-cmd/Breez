@@ -1,0 +1,80 @@
+{
+  "standalone_hiss_50_each": {
+    "burst": 43,
+    "click_only": 0
+  },
+  "v3": {
+    "actuation": {
+      "matches": 0,
+      "references": 12,
+      "predicted": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "inhale_start": {
+      "matches": 8,
+      "references": 21,
+      "predicted": 13,
+      "recall": 0.381,
+      "precision": 0.6154
+    },
+    "inhale_end": {
+      "matches": 9,
+      "references": 21,
+      "predicted": 13,
+      "recall": 0.4286,
+      "precision": 0.6923
+    },
+    "exhale_start": {
+      "matches": 17,
+      "references": 29,
+      "predicted": 44,
+      "recall": 0.5862,
+      "precision": 0.3864
+    },
+    "exhale_end": {
+      "matches": 14,
+      "references": 29,
+      "predicted": 44,
+      "recall": 0.4828,
+      "precision": 0.3182
+    }
+  },
+  "v4": {
+    "actuation": {
+      "matches": 2,
+      "references": 12,
+      "predicted": 2,
+      "recall": 0.1667,
+      "precision": 1.0
+    },
+    "inhale_start": {
+      "matches": 6,
+      "references": 21,
+      "predicted": 14,
+      "recall": 0.2857,
+      "precision": 0.4286
+    },
+    "inhale_end": {
+      "matches": 8,
+      "references": 21,
+      "predicted": 14,
+      "recall": 0.381,
+      "precision": 0.5714
+    },
+    "exhale_start": {
+      "matches": 22,
+      "references": 29,
+      "predicted": 44,
+      "recall": 0.7586,
+      "precision": 0.5
+    },
+    "exhale_end": {
+      "matches": 13,
+      "references": 29,
+      "predicted": 44,
+      "recall": 0.4483,
+      "precision": 0.2955
+    }
+  }
+}

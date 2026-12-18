@@ -70,9 +70,12 @@ def augment(x,background,rng,loss=None):
     rms=lambda s:np.sqrt(np.mean(s*s)+1e-12)
     return y+bg*rms(y)/rms(bg)*10**(-rng.uniform(6,22)/20)
 
-def fit():
+def fit(clean_support=False):
     rng=np.random.default_rng(42)
     rows=list(records())
+    if clean_support:
+        from refine import CAL
+        rows=[r for r in rows if r[0][7:17] not in CAL]
     noise=read(ROOT/'data/DKITCHEN_ch08.wav')[:1600000]
     presses=[x[a:b] for _,x,ann in rows for a,b,c in ann if c=='Drug']
     X=[];Y=[]; mixed=0
@@ -102,7 +105,10 @@ def fit():
         clf=ExtraTreesClassifier(n_estimators=64,min_samples_leaf=10,max_depth=18,n_jobs=4,random_state=42)
         return clf.fit(Xall,yall)
     MODEL.parent.mkdir(exist_ok=True)
-    joblib.dump(train(),MODEL.with_name('primary.joblib'),compress=3)
+    dest=MODEL.parent/'v4' if clean_support else MODEL.parent
+    dest.mkdir(exist_ok=True)
+    joblib.dump(train(),dest/'primary.joblib',compress=3)
+    if clean_support:return
     # Train on isolated and overlapping sounds with random offsets, including
     # breath-only and press-only controls. Never draw components from evaluation dates.
     breaths=[(x[a:b],c) for _,x,ann in rows for a,b,c in ann if c in ('Inhale','Exhale')]
@@ -124,4 +130,6 @@ def fit():
     joblib.dump(train(),MODEL,compress=3)
     print(MODEL,MODEL.stat().st_size)
 
-if __name__=='__main__': fit()
+if __name__=='__main__':
+    import sys
+    fit('--clean-support' in sys.argv)

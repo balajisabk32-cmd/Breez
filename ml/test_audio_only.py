@@ -7,6 +7,29 @@ from audio_only import measure,spans,analyze,load_models,hiss_segments
 from refine import microphone
 
 class Tests(unittest.TestCase):
+    def test_versions(self):
+        # Keep the public test suite runnable without downloading RDA.
+        x=np.random.default_rng(17).normal(0,.001,16000)
+        x[4000:12000]*=20
+        validator=Draft202012Validator(json.loads((ROOT/'audio.schema.json').read_text()))
+        for version in ['v3','v4','watch']:
+            result=analyze(x,load_models(version=version))
+            validator.validate(result)
+            if version=='watch':
+                self.assertFalse(result['press_intervals_ms'])
+                self.assertEqual(result['confidence_kind'],'frame_score')
+            if version=='v4':
+                for e in result['events']:
+                    if e['type']=='actuation':self.assertEqual(e['conf'],e['frame_score'])
+
+    def test_temporal_grid(self):
+        from temporal import load_net,infer
+        net=load_net()
+        for length in (4000,4001,12345):
+            score=infer(np.zeros(length),net)
+            self.assertEqual(score.shape,(3,(length+79)//80))
+            self.assertTrue(np.all((score>=0)&(score<=1)))
+
     def test_contract(self):
         schema=json.loads((ROOT/'audio.schema.json').read_text())
         Draft202012Validator.check_schema(schema)

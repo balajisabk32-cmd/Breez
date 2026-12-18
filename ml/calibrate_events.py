@@ -50,5 +50,6 @@ if __name__=='__main__':
         assert fit.success
         table[key]=fit.x.tolist()
     assert len(table)==5
+    table['actuation']=[0,1]
     print(table)
-    (ROOT/'models/timing.json').write_text(json.dumps(table,indent=2))
+    (ROOT/'models/v4/timing.json').write_text(json.dumps(table,indent=2))

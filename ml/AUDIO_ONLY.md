@@ -1,5 +1,49 @@
 # Inhaler Ear audio-only detector
 
+## Current local version
+
+### Laptop test
+
+Run from the repository root with the inference dependencies installed.
+Microphone capture also requires `python -m pip install sounddevice`.
+
+```powershell
+python ml/laptop_test.py --mic --seconds 15
+python ml/laptop_test.py --wav "C:\path\to\recording.wav"
+```
+
+The microphone command waits for Enter before recording. Detection runs after recording
+finishes. WAV captures and JSON results stay in the ignored `ml/data/laptop-tests/` folder.
+The WAV command analyzes an existing recording without opening the microphone.
+
+The default is v4. See [paired comparison](reports/comparison.md) and the [model card](MODEL_CARD.md).
+Use `--version v3` to reproduce the previous detector. Use `--version watch` only for
+experimental DPI-Watch breath timing. This mode returns frame scores, suppresses presses
+and cannot score coordination. The input device is never guessed.
+
+Run from the workspace root with the existing local datasets and v3 artifacts.
+Training the CNNs also needs PyTorch (tested with 2.7.1+cu118). Inference uses NumPy
+and SciPy with the existing scikit-learn dependencies. The GPU export is portable to CPU.
+
+```powershell
+python ml/acoustics.py --clean-support
+python ml/train_temporal.py
+python ml/train_overlap.py
+python ml/calibrate_events.py
+python ml/compare.py
+python ml/proxies.py
+python ml/paired_bootstrap.py
+python ml/summarize.py
+python ml/test_audio_only.py
+```
+
+To evaluate the included weights, start at compare.py. The calibration script now writes
+only v4 timing estimates. The v3 baseline needs its original models/timing.json.
+The scripts below that write unversioned benchmark reports predate v4. Keep those
+reports as historical snapshots when comparing versions.
+
+## Earlier workflow and interface
+
 Run from D:\BREEZ in PowerShell. The fitted models are included locally. Tests also require jsonschema 4.x. Python dependencies are NumPy, SciPy, scikit-learn and joblib as listed in MODEL_CARD.md.
 
 ```powershell

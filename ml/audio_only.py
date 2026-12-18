@@ -9,6 +9,7 @@ from refine import PATH,scores
 from boundaries import MODEL as EDGES, descriptors
 from interference import GATE,describe
 from threadpoolctl import threadpool_limits
+from temporal import DIR, load_net, infer
 
 def spans(mask,gap,minimum):
     bounds=np.flatnonzero(np.diff(np.r_[0,mask.astype(int),0])).reshape(-1,2)
@@ -49,14 +50,20 @@ def measure(presses,breaths,quiet):
         rows.append(entry)
     return rows
 
-def load_models(calibrate=True):
+def load_models(calibrate=True, version='v4'):
+    if version not in ('v3','v4','watch'): raise ValueError(version)
+    if version=='watch':return {'watch':load_net('watch')}
     bundle=joblib.load(PATH)
-    bundle['support']=joblib.load(PATH.with_name('primary.joblib'))
+    folder=DIR if version=='v4' else PATH.parent
+    if version=='v4':
+        bundle['net']=load_net()
+        bundle['overlap']=load_net('overlap')
+    bundle['support']=joblib.load(folder/'primary.joblib')
     bundle['support'].n_jobs=1
     bundle['edges']=joblib.load(EDGES)
     bundle['gate']=joblib.load(GATE)
     if calibrate:
-        bundle['timing']=json.loads(PATH.with_name('timing.json').read_text())
+        bundle['timing']=json.loads((folder/'timing.json').read_text())
     return bundle
 
 def hiss_segments(flat,hi,active):
@@ -67,16 +74,28 @@ def hiss_segments(flat,hi,active):
 def analyze(x,clf):
     if len(x)<4000: raise ValueError('Input must be at least 0.5 s')
     z,db,floor,flat,hi=features(x)
-    probs=scores(clf,z)
-    with threadpool_limits(2):
-        d=descriptors(z)
-        edges=gaussian_filter1d(np.array([m.predict_proba(d)[:,1] for m in clf['edges']]),1.8,axis=1)
-    support=np.array([p[:,1] for p in clf['support'].predict_proba(z)])
-    # Require evidence from both classifiers for a press outside overlapping breaths.
-    joint=.65*probs+.35*support
-    # A single-label baseline can miss the quieter component in a mixture.
-    concurrent=(probs[0]>.35)&(probs[1]>.35)
-    joint[:2,concurrent]=probs[:2,concurrent]
+    watch='watch' in clf
+    if watch:
+        probs=infer(x,clf['watch'])
+        probs[0]=0  # No pMDI press labels on a dry-powder device.
+        joint=probs
+    else:
+        probs=scores(clf,z)
+        with threadpool_limits(2):
+            d=descriptors(z)
+            edges=gaussian_filter1d(np.array([m.predict_proba(d)[:,1] for m in clf['edges']]),1.8,axis=1)
+        support=np.array([p[:,1] for p in clf['support'].predict_proba(z)])
+        joint=.65*probs+.35*support
+        concurrent=(probs[0]>.35)&(probs[1]>.35)
+        joint[:2,concurrent]=probs[:2,concurrent]
+        if 'net' in clf:
+            temporal=infer(x,clf['net'])
+            # In elevated background noise retain the tree models' sensitivity.
+            tree=joint.copy()
+            weight=np.array([.42,.12,.55])[:,None]
+            weight[1:]*=np.clip((-np.median(floor)-45)/20,.1,1)
+            joint=joint*(1-weight)+temporal*weight
+            probs=probs*(1-weight)+temporal*weight
     flags=[]
     if np.mean(abs(x)>=.999)>.005: flags.append('clipping')
     if np.max(db)<-75: flags.append('weak_signal')
@@ -115,16 +134,36 @@ def analyze(x,clf):
                 masked=np.median(floor[a:b])>-55
                 start,strength=locate(0,a,11,min(b-a-5,42 if mix else 16))
                 hiss=hiss_segments(flat[a:b],hi[a:b],active[a:b])
-                if not masked and not hiss and peak<.88: continue
+                if not masked and not hiss and peak<.88 and not (
+                        mix and 'net' in clf and temporal[0,a:b].max()>.95): continue
                 if not masked and peak<.83 and b-a<65 and not mix:continue
                 if mix:
                     # A loud breath can mask a second transient. Pool plausible onset times.
                     stop=min(a+38,b-4)
                     w=edges[0,a:stop]+smooth[a:stop]
                     center=a+np.average(np.arange(len(w)),weights=w+.01)
-                    a=round(.8*center+.2*start)
+                    if 'net' in clf:
+                        # A sustained state peaks late. Prefer the first rise when
+                        # the temporal model also finds a press inside the breath.
+                        rise=np.flatnonzero(temporal[0,a:stop]>.5)
+                        onset=a+int(rise[0]) if rise.size else start
+                        # Match the specialist's 2 s training context.
+                        base=max(0,a-70)
+                        local=infer(x[base*80:(base+200)*80],clf['overlap'])[0]
+                        window=local[a-base:min(b-4,a+65)-base]
+                        if window.size and window.max()>.45:
+                            onset=a+int(window.argmax())
+                            start=onset
+                        a=round(.25*center+.25*start+.5*onset)
+                    else:a=round(.8*center+.2*start)
                 else:a=round(.75*a+.25*start)
-            if k==2:
+            if k==2 and 'net' in clf:
+                # Search for quiet tails only while temporal and local energy agree.
+                while b<min(len(db),right+24) and temporal[2,b]>.17 and db[b]>floor[b]+2:
+                    b+=1
+                if tree[2,a:b].max()<.35 and temporal[2,a:b].max()<.9:continue
+                if clf['gate'].predict_proba([describe(z[a:b])])[0,1]<.32:continue
+            elif k==2 and not watch:
                 start,on=locate(1,a,18,18)
                 end,off=locate(2,b,18,18)
                 if on>.8 and abs(start-a)<10:a=round(.5*a+.5*start)
@@ -134,6 +173,11 @@ def analyze(x,clf):
                     if a>0 and smooth[a]<.20:a+=2
                     if b<len(db) and smooth[b-1]<.20:b-=2
                 if clf['gate'].predict_proba([describe(z[a:b])])[0,1]<.32:continue
+            # CAL dates show early starts and late ends after hysteresis.
+            # Trim only interior boundaries and preserve short or truncated events.
+            if k and 'net' in clf and b-a>=30:
+                if a>0:a+=3
+                if k==1 and b<len(db):b-=2
             group.append((a,b,peak))
             if label=='actuation':
                 add(label,a,peak)
@@ -174,9 +218,10 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('wav',type=Path)
     parser.add_argument('--out',type=Path)
+    parser.add_argument('--version',choices=['v3','v4','watch'],default='v4')
     args=parser.parse_args()
     if args.out and args.out.resolve()==args.wav.resolve(): parser.error('Use a separate JSON output')
-    result=analyze(read(args.wav),load_models())
+    result=analyze(read(args.wav),load_models(version=args.version))
     output=json.dumps(result,indent=2,allow_nan=False)
     if args.out: args.out.write_text(output)
     print(output)

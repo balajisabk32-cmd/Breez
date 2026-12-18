@@ -1,5 +1,35 @@
 # Breez offline audio timeline
 
+## Local v4
+
+See the [before and after results](reports/comparison.md) and [commands](AUDIO_ONLY.md).
+The default v4 keeps v3's refined classifiers, boundary features and interference gate.
+It replaces the support forest with models/v4/primary.joblib trained on 260 recordings.
+The February 2 and 8 dates are excluded from the forest and neural networks and used for
+calibration and timing development. Frame and event calibrators share these dates.
+The press confidence uses an identity mapping of the blended frame peak. It is a
+heuristic reliability estimate. The four breath confidence mappings use regularized logits.
+
+The three exported NPZ files contain weights for seven dilated convolutional layers
+with separate sigmoid outputs. They operate on 24 log-Mel bands with time and frequency
+means removed in separate channels. The offline model has access to future frames.
+
+- rda.npz uses 260 training recordings and 48 ESC-50 negatives. The 1,600 batches
+  include 12,800 synthetic draws with occasional component dropout, plus real crops.
+  Perturbations include gain, kitchen noise, reflections, filtering and compression.
+- overlap.npz uses 25,600 synthetic draws including single-source controls. It refines
+  the time of a press when inhale evidence is present. Synthetic boundaries can be
+  easier to locate than real sounds because of waveform cuts.
+- watch.npz uses 50 DPI-Watch recordings from subjects 1–5. It has no pMDI press output.
+  Subjects 6 and 7 are held out for comparison. This is supervised adaptation to a
+  specific dataset. The full 71-file zero-shot test uses only the RDA detectors.
+
+The 50 RDA evaluation files were reviewed across multiple development iterations.
+No result establishes speaker-independent generalization, smartphone performance,
+distance, spray accuracy or a clinical outcome. Retain the ESC-50 usage restrictions below.
+
+## Previous v3
+
 The demo entry point is [detect.py](detect.py). It reads a complete WAV and emits [timeline v1.0](audio.schema.json). See [evaluation](reports/accuracy.md), [example output](reports/example.json) and [reproduction instructions](AUDIO_ONLY.md). Use trusted local joblib artifacts only.
 
 ## Active models

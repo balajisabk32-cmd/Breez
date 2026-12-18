@@ -40,7 +40,7 @@
       }
     },
     "confidence_kind": {
-      "const": "event_timing_150ms"
+      "enum": ["event_timing_150ms", "frame_score"]
     },
     "breath_heard": {
       "type": "boolean"

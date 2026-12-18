@@ -1,6 +1,20 @@
 # Inhaler Ear audio-only detector
 
+Use [V6 for integration](INTEGRATION.md). V4 is available through `--version v4`.
+See [experimental V5](V5.md) for opt-in commands and
+[the V4 versus V5 comparison](reports/v5.md) for development results.
+
 ## Current local version
+
+### Reproduce V6 in the development workspace
+
+Start with the existing V4 and V5 weights and local evaluation datasets. Run
+`python ml/calibrate_events.py --version v6` to fit the exhale-end mapping,
+then `python ml/compare.py v6`. Recreate the example using
+`python ml/detect.py ml/data/rda/_f1/rec2018-02-06_10h28m57.917s.wav --out ml/reports/example-v6.json`.
+Use `python ml/verify_v6.py` to check the release and `python ml/package_v6.py`
+to regenerate the report and runtime ZIP. The release check compares the stored
+development counts and schema. It cannot establish generalization.
 
 ### Laptop test
 
@@ -16,7 +30,9 @@ The microphone command waits for Enter before recording. Detection runs after re
 finishes. WAV captures and JSON results stay in the ignored `ml/data/laptop-tests/` folder.
 The WAV command analyzes an existing recording without opening the microphone.
 
-The default is v4. See [paired comparison](reports/comparison.md) and the [model card](MODEL_CARD.md).
+## Previous V4 workflow
+
+See [paired comparison](reports/comparison.md) and the [model card](MODEL_CARD.md).
 Use `--version v3` to reproduce the previous detector. Use `--version watch` only for
 experimental DPI-Watch breath timing. This mode returns frame scores, suppresses presses
 and cannot score coordination. The input device is never guessed.

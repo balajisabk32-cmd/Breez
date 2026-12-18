@@ -1,0 +1,24 @@
+{
+  "columns": [
+    "hits",
+    "predicted",
+    "references"
+  ],
+  "results": {
+    "V6": [
+      27,
+      29,
+      27
+    ],
+    "PRISM": [
+      19,
+      41,
+      27
+    ],
+    "V6_with_PRISM_confirmation": [
+      25,
+      26,
+      27
+    ]
+  }
+}

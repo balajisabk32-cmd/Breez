@@ -27,7 +27,7 @@ if __name__=='__main__':
     for date in (DEV,TEST):
         before.update(json.loads((folder/f'audio-{date}.json').read_text()))
     validator = Draft202012Validator(json.loads((ROOT/'audio.schema.json').read_text()))
-    stats,after = metrics(rows,load_models())
+    stats,after = metrics(rows,load_models(version='v4'))
     for output in after.values():validator.validate(output)
     a,b = counts(rows,before),counts(rows,after)
     assert len(a)==len(b)==50

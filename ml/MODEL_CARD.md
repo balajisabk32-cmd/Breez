@@ -1,9 +1,15 @@
 # Breez offline audio timeline
 
+## Integration release V6
+
+[Integration instructions](INTEGRATION.md) and [paired evaluation](reports/v6.md).
+V6 combines V4 press proposals and V5 breathing, with conditional overlap timing
+and only an exhale-end confidence correction. The V4 and V5 snapshots below are historical.
+
 ## Local v4
 
 See the [before and after results](reports/comparison.md) and [commands](AUDIO_ONLY.md).
-The default v4 keeps v3's refined classifiers, boundary features and interference gate.
+V4 keeps v3's refined classifiers, boundary features and interference gate.
 It replaces the support forest with models/v4/primary.joblib trained on 260 recordings.
 The February 2 and 8 dates are excluded from the forest and neural networks and used for
 calibration and timing development. Frame and event calibrators share these dates.

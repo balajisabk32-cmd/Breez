@@ -1,0 +1,76 @@
+{
+  "files": 50,
+  "columns": [
+    "hits",
+    "predicted",
+    "references"
+  ],
+  "results": {
+    "V6": {
+      "exhale_start": [
+        77,
+        90,
+        88
+      ],
+      "exhale_end": [
+        61,
+        90,
+        88
+      ],
+      "inhale_start": [
+        46,
+        56,
+        48
+      ],
+      "inhale_end": [
+        45,
+        56,
+        48
+      ]
+    },
+    "epoch31": {
+      "exhale_start": [
+        66,
+        239,
+        88
+      ],
+      "exhale_end": [
+        20,
+        239,
+        88
+      ],
+      "inhale_start": [
+        0,
+        259,
+        48
+      ],
+      "inhale_end": [
+        1,
+        259,
+        48
+      ]
+    },
+    "V6_end_blend": {
+      "exhale_start": [
+        77,
+        90,
+        88
+      ],
+      "exhale_end": [
+        49,
+        90,
+        88
+      ],
+      "inhale_start": [
+        46,
+        56,
+        48
+      ],
+      "inhale_end": [
+        45,
+        56,
+        48
+      ]
+    }
+  }
+}

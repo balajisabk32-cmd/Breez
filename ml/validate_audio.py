@@ -13,8 +13,10 @@ def errors(values,total):
                 median_absolute_ms=float(np.median(np.abs(values))) if values else None,
                 p90_absolute_ms=float(np.percentile(np.abs(values),90)) if values else None)
 
-def validate(rows,model):
+def validate(rows,model,save_predictions=None):
     event_stats,results=metrics(rows,model)
+    if save_predictions is not None:
+        save_predictions.write_text(json.dumps(results,indent=2,allow_nan=False))
     duration=[];coord=[];nd=nc=0;raw=[];cal=[];targets=[]
     for file,x,ann in rows:
         z=features(x)[0]

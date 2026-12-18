@@ -36,8 +36,12 @@ def evaluate(rows,results):
     return report
 
 if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--version',choices=['v4','v6'],default='v4')
+    version=parser.parse_args().version
     rows=list(records(CAL))
-    _,results=metrics(rows,load_models(False))
+    _,results=metrics(rows,load_models(False,version))
     table={}
     for key,samples in examples(rows,results).items():
         p,_,y=np.array(samples).T
@@ -51,5 +55,11 @@ if __name__=='__main__':
         table[key]=fit.x.tolist()
     assert len(table)==5
     table['actuation']=[0,1]
+    if version=='v6':
+        # Development comparison supported a correction only for exhale ends.
+        for key in table:
+            if key!='exhale_end':table[key]=[0,1]
     print(table)
-    (ROOT/'models/v4/timing.json').write_text(json.dumps(table,indent=2))
+    folder=ROOT/'models'/version
+    folder.mkdir(exist_ok=True)
+    (folder/'timing.json').write_text(json.dumps(table,indent=2))

@@ -12,7 +12,7 @@ class Tests(unittest.TestCase):
         x=np.random.default_rng(17).normal(0,.001,16000)
         x[4000:12000]*=20
         validator=Draft202012Validator(json.loads((ROOT/'audio.schema.json').read_text()))
-        for version in ['v3','v4','watch']:
+        for version in ['v3','v4','v6','watch']:
             result=analyze(x,load_models(version=version))
             validator.validate(result)
             if version=='watch':

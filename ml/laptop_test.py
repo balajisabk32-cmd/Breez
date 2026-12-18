@@ -6,7 +6,7 @@ from pathlib import Path
 
 from scipy.io import wavfile
 from acoustics import ROOT, read
-from audio_only import analyze, load_models
+from audio_only import analyze, load_models, DEFAULT_VERSION
 
 
 def main():
@@ -14,6 +14,7 @@ def main():
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--mic', action='store_true')
     source.add_argument('--wav', type=Path)
+    parser.add_argument('--version', choices=('v4','v5','v6'), default=DEFAULT_VERSION)
     parser.add_argument('--seconds', type=int, default=15, choices=range(1, 121), metavar='1-120')
     args = parser.parse_args()
     directory = ROOT/'data'/'laptop-tests'
@@ -33,8 +34,9 @@ def main():
         print('Saved:', path)
     else:
         path = args.wav
-    print('Analyzing with Breez v4...', flush=True)
-    result = analyze(read(path), load_models())
+    print('Analyzing with Breez', args.version, flush=True)
+    result = analyze(read(path), load_models(version=args.version))
+    print('Score type:',result['confidence_kind'])
     output = directory/(path.stem+datetime.now().strftime('-%Y%m%d-%H%M%S-%f.json'))
     output.write_text(json.dumps(result, indent=2, allow_nan=False))
     for flag in result['quality_flags']:

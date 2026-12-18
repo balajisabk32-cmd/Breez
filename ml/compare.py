@@ -41,7 +41,8 @@ def compare(version):
         dest.write_text(json.dumps(report,indent=2,allow_nan=False))
         print(key,value,flush=True)
     rows = list(records([DEV,TEST]))
-    save('clean',validate(rows,model))
+    dest_predictions=ROOT/'reports'/f'predictions-{version}.json' if version in ('v5','v6') else None
+    save('clean',validate(rows,model,dest_predictions))
     rows = list(records([TEST]))
     rng = np.random.default_rng(2026)
     bg = read(ROOT/'data/DKITCHEN_ch08.wav')[1600000:]

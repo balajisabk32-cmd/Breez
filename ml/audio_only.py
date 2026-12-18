@@ -50,7 +50,18 @@ def measure(presses,breaths,quiet):
         rows.append(entry)
     return rows
 
-def load_models(calibrate=True, version='v4'):
+DEFAULT_VERSION='v6'
+
+def load_models(calibrate=True, version=DEFAULT_VERSION):
+    if version in ('v5','v6'):
+        import experimental_v5
+        bundle=load_models(False,'v4')
+        bundle['v5']=experimental_v5.load()
+        if version=='v6':
+            bundle['integrated']=True
+            if calibrate:
+                bundle['timing']=json.loads((DIR.parent/'v6/timing.json').read_text())
+        return bundle
     if version not in ('v3','v4','watch'): raise ValueError(version)
     if version=='watch':return {'watch':load_net('watch')}
     bundle=joblib.load(PATH)
@@ -96,6 +107,19 @@ def analyze(x,clf):
             weight[1:]*=np.clip((-np.median(floor)-45)/20,.1,1)
             joint=joint*(1-weight)+temporal*weight
             probs=probs*(1-weight)+temporal*weight
+    v5='v5' in clf
+    integrated=clf.get('integrated',False)
+    if v5:
+        from experimental_v5 import predict,adapt,boundary,exhale_end
+        net,reject=clf['v5']
+        heads=predict(x,net)
+        fused=adapt(joint,heads,floor)
+        if integrated:
+            # Keep V4's press gates independent of the V5 breath estimates.
+            joint[1:]=fused[1:]
+            probs[2]=fused[2]
+        else:
+            joint=probs=fused
     flags=[]
     if np.mean(abs(x)>=.999)>.005: flags.append('clipping')
     if np.max(db)<-75: flags.append('weak_signal')
@@ -105,7 +129,7 @@ def analyze(x,clf):
     def add(name,t,s):
         intercept,slope=clf.get('timing',{}).get(name,[0,1])
         logit=np.log(np.clip(s,1e-6,1-1e-6)/max(1-s,1e-6))
-        conf=1/(1+np.exp(-intercept-slope*logit))
+        conf=s if integrated and [intercept,slope]==[0,1] else 1/(1+np.exp(-intercept-slope*logit))
         events.append(dict(type=name,t_ms=min(t*10,round(len(x)/8)),conf=round(float(conf),4),
                            frame_score=round(float(s),4)))
     groups=[]
@@ -113,8 +137,10 @@ def analyze(x,clf):
     for k,(prob,label,threshold,gap,n) in enumerate(zip(joint,['actuation','inhale','exhale'],[.33,.30,.29],[21,16,20],[12,19,18])):
         smooth=gaussian_filter1d(prob,3)
         calibrated=gaussian_filter1d(probs[k],3)
+        if integrated and k==1:calibrated=smooth
         group=[]
         for a,b in spans(smooth>=threshold,gap,n):
+            core=a,b
             peak=float(smooth[a:b].max())
             if flags or np.mean(active[a:b])<.16 or peak<(.60 if label=='actuation' else .5): continue
             if k==0 and support[0,a:b].max()<.34 and probs[1,a:b].max()<.50: continue
@@ -178,6 +204,24 @@ def analyze(x,clf):
             if k and 'net' in clf and b-a>=30:
                 if a>0:a+=3
                 if k==1 and b<len(db):b-=2
+            if v5:
+                u,v=core
+                if (k or not integrated) and reject.predict_proba([describe(z[u:v])])[0,1]<.24:continue
+                if k==0 and mix:
+                    onset=boundary(heads[0],u,24,60,.95)
+                    if integrated:
+                        # Only refine simultaneous onsets. Preserve isolated presses
+                        # and those late in an already sustained breath.
+                        near=heads[1,max(0,u-40):u+41]
+                        if near.max()>.5 and heads[0,max(0,u-24):u+61].max()>.5:
+                            a=min(b-1,round(.40*onset+.40*center+.20*a))
+                    else:
+                        a=min(b-1,round(.80*onset+.20*center))
+                elif k:
+                    start=boundary(heads[k],a,40,40,.82 if k==2 else .42)
+                    end=exhale_end(heads,b,db,floor) if k==2 else boundary(heads[3],b,35,35,.40)
+                    if end-start>=n:
+                        a,b=start,end
             group.append((a,b,peak))
             if label=='actuation':
                 add(label,a,peak)
@@ -218,7 +262,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('wav',type=Path)
     parser.add_argument('--out',type=Path)
-    parser.add_argument('--version',choices=['v3','v4','watch'],default='v4')
+    parser.add_argument('--version',choices=['v3','v4','v5','v6','watch'],default=DEFAULT_VERSION)
     args=parser.parse_args()
     if args.out and args.out.resolve()==args.wav.resolve(): parser.error('Use a separate JSON output')
     result=analyze(read(args.wav),load_models(version=args.version))

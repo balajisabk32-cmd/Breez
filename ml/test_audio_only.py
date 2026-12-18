@@ -2,9 +2,23 @@ import unittest
 import numpy as np
 import joblib
 from acoustics import MODEL
-from audio_only import measure,spans,analyze,load_models
+from audio_only import measure,spans,analyze,load_models,hiss_segments
+from refine import microphone
 
 class Tests(unittest.TestCase):
+    def test_frication(self):
+        high=np.ones(20)
+        self.assertEqual(hiss_segments(high,high,high>0),[(0,20)])
+        self.assertFalse(hiss_segments(high,high,high<0))
+        self.assertFalse(hiss_segments(high,high,np.arange(20)<3))
+    def test_mic_alignment(self):
+        x=np.zeros(8000);x[2345]=1
+        y=microphone(x,np.random.default_rng(3))
+        self.assertEqual(len(y),len(x))
+        self.assertEqual(abs(y).argmax(),2345)
+    def test_two_breaths_one_press(self):
+        rows=measure([(100,150,.91)],[(10,90,.85),(130,200,.82)],np.zeros(301,bool))
+        self.assertTrue(all(r['coordination']=='ambiguous' for r in rows))
     def test_boundaries(self):
         self.assertEqual(spans(np.array([1,1,0,1,1,0,0,1]),1,2),[(0,5)])
     def test_overlap_and_quiet(self):

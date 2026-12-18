@@ -1,0 +1,200 @@
+{
+  "2018-02-05": {
+    "events": {
+      "actuation": {
+        "matches": 14,
+        "references": 15,
+        "predicted": 15,
+        "recall": 0.9333,
+        "precision": 0.9333
+      },
+      "inhale_start": {
+        "matches": 25,
+        "references": 27,
+        "predicted": 35,
+        "recall": 0.9259,
+        "precision": 0.7143
+      },
+      "inhale_end": {
+        "matches": 23,
+        "references": 27,
+        "predicted": 35,
+        "recall": 0.8519,
+        "precision": 0.6571
+      },
+      "exhale_start": {
+        "matches": 44,
+        "references": 59,
+        "predicted": 66,
+        "recall": 0.7458,
+        "precision": 0.6667
+      },
+      "exhale_end": {
+        "matches": 37,
+        "references": 59,
+        "predicted": 66,
+        "recall": 0.6271,
+        "precision": 0.5606
+      }
+    },
+    "duration": {
+      "eligible": 27,
+      "matched": 27,
+      "within_150": 20,
+      "median_absolute_ms": 115.75,
+      "p90_absolute_ms": 300.65000000000015
+    },
+    "coordination": {
+      "eligible": 15,
+      "matched": 13,
+      "within_150": 13,
+      "median_absolute_ms": 53.25,
+      "p90_absolute_ms": 101.9
+    },
+    "brier": {
+      "raw": {
+        "Drug": 0.007023055043957294,
+        "Inhale": 0.01727185432361963,
+        "Exhale": 0.04098204892968172
+      },
+      "calibrated": {
+        "Drug": 0.007338039711903197,
+        "Inhale": 0.017675038696275527,
+        "Exhale": 0.0425500000056225
+      }
+    }
+  },
+  "2018-02-06": {
+    "events": {
+      "actuation": {
+        "matches": 11,
+        "references": 12,
+        "predicted": 17,
+        "recall": 0.9167,
+        "precision": 0.6471
+      },
+      "inhale_start": {
+        "matches": 20,
+        "references": 21,
+        "predicted": 21,
+        "recall": 0.9524,
+        "precision": 0.9524
+      },
+      "inhale_end": {
+        "matches": 20,
+        "references": 21,
+        "predicted": 21,
+        "recall": 0.9524,
+        "precision": 0.9524
+      },
+      "exhale_start": {
+        "matches": 21,
+        "references": 29,
+        "predicted": 33,
+        "recall": 0.7241,
+        "precision": 0.6364
+      },
+      "exhale_end": {
+        "matches": 17,
+        "references": 29,
+        "predicted": 33,
+        "recall": 0.5862,
+        "precision": 0.5152
+      }
+    },
+    "duration": {
+      "eligible": 21,
+      "matched": 20,
+      "within_150": 16,
+      "median_absolute_ms": 88.1875,
+      "p90_absolute_ms": 179.76250000000002
+    },
+    "coordination": {
+      "eligible": 8,
+      "matched": 5,
+      "within_150": 5,
+      "median_absolute_ms": 60.0,
+      "p90_absolute_ms": 128.5
+    },
+    "brier": {
+      "raw": {
+        "Drug": 0.024771841823997727,
+        "Inhale": 0.025014591613201905,
+        "Exhale": 0.05935326704511112
+      },
+      "calibrated": {
+        "Drug": 0.021179710526666402,
+        "Inhale": 0.027715284526585126,
+        "Exhale": 0.061020850163918755
+      }
+    }
+  },
+  "mic_response": {
+    "actuation": {
+      "matches": 10,
+      "references": 12,
+      "predicted": 12,
+      "recall": 0.8333,
+      "precision": 0.8333
+    },
+    "inhale_start": {
+      "matches": 20,
+      "references": 21,
+      "predicted": 21,
+      "recall": 0.9524,
+      "precision": 0.9524
+    },
+    "inhale_end": {
+      "matches": 19,
+      "references": 21,
+      "predicted": 21,
+      "recall": 0.9048,
+      "precision": 0.9048
+    },
+    "exhale_start": {
+      "matches": 23,
+      "references": 29,
+      "predicted": 35,
+      "recall": 0.7931,
+      "precision": 0.6571
+    },
+    "exhale_end": {
+      "matches": 16,
+      "references": 29,
+      "predicted": 35,
+      "recall": 0.5517,
+      "precision": 0.4571
+    }
+  },
+  "interference": {
+    "clock_tick": {
+      "clips": 5,
+      "clips_triggering": 0
+    },
+    "coughing": {
+      "clips": 5,
+      "clips_triggering": 0
+    },
+    "door_wood_knock": {
+      "clips": 5,
+      "clips_triggering": 0
+    },
+    "keyboard_typing": {
+      "clips": 5,
+      "clips_triggering": 0
+    },
+    "sneezing": {
+      "clips": 5,
+      "clips_triggering": 2,
+      "exhale_start": 2
+    },
+    "speech": {
+      "clips": 10,
+      "clips_triggering": 0
+    },
+    "synthetic_tap": {
+      "clips": 10,
+      "clips_triggering": 0
+    }
+  }
+}

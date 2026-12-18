@@ -4,7 +4,8 @@ from pathlib import Path
 import numpy as np
 import joblib
 from scipy.ndimage import gaussian_filter1d
-from acoustics import MODEL,read,features
+from acoustics import read,features
+from refine import PATH,scores
 
 def spans(mask,gap,minimum):
     bounds=np.flatnonzero(np.diff(np.r_[0,mask.astype(int),0])).reshape(-1,2)
@@ -46,19 +47,26 @@ def measure(presses,breaths,quiet):
     return rows
 
 def load_models():
-    models=[joblib.load(p) for p in (MODEL.with_name('primary.joblib'),MODEL)]
-    for m in models: m.n_jobs=1
-    return models
+    bundle=joblib.load(PATH)
+    bundle['support']=joblib.load(PATH.with_name('primary.joblib'))
+    bundle['support'].n_jobs=1
+    return bundle
+
+def hiss_segments(flat,hi,active):
+    # Broadband sustained frication. Require support over most of the interval.
+    mask=(flat>.075)&(hi>.085)&active
+    return [(a,b) for a,b in spans(mask,3,7) if mask[a:b].mean()>=.65]
 
 def analyze(x,clf):
     if len(x)<4000: raise ValueError('Input must be at least 0.5 s')
     z,db,floor,flat,hi=features(x)
-    primary,overlap=[np.array([p[:,1] for p in m.predict_proba(z)]) for m in clf]
-    probs=primary.copy()
-    # Require the primary detector to support a press. Use the mix-trained
-    # model for breath evidence near a simultaneous press.
-    probs[0]=.8*primary[0]+.2*overlap[0]
-    probs[1]=np.where(probs[0]>.25,np.maximum(primary[1],overlap[1]),primary[1])
+    probs=scores(clf,z)
+    support=np.array([p[:,1] for p in clf['support'].predict_proba(z)])
+    # Require evidence from both classifiers for a press outside overlapping breaths.
+    joint=.65*probs+.35*support
+    # A single-label baseline can miss the quieter component in a mixture.
+    concurrent=(probs[0]>.35)&(probs[1]>.35)
+    joint[:2,concurrent]=probs[:2,concurrent]
     flags=[]
     if np.mean(abs(x)>=.999)>.005: flags.append('clipping')
     if np.max(db)<-75: flags.append('weak_signal')
@@ -69,18 +77,25 @@ def analyze(x,clf):
         events.append(dict(type=name,t_ms=t*10,conf=round(float(s),4)))
     groups=[]
     # Bridge short interruptions in a spray to avoid counting the tail as a second press.
-    for prob,label,threshold,gap,n in zip(probs,['actuation','inhale','exhale'],[.32,.38,.40],[22,17,15],[7,19,18]):
+    for k,(prob,label,threshold,gap,n) in enumerate(zip(joint,['actuation','inhale','exhale'],[.33,.30,.29],[21,16,20],[12,19,18])):
         smooth=gaussian_filter1d(prob,3)
+        calibrated=gaussian_filter1d(probs[k],3)
         group=[]
         for a,b in spans(smooth>=threshold,gap,n):
             peak=float(smooth[a:b].max())
-            if flags or np.mean(active[a:b])<.2 or peak<.45: continue
+            if flags or np.mean(active[a:b])<.16 or peak<(.60 if label=='actuation' else .5): continue
+            if k==0 and support[0,a:b].max()<.34 and probs[1,a:b].max()<.50: continue
+            peak=float(calibrated[a:b].max())
+            # Hysteresis recovers quiet edges that fall below the core threshold.
+            left=max(0,a-[6,9,13][k])
+            right=min(len(db),b+[4,11,2][k])
+            while a>left and (smooth[a-1]>.10 or active[a-1]):a-=1
+            while b<right and (smooth[b]>.10 or active[b]):b+=1
             group.append((a,b,peak))
             if label=='actuation':
                 add(label,a,peak)
                 # Distinguish a high-band noise burst from the actuation itself.
-                hiss=(flat[a:b]>.055)&(hi[a:b]>.08)&active[a:b]
-                candidates=spans(hiss,3,6)
+                candidates=hiss_segments(flat[a:b],hi[a:b],active[a:b])
                 if candidates:
                     i,j=max(candidates,key=lambda r:r[1]-r[0])
                     events.append(dict(type='hiss_candidate',t_ms=(a+i)*10,end_ms=(a+j)*10))
@@ -96,6 +111,7 @@ def analyze(x,clf):
         next_times=[a*10 for a,b,s in breaths+out if a*10>=row['end_ms']]
         row['next_breath_ms']=min(next_times,default=None)
     return dict(noise_floor_db=round(float(np.median(floor)),2),quality_flags=flags,
+                confidence_kind='peak_smoothed_calibrated_frame_score',
                 adaptive_floor_db_per_second=[round(float(np.median(floor[i:i+100])),2)
                                               for i in range(0,len(floor),100)],
                 breath_heard=bool(breaths),events=sorted(events,key=lambda e:e['t_ms']),

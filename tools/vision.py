@@ -134,8 +134,10 @@ def main():
         detector = np.load(WEIGHTS, allow_pickle=False)
     opts = vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=str(FACE)),
                                         num_faces=2, output_facial_transformation_matrixes=True)
+    hand_opts = vision.HandLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=args.hand_model),
+                                             num_hands=2)
     with vision.FaceLandmarker.create_from_options(opts) as face, \
-            vision.HandLandmarker.create_from_model_path(args.hand_model) as hand:
+            vision.HandLandmarker.create_from_options(hand_opts) as hand:
         i = 0
         while ok:
             row = landmarks(frame, face, hand, fallback)

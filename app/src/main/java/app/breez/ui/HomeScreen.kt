@@ -56,6 +56,7 @@ fun HomeScreen(go: (Screen) -> Unit) {
         Button(onClick = { go(if (calibrated) Screen.Check else Screen.Calibrate) }, modifier = wide) {
             Text("Check my puff")
         }
+        OutlinedButton(onClick = { go(Screen.Shake) }, modifier = wide) { Text("Hand shake test") }
         OutlinedButton(onClick = { go(Screen.History) }, modifier = wide) { Text("History") }
         OutlinedButton(onClick = { go(Screen.Calibrate) }, modifier = wide) {
             Text(if (calibrated) "Calibrate again" else "Calibrate (20 s, first time)")

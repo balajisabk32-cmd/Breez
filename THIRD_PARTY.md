@@ -32,3 +32,9 @@ Roboflow Universe, March 2025, COCO v2 export accessed 17 Dec 2026,
 Training filtered near duplicates, sampled regions, resized and reflected
 features and fitted new coefficients. Only coefficients are included.
 Export SHA-256 `b0791f53b7f86a1659444ad8eab4b1b492a3b947ad6d68331caea9ed8fb63b2e`.
+
+The Hand shake test bundles the Google MediaPipe Hand Landmarker float16 v1
+model and the Tasks Vision 0.10.22-rc.20250304 JavaScript and SIMD WebAssembly
+runtime. The assets are packaged as browser scripts for offline use.
+[Model](https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task)
+and [runtime](https://www.npmjs.com/package/@mediapipe/tasks-vision/v/0.10.22-rc.20250304).

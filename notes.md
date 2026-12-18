@@ -2,9 +2,13 @@
 
 Updated 18 December 2026. Santhosh is working on the computer vision tasks in `../plan.md`. The active checkout is Desktop/iqoo/Breez. The laptop also has a separate Documents/ChatGPT/iqoo folder used for earlier audio experiments.
 
-## Current work
+## Standalone browser tester
 
-- Local branch `codex/live-shake-test`, based on `9b71b27`. The shake feature is uncommitted and has not been pushed. Santhosh wants to test it on the laptop before approving a push.
+Open `tools/shake/index.html` in Chrome or Edge for the two-hand tester with region fallback and video replay. Run `node tools/shake/test_shake.cjs`. The supplied 341-frame screen recording yielded 27 cycles with one landmark loss and no confirmed reacquisition. Live accuracy remains unverified. The recording is local only.
+
+## Android WebView and earlier work
+
+- Development branch `santhosh`, formerly `santhosh/dual-hand-shake`.
 - `app/src/main/assets/shake/index.html` now tracks up to 2 hands (`numHands: 2`) with independent `MultiHandTracker` / `HandTrack` IDs (`H1`, `H2`, ...), handedness voting, velocity tracking, camera-motion subtraction, temporary disappearance recovery, ported `BlueInhalerDetector` (`tools/blue_inhaler.npy` weights), inhaler-to-hand association with hand-switching hysteresis, and live debug telemetry.
 - `tools/vision.py` also configures `num_hands=2` on `HandLandmarkerOptions`.
 - 18 Dec fixes to `index.html` (dual-hand counting):

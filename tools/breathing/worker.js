@@ -13,6 +13,8 @@ function breathingWorkerMain() {
   let grayCanvas = null;
   let grayCtx = null;
   let grayBuf = null;
+  let filtered = null;
+  let previousMs = -Infinity;
 
   async function initPose(wasmBinary, loaderText, poseModelBuffer, withMask) {
     const wasm = URL.createObjectURL(new Blob([wasmBinary], { type: 'application/wasm' }));
@@ -43,17 +45,25 @@ function breathingWorkerMain() {
     return out;
   }
 
-  function toGray(bitmap, targetW, targetH) {
+  function toGray(bitmap, targetW, targetH, t) {
     if (!grayCanvas || grayCanvas.width !== targetW || grayCanvas.height !== targetH) {
       grayCanvas = new OffscreenCanvas(targetW, targetH);
       grayCtx = grayCanvas.getContext('2d', { willReadFrequently: true });
       grayBuf = new Uint8Array(targetW * targetH);
+      filtered = new Float32Array(grayBuf.length);
+      previousMs = -Infinity;
     }
     grayCtx.drawImage(bitmap, 0, 0, targetW, targetH);
     const rgba = grayCtx.getImageData(0, 0, targetW, targetH).data;
+    // Time-based smoothing suppresses camera flicker without delaying pose inference.
+    const dt = t - previousMs;
+    const alpha = dt <= 0 || dt > 300 ? 1 : 1 - Math.exp(-dt / 250);
+    previousMs = t;
     const len = targetW * targetH;
     for (let i = 0, p = 0; i < len; i++, p += 4) {
-      grayBuf[i] = (77 * rgba[p] + 150 * rgba[p + 1] + 29 * rgba[p + 2]) >> 8;
+      const value = (77 * rgba[p] + 150 * rgba[p + 1] + 29 * rgba[p + 2]) >> 8;
+      filtered[i] += alpha * (value - filtered[i]);
+      grayBuf[i] = Math.round(filtered[i]);
     }
     return grayBuf;
   }
@@ -96,6 +106,7 @@ function breathingWorkerMain() {
 
   onmessage = async ({ data }) => {
     if (data.reset) {
+      previousMs = -Infinity;
       detector.reset();
       latestPose = null;
       lastPoseAt = -Infinity;
@@ -163,7 +174,7 @@ function breathingWorkerMain() {
         lastPoseMs = performance.now() - pStart;
       }
 
-      const gray = toGray(bitmap, aw, ah);
+      const gray = toGray(bitmap, aw, ah, t);
       const poseInput = scalePose(latestPose, aw, ah);
       const exclusions = latestPose ? poseExclusions(latestPose.norm, aw, ah) : [];
       const obs = detector.update(gray, aw, ah, t, poseInput, exclusions);

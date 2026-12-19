@@ -296,4 +296,48 @@ console.log('6. Testing dark frame and plain low-texture shirt rejection...');
   console.log(`   dark=${darkObs.reason}, plain=${plainObs.reason}`);
 }
 
+// A posture change alone must not count as a breath.
+{
+  const d = new engine.BreathingDetector();
+  const frame = renderSceneFrame(320, 240, makeTexturedPlane(8), makeTexturedPlane(10), {});
+  let obs;
+  for (let t = 0; t <= 6000; t += 100) {
+    const pose = makeSyntheticPose(t);
+    if (t >= 2000) {
+      pose.landmarks[11].y -= 18;
+      pose.landmarks[12].y += 18;
+    }
+    obs = d.update(frame, 320, 240, t, pose, []);
+    if (t === 2000) assert.equal(obs.reason, 'Adjusting to shoulder tilt');
+  }
+  assert.equal(obs.breathCount, 0);
+  assert.equal(obs.certain, true);
+}
+
+// Roll the shoulder line and translate the texture along its normal.
+for (const angle of [-40, 25]) {
+  const a = angle * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a);
+  const bg = makeTexturedPlane(11), fabric = makeTexturedPlane(13);
+  const d = new engine.BreathingDetector();
+  let obs;
+  for (let t = 0; t <= 24000; t += 100) {
+    const pose = makeSyntheticPose(t);
+    for (const p of pose.landmarks.filter(Boolean)) {
+      const dx = p.x - 160, dy = p.y - 88;
+      p.x = 160 + c * dx - sn * dy;
+      p.y = 88 + sn * dx + c * dy;
+    }
+    const rise = 1.4 * (1 - Math.cos(2 * Math.PI * t / 4000));
+    const frame = renderSceneFrame(320, 240, bg, (x,y,b) => fabric(x - sn * rise, y + c * rise, b),
+      { personRect: { left: 60, top: 15, right: 260, bottom: 239 } });
+    obs = d.update(frame, 320, 240, t, pose, []);
+    assert.ok(obs.corners);
+    const [left, right] = obs.corners;
+    assert.ok(Math.abs(Math.atan2(right.y - left.y, right.x - left.x) - a) < 0.001);
+  }
+  console.log('Tilt', angle, 'cycles', obs.breathCount, 'rate', obs.breathsPerMinute);
+  assert.ok(obs.breathCount >= 4 && obs.breathCount <= 6);
+  assert.ok(Math.abs(obs.breathsPerMinute - 15) < 1);
+}
+
 console.log('All breathing regression tests PASSED.');

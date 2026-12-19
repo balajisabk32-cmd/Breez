@@ -115,7 +115,12 @@ function drawOverlay(data) {
     const r = obs.roi;
     ctx.strokeStyle = phaseColor(obs.phase);
     ctx.lineWidth = 3;
-    ctx.strokeRect(r.left * sx, r.top * sy, (r.right - r.left) * sx, (r.bottom - r.top) * sy);
+    if (obs.corners) {
+      ctx.beginPath();
+      for (const p of obs.corners) ctx.lineTo(p.x * sx, p.y * sy);
+      ctx.closePath();
+      ctx.stroke();
+    } else ctx.strokeRect(r.left * sx, r.top * sy, (r.right - r.left) * sx, (r.bottom - r.top) * sy);
   }
 
   if (exclusions && exclusions.length) {
@@ -175,9 +180,12 @@ function show(s, data) {
   const avgFps = (s.frames - 1) * 1000 / Math.max(1, now - s.start);
 
   const phaseEl = el('phase');
-  phaseEl.textContent = obs.phase;
+  const status = obs.phase === 'Uncertain' ? obs.reason || 'Checking chest motion' : obs.phase;
+  phaseEl.textContent = status;
   phaseEl.style.color = phaseColor(obs.phase);
-  el('reason').textContent = obs.reason || 'Tracking normally';
+  el('reason').textContent = obs.phase !== 'Uncertain' ? obs.reason || 'Tracking normally'
+    : obs.reason === 'Low signal quality' ? 'Keep both shoulders visible and light your upper chest evenly.'
+    : 'Waiting for clear chest motion before counting.';
 
   const bpmStr = obs.breathsPerMinute == null ? '—' : fixed(obs.breathsPerMinute, 1);
   el('result').textContent = `${obs.breathCount} breaths · ${bpmStr} /min (${obs.cyclesInWindow} cycles in window) · signal quality ${Math.round(obs.confidence * 100)}%`;
@@ -186,11 +194,12 @@ function show(s, data) {
     `Chest points ${obs.trackedPoints} · background ${obs.backgroundPoints} · flow ${fixed(obs.processingMs)} ms (avg ${fixed(s.total / s.frames)} ms) · pose ${fixed(poseMs)} ms\n` +
     `Threshold ${fixed(obs.amplitudeThreshold)} / noise ${fixed(obs.noiseAmplitude)} mSW · FPS current ${fixed(s.fps)} / avg ${fixed(avgFps)} / min ${fixed(s.longest ? 1000 / s.longest : 0)}`;
 
-  el('message').textContent = `${s.replay ? 'Replay' : 'Live'} · ${(obs.tMs / 1000).toFixed(1)} s · ${obs.phase}`;
+  el('message').textContent = `${s.replay ? 'Replay' : 'Live'} · ${(obs.tMs / 1000).toFixed(1)} s · ${status}`;
 
   if (obs.events && obs.events.length) {
     const log = el('log');
     for (const ev of obs.events) {
+      if (ev.type === 'UNCERTAIN') continue;
       const amp = ev.type === 'CYCLE' ? ` · amplitude ${fixed(ev.amplitude)} mSW` : '';
       log.value += `${(ev.tMs / 1000).toFixed(2)} s · ${ev.type}${amp}\n`;
     }

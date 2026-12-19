@@ -92,7 +92,10 @@
       if (Math.min(l.visibility, r.visibility) < cfg.minShoulderVisibility) return null;
       const sw = hypot(l.x - r.x, l.y - r.y);
       if (sw < 24 || sw > 1.6 * Math.max(width, height)) return null;
-      if (Math.abs(l.y - r.y) > 0.6 * sw) return null;
+      // Orient the shoulder axis left-to-right regardless of camera mirroring.
+      const cos = Math.abs(l.x - r.x) / sw;
+      const sin = (r.y - l.y) * Math.sign(r.x - l.x) / sw;
+      if (cos < 0.6) return null;
       const shoulderY = (l.y + r.y) / 2;
       const hips = [lm[PoseIdx.LEFT_HIP], lm[PoseIdx.RIGHT_HIP]].filter(
         p => p && p.visibility >= cfg.minShoulderVisibility && p.y > shoulderY
@@ -100,12 +103,14 @@
       const torso = hips.length === 2 ? (hips[0].y + hips[1].y) / 2 - shoulderY : 1.1 * sw;
       const torsoLength = clamp(torso, 0.6 * sw, 2.2 * sw);
       const x0 = Math.min(l.x, r.x), x1 = Math.max(l.x, r.x);
-      const roi = new Roi(
-        x0 - cfg.roiSideMargin * sw,
-        shoulderY - cfg.roiAboveShoulders * sw,
-        x1 + cfg.roiSideMargin * sw,
-        shoulderY + cfg.roiBelowShoulders * torsoLength
-      ).clip(width, height);
+      const cx = (l.x + r.x) / 2;
+      const half = (0.5 + cfg.roiSideMargin) * sw;
+      const top = -cfg.roiAboveShoulders * sw, bottom = cfg.roiBelowShoulders * torsoLength;
+      const corners = [[-half, top], [half, top], [half, bottom], [-half, bottom]]
+        .map(([u, v]) => ({ x: cx + u * cos - v * sin, y: shoulderY + u * sin + v * cos }));
+      const xs = corners.map(p => p.x), ys = corners.map(p => p.y);
+      const roi = new Roi(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)).clip(width, height);
+      const chest = { cx, cy: shoulderY, cos, sin, half, top, bottom, corners };
       if (roi.width < 24 || roi.height < 16) return null;
 
       const facePts = [];
@@ -127,9 +132,9 @@
       }
       let minFaceY = Infinity;
       for (const p of facePts) if (p.y < minFaceY) minFaceY = p.y;
-      const top = Number.isFinite(minFaceY) ? minFaceY - 0.6 * sw : shoulderY - 1.3 * sw;
-      const person = new Roi(x0 - 0.4 * sw, top, x1 + 0.4 * sw, height);
-      return { roi, shoulderWidth: sw, person, face, visibility: Math.min(l.visibility, r.visibility) };
+      const personTop = Number.isFinite(minFaceY) ? minFaceY - 0.6 * sw : shoulderY - 1.3 * sw;
+      const person = new Roi(x0 - 0.4 * sw, personTop, x1 + 0.4 * sw, height);
+      return { roi, chest, shoulderWidth: sw, person, face, visibility: Math.min(l.visibility, r.visibility) };
     }
 
     function medianFiltered(values, keep) {
@@ -172,6 +177,7 @@
         this.chest = new Float32Array(0);
         this.rejectedPts = new Float32Array(0);
         this.background = new Float32Array(0);
+        this.chestFrame = null;
         this.roi = null;
         this.person = null;
         this.face = null;
@@ -263,6 +269,17 @@
           for (const r of include) if (r.intersects(frameBox)) this.fillRect(mask, w, h, r, 0);
         }
         const frameBox = new Roi(0, 0, w, h);
+        // The axis-aligned bounds include empty corners when leaning.
+        if (inside && this.chestFrame) {
+          const c = this.chestFrame;
+          for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+            const i = y * w + x;
+            if (!mask[i]) continue;
+            const dx = x - c.cx, dy = y - c.cy;
+            const u = dx * c.cos + dy * c.sin, v = dy * c.cos - dx * c.sin;
+            if (Math.abs(u) > c.half || v < c.top || v > c.bottom) mask[i] = 0;
+          }
+        }
         for (const r of exclude) if (r.intersects(frameBox)) this.fillRect(mask, w, h, r, 0);
         return flow.goodFeaturesToTrack(gray, w, h, mask, maxCorners, 0.005, minDist);
       }
@@ -273,12 +290,20 @@
         const blocked = exclusions.map(b => b.inflate(cfg.exclusionInflate));
         this.rejectedPts = new Float32Array(0);
 
-        let reacquired = false;
+        let reacquired = false, turning = false;
         const fresh = Boolean(pose && pose.landmarks && pose.landmarks.length && (tMs - pose.tMs) >= 0 && (tMs - pose.tMs) <= cfg.poseFreshMs);
         if (pose && pose.tMs !== this.lastPoseUsed && (tMs - pose.tMs) >= 0 && (tMs - pose.tMs) <= cfg.poseFreshMs) {
           this.lastPoseUsed = pose.tMs;
           const g = chestGeometryFromPose(pose, w, h);
           if (g) {
+            // Reject a change of posture, but allow a steady tilted posture.
+            const prior = this.chestFrame;
+            if (this.roi && prior && (Math.abs(prior.sin - g.chest.sin) > 0.1 ||
+                hypot(prior.cx - g.chest.cx, prior.cy - g.chest.cy) > 0.15 * g.shoulderWidth)) {
+              turning = true;
+              this.lastSeed = -Infinity;
+            }
+            this.chestFrame = g.chest;
             this.lastPoseOk = tMs;
             if (pose.mask) {
               const radius = Math.ceil(cfg.lkWindow / 2 * pose.mask.width / w);
@@ -372,6 +397,11 @@
               const nx = tr.to[2 * i], ny = tr.to[2 * i + 1];
               rx[i] = nx - (m[0] * x + m[1] * y + m[2]);
               ry[i] = ny - (m[3] * x + m[4] * y + m[5]);
+              // Project camera-compensated movement onto the torso axes.
+              const c = this.chestFrame;
+              const dx = rx[i], dy = ry[i];
+              rx[i] = c.cos * dx + c.sin * dy;
+              ry[i] = c.cos * dy - c.sin * dx;
               tx[i] = nx - x;
               ty[i] = ny - y;
               let ok = this.face ? !this.face.contains(nx, ny) : true;
@@ -422,6 +452,11 @@
               const fx = medianFiltered(tx, keep), fy = medianFiltered(ty, keep);
               if (Number.isFinite(fx) && Number.isFinite(fy)) {
                 this.roi = current.translate(fx, fy);
+                if (this.lastPoseOk !== tMs) {
+                  this.chestFrame.cx += fx;
+                  this.chestFrame.cy += fy;
+                  for (const p of this.chestFrame.corners) { p.x += fx; p.y += fy; }
+                }
                 this.maskShiftX += fx;
                 this.maskShiftY += fy;
                 if (this.face) this.face = this.face.translate(fx, fy);
@@ -451,6 +486,7 @@
         return {
           tMs,
           roi: this.roi,
+          corners: this.roi ? this.chestFrame.corners : null,
           dy,
           noiseSigma: sigma,
           points: this.chest.length >> 1,
@@ -467,6 +503,7 @@
           poseVisibility: this.poseVisibility,
           poseAgeMs: this.lastPoseOk === -Infinity ? Infinity : tMs - this.lastPoseOk,
           reacquired,
+          turning,
           measured,
           shoulderWidth: this.shoulderWidth,
           chestPts: this.chest,
@@ -842,9 +879,13 @@
         const camera = f.cameraCompensated ? 1 : 0.8;
         const expected = this.analyzer.recentAmplitudeOrNull(tMs) ?? (2 * cfg.minAmplitude);
         const noise = Math.max(1e-3, cfg.noiseAmplitudeFactor * this.analyzer.noiseAmplitude);
-        const snr = this.ramp(expected / noise, 0.7, 2.5);
+        // Noise already includes the configured 4x safety margin. Require
+        // that margin for acquisition; cycle validation still uses measured amplitude.
+        const snr = this.ramp(expected / noise, 1 - cfg.uncertainBelow, 2 - cfg.uncertainBelow);
         const settle = tMs < this.artifactUntil ? 0.3 : 1;
-        return clamp(track * light * occlusion * motion * pose * camera * snr * settle, 0, 1);
+        // Weakest evidence limits confidence. Multiplying every factor penalized
+        // the same partial loss of chest texture through both track and SNR.
+        return clamp(Math.min(track, light, occlusion, motion, pose, snr) * camera * settle, 0, 1);
       }
 
       update(gray, w, h, tMs, pose, exclusions = []) {
@@ -865,6 +906,7 @@
         let motion = null;
         if (frame.roi) {
           if (frame.cameraSpeed > cfg.maxCameraSpeed) motion = 'Camera moving';
+          else if (frame.turning) motion = 'Adjusting to shoulder tilt';
           else if (frame.bodySpeedY > cfg.maxBodySpeedVertical || frame.bodySpeedX > cfg.maxBodySpeedHorizontal) motion = 'Body moving';
           else if (frame.measured && frame.rejected > cfg.maxRejectedFraction) motion = 'Movement over the chest';
         }
@@ -888,8 +930,8 @@
           this.restartAfterArtifact = false;
         }
         const confidence = frame.roi ? this.computeConfidence(frame, tMs) : 0;
-        if (!reason) this.cumulative += frame.dy;
         const valid = !reason && confidence >= cfg.uncertainBelow;
+        if (valid) this.cumulative += frame.dy;
         this.analyzer.push(tMs, this.cumulative, { valid, noiseSigma: frame.noiseSigma, fps: this.fps });
         for (const ev of this.analyzer.drainEvents()) events.push(ev);
 
@@ -927,6 +969,7 @@
           cyclesInWindow: cycles,
           confidence,
           roi: frame.roi ? { left: frame.roi.left, top: frame.roi.top, right: frame.roi.right, bottom: frame.roi.bottom } : null,
+          corners: frame.corners,
           frameWidth: w,
           frameHeight: h,
           waveform: this.analyzer.waveform(),

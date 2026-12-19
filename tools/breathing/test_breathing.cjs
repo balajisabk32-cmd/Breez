@@ -104,6 +104,42 @@ function makeAnalyticGen(seed = 11) {
   };
 }
 
+{
+  const a = new engine.BreathAnalyzer();
+  const push = (t, y, valid) => a.push(t, y, { valid, noiseSigma: 0.1, fps: 10 });
+  for (let t = 0; t < 30000; t += 100) push(t, 6 * Math.sin(2 * Math.PI * t / 4000), true);
+  assert.ok(a.rate(30000).bpm > 0);
+  const count = a.breathCount;
+  for (let t = 30000; t <= 32000; t += 100) push(t, 0, false);
+  assert.equal(a.rate(32000).bpm, null, 'stale rate after lost signal');
+  push(32100, 20, true);
+  assert.equal(a.phaseAt(32100), engine.Phase.ACQUIRING);
+  assert.equal(a.breathCount, count);
+  for (let t = 32200; t <= 62000; t += 100) push(t, 20 + 6 * Math.sin(2 * Math.PI * t / 3000), true);
+  assert.ok(Math.abs(a.rate(62000).bpm - 20) < 1);
+}
+
+// Start from a clean chest, then move and settle again at 10 fps.
+{
+  const detector = new engine.BreathingDetector();
+  const update = (t, moving = false) => {
+    detector.tracker.update = () => ({
+      roi: {}, measured: true, points: 60, luma: 120, contrast: 30, occluded: 0,
+      cameraSpeed: 0, bodySpeedY: moving ? 200 : 0, bodySpeedX: 0, rejected: 0,
+      poseAgeMs: 0, poseVisibility: 1, cameraCompensated: true,
+      noiseSigma: moving ? 1 : 0.02, dy: 0, chestPts: [], rejectedPts: [], bgPts: []
+    });
+    return detector.update(null, 320, 240, t, null);
+  };
+  let obs;
+  for (let t = 0; t <= 1800; t += 100) obs = update(t);
+  assert.equal(obs.phase, engine.Phase.PAUSE);
+  for (let t = 1900; t <= 3200; t += 100) assert.equal(update(t, true).certain, false);
+  for (let t = 3300; t <= 5500; t += 100) obs = update(t);
+  assert.equal(obs.phase, engine.Phase.PAUSE);
+  assert.equal(obs.breathCount, 0);
+}
+
 console.log('1. Testing Shi-Tomasi + subpixel forward-backward LK...');
 {
   const w = 160, h = 120;

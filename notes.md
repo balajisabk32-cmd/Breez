@@ -1,6 +1,6 @@
 # Breez session notes
 
-Updated 18 December 2026. Santhosh is working on the computer vision tasks in `../plan.md`. The active checkout is Desktop/iqoo/Breez. The laptop also has a separate Documents/ChatGPT/iqoo folder used for earlier audio experiments.
+Updated 19 December 2026. Santhosh is working on the computer vision tasks in `../plan.md`. The active checkout is Desktop/iqoo/Breez. The laptop also has a separate Documents/ChatGPT/iqoo folder used for earlier audio experiments.
 
 ## Standalone browser tester
 
@@ -12,13 +12,15 @@ Added standalone `ShakeLab/` (CameraX + MediaPipe `HandLandmarker` dual-hand emp
 - Run `.\gradlew.bat testDebugUnitTest --no-daemon` inside `ShakeLab/`: `TrackingTest` passed 9/9; `RegionMotionTest` passed 3/4 (`pixelReplay` skipped without `SHAKE_REPLAY` file).
 - Physical device tests on `realme RMX5070` (Android 16) verified empty-hand shake counting at 1.7–4.0 Hz (~15–20 FPS) before `PalmFlow` / `RegionMotion` blur recovery; full Phase 4/5 re-test on phone with `PalmFlow`/`RegionMotion` remains pending.
 
-## Camera breathing module (ShakeLab, 18 Dec)
+## Camera breathing module (ShakeLab and browser, 19 Dec)
+
+- Both analyzers now clear rate and adaptive cycle history after >800 ms without usable measurements or a tracking reset, preserving the session count. Regression covers 15/min, two seconds of invalid frames, then 20/min. Browser suite passed with `node tools/breathing/test_breathing.cjs`. No phone connected or real breathing video available.
 
 - Code: `ShakeLab/src/main/java/local/shakelab/breathing/` (pure Kotlin + OpenCV; only `PoseSource` uses Android). It is hooked into `Camera.kt` on the same analyzer frames and switched on with "Breathing (camera, experimental)" in the UI (default off). Shake/hand code paths are unchanged apart from an optional `Reading.breathing` field.
 - Pipeline: MediaPipe pose lite (bundled `pose_landmarker_lite.task`, ~5 Hz, person mask) → chest ROI → OpenCV LK with forward-backward check and background RANSAC camera compensation → hand/inhaler/face exclusion → 10 Hz band-pass (0.05–1 Hz) → velocity phase machine and drift-corrected cycle validation → median-period rate over 30 s. Missing motion is reported as "No detectable movement", never as a breath-hold.
 - Deps: `org.opencv:opencv:4.9.0` (app), `org.openpnp:opencv:4.9.0-0` (tests only). APK ABIs limited to arm64-v8a + x86_64.
-- Run `.\gradlew.bat testDebugUnitTest --no-daemon` inside `ShakeLab/`. Results: BreathAnalyzerTest 4/4 and BreathingScenarioTest 16/16 (synthetic rendered frames, report in `build/reports/breathing/scenarios.md`); existing TrackingTest 9/9 and RegionMotionTest 3/4 with 1 skipped are unchanged.
-- Synthetic results only (not people): normal, tremor, hand waving, deep breaths, 0.5 px shallow → counts match GT and 15.0 bpm; 15 s hold → 9/9 cycles, no cycle inside the hold, 100% "no movement"; plain shirt / dark / noisy → Uncertain, 0 false breaths; pans, sway and pose loss lose 2–4 cycles while Uncertain. Phase label lag ~0.6–0.9 s.
+- Run `.\gradlew.bat testDebugUnitTest assembleDebug --offline` inside `ShakeLab/`. Results: BreathAnalyzerTest 5/5 and BreathingScenarioTest 16/16 (synthetic rendered frames, report in `build/reports/breathing/scenarios.md`); existing TrackingTest 9/9 and RegionMotionTest 3/4 with 1 skipped are unchanged.
+- Synthetic results only (not people): normal, tremor, hand waving, deep breaths, 0.5 px shallow → counts match GT and 15.0 bpm; 15 s hold → 9/9 cycles, no cycle inside the hold, 100% "no movement"; plain shirt / dark / noisy → Uncertain, 0 false breaths; pans, sway and pose loss lose 2–4 cycles while Uncertain. Simulated inhaler sequence counted 6/8 (previous report 7/8) with 46% uncertain in the movement window. Phase label lag ~0.6–0.9 s.
 - Not verified: any real person or phone. Device test procedure is in `ShakeLab/README.md`. The camera must see both shoulders (~50–80 cm); at the 15 cm inhaler distance the chest is not visible.
 
 ## Android WebView and earlier work
@@ -48,3 +50,5 @@ Added standalone `ShakeLab/` (CameraX + MediaPipe `HandLandmarker` dual-hand emp
 - Not verified: a real webcam, Android.
 - Run `node tools/test_shake.cjs` to verify all dual-hand tracking, shake-counting, handedness, reappearance, crossing, camera-motion, and inhaler-association unit/synthetic tests.
 - Open `http://127.0.0.1:8765/index.html` (or `app/src/main/assets/shake/index.html`) in Chrome or Edge to test dual-hand and inhaler behavior live on camera. Android build/device verification remains pending (`compileSdk = 37` vs `android-37.1` Compose AAR metadata mismatch on Gradle `testDebugUnitTest`).
+Browser file startup fixed by bundling pose-model.js (base64 of ShakeLab pose_landmarker_lite.task). Verified two local-file starts in headless Edge with synthetic Y4M camera at ~15 FPS. Real webcam unverified.
+Browser acquisition only: 600 ms motion hold, 1 s warmup, faster noise adaptation before first valid sample. node tools/breathing/test_breathing.cjs passed. Clean simulated 10 Hz startup 4.9 to 1.5 s, recovery 6.1 to 1.8 s. Overlay-heavy screen replay still often uncertain. Raw webcam timing unverified.

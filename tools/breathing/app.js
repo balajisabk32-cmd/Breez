@@ -9,7 +9,7 @@ const draw = capture.getContext('2d');
 
 let session = null;
 let recording = null;
-let poseModelPromise = null;
+let poseModelBytes = null;
 const fixed = (n, d = 2) => (n == null || !Number.isFinite(n) ? '—' : n.toFixed(d));
 
 function phaseColor(phase) {
@@ -24,18 +24,15 @@ function phaseColor(phase) {
 }
 
 function getPoseModelBytes() {
-  if (!poseModelPromise) {
-    poseModelPromise = fetch('../../ShakeLab/src/main/assets/pose_landmarker_lite.task')
-      .then(res => {
-        if (!res.ok) throw Error(`Failed to fetch pose model (${res.status})`);
-        return res.arrayBuffer();
-      })
-      .catch(err => {
-        poseModelPromise = null;
-        throw err;
-      });
+  // Classic scripts load from file:// even when fetch of a local .task is blocked.
+  if (!poseModelBytes) {
+    if (typeof poseModelBase64 !== 'string') throw Error('Missing pose-model.js in tools/breathing');
+    const binary = atob(poseModelBase64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < bytes.length; i++) bytes[i] = binary.charCodeAt(i);
+    poseModelBytes = bytes.buffer;
   }
-  return poseModelPromise;
+  return poseModelBytes;
 }
 
 function stop(message = 'Camera off') {
@@ -270,7 +267,7 @@ async function start(replay) {
   const s = session = { replay, frames: 0, total: 0, longest: 0, fps: 0, sent: -1, busy: false };
   s.fail = e => { if (session === s) stop('Error · ' + (e?.message || e)); };
   try {
-    const poseModel = await getPoseModelBytes();
+    const poseModel = getPoseModelBytes();
     if (session !== s) return;
     s.worker = makeBreathingWorker();
     s.worker.onerror = s.fail;

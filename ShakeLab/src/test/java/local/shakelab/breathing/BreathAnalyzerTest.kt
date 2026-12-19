@@ -25,6 +25,21 @@ class BreathAnalyzerTest {
         return phases
     }
 
+    @Test fun lostSignalRequiresFreshCycles() {
+        val a = BreathAnalyzer()
+        feed(a, 30) { 6 * sin(2 * PI * it / 4) }
+        assertTrue(a.rate(30000).first != null)
+        val count = a.breathCount
+        for (t in 30000L..32000L step 100) a.push(t, 0.0, FrameQuality(false, .1f, 10f))
+        assertNull(a.rate(32000).first)
+        a.push(32100, 20.0, FrameQuality(true, .1f, 10f))
+        assertEquals(BreathPhase.ACQUIRING, a.phaseAt(32100))
+        assertEquals(count, a.breathCount)
+        for (t in 32200L..62000L step 100)
+            a.push(t, 20 + 6 * sin(2 * PI * t / 3000), FrameQuality(true, .1f, 10f))
+        assertEquals(20f, a.rate(62000).first!!, 1f)
+    }
+
     @Test fun ratesAcrossTheRange() {
         for (bpm in listOf(6.0, 12.0, 20.0, 30.0)) {
             val a = BreathAnalyzer()

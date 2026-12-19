@@ -76,6 +76,7 @@ class BreathAnalyzer(private val cfg: BreathingConfig = BreathingConfig()) {
     private var lastT = 0L
     private var lastY = 0.0
     private var lastValid = false
+    private var lastGoodMs: Long? = null
     private var needSettle = true
     private var settledAt = 0L
 
@@ -132,6 +133,10 @@ class BreathAnalyzer(private val cfg: BreathingConfig = BreathingConfig()) {
         lastTrough = null
         pendingPeak = null
         lastResetMs = tMs
+        // Keep the session count, but learn rate and amplitude from fresh cycles.
+        cycles.clear()
+        invalidTimes.clear()
+        lastGoodMs = null
         rawPhase = BreathPhase.ACQUIRING
         candidate = BreathPhase.ACQUIRING
         candidateSince = tMs
@@ -156,8 +161,11 @@ class BreathAnalyzer(private val cfg: BreathingConfig = BreathingConfig()) {
         if (quality.noiseSigma.isFinite())
             noiseSigma += (.05 * (quality.noiseSigma.coerceIn(.01f, 50f) - noiseSigma))
         if (quality.fps > 0) fps += .1 * (quality.fps.coerceIn(2f, 60f) - fps)
-        if (nextGridMs.isNaN() || tMs - lastT > cfg.maxFrameGapMs || tMs < lastT) {
-            if (!nextGridMs.isNaN() && tMs - lastT > cfg.maxFrameGapMs) reset(tMs)
+        // Frames can keep arriving while the chest is hidden.
+        val referenceMs = lastGoodMs ?: lastT
+        if (tMs < lastT || tMs - referenceMs > cfg.maxFrameGapMs) reset(tMs)
+        if (quality.valid) lastGoodMs = tMs
+        if (nextGridMs.isNaN()) {
             nextGridMs = tMs.toDouble()
             lastT = tMs
             lastY = y
@@ -185,7 +193,7 @@ class BreathAnalyzer(private val cfg: BreathingConfig = BreathingConfig()) {
 
     private fun sample(t: Long, x: Double, valid: Boolean) {
         if (!valid) {
-            invalidTimes.addLast(t)
+            if (!needSettle) invalidTimes.addLast(t)
             storeWave(Float.NaN)
             return
         }

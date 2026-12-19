@@ -538,6 +538,10 @@
         this.lastTrough = null;
         this.pendingPeak = null;
         this.lastResetMs = tMs;
+        // Keep the session count, but learn rate and amplitude from fresh cycles.
+        this.cycles.length = 0;
+        this.invalidTimes.length = 0;
+        this.lastGoodMs = null;
         this.rawPhase = Phase.ACQUIRING;
         this.candidate = Phase.ACQUIRING;
         this.candidateSince = tMs;
@@ -572,11 +576,18 @@
 
       push(tMs, y, quality) {
         if (Number.isFinite(quality.noiseSigma)) {
-          this.noiseSigma += 0.05 * (clamp(quality.noiseSigma, 0.01, 50) - this.noiseSigma);
+          // Forget movement noise quickly while waiting for the first usable sample.
+          // Keep the established smoothing once tracking has started.
+          const alpha = this.needSettle ? 0.3 : 0.05;
+          this.noiseSigma += alpha * (clamp(quality.noiseSigma, 0.01, 50) - this.noiseSigma);
         }
         if (quality.fps > 0) this.fps += 0.1 * (clamp(quality.fps, 2, 60) - this.fps);
-        if (Number.isNaN(this.nextGridMs) || tMs - this.lastT > cfg.maxFrameGapMs || tMs < this.lastT) {
-          if (!Number.isNaN(this.nextGridMs) && tMs - this.lastT > cfg.maxFrameGapMs) this.reset(tMs);
+        // Frames can keep arriving while the chest is hidden.
+        if (tMs < this.lastT || tMs - (this.lastGoodMs ?? this.lastT) > cfg.maxFrameGapMs) {
+          this.reset(tMs);
+        }
+        if (quality.valid) this.lastGoodMs = tMs;
+        if (Number.isNaN(this.nextGridMs)) {
           this.nextGridMs = tMs;
           this.lastT = tMs;
           this.lastY = y;
@@ -612,7 +623,7 @@
 
       sample(t, x, valid) {
         if (!valid) {
-          this.invalidTimes.push(t);
+          if (!this.needSettle) this.invalidTimes.push(t);
           this.storeWave(NaN);
           return;
         }

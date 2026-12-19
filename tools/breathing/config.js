@@ -1,4 +1,4 @@
-/** Exact configuration defaults mirrored from ShakeLab BreathingConfig. */
+/** Browser defaults. Acquisition timing is tuned separately from ShakeLab. */
 (function (root) {
   const breathingConfig = Object.freeze({
     analysisMaxSide: 480,
@@ -33,7 +33,7 @@
     maxCameraSpeed: 180,
     maxBodySpeedVertical: 140,
     maxBodySpeedHorizontal: 70,
-    artifactHoldMs: 1500,
+    artifactHoldMs: 600,
     maxFrameGapMs: 800,
 
     sampleRateHz: 10,
@@ -50,7 +50,7 @@
 
     minPhaseMs: 200,
     noMovementMs: 5000,
-    warmupMs: 3000,
+    warmupMs: 1000,
 
     minInhaleMs: 500,
     maxInhaleMs: 12000,
